@@ -63,6 +63,65 @@ MonoBehaviour:
     m_Key: role
     m_Metadata:
       m_Items: []
+  - m_Id: 9598997114802176
+    m_Key: back_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599081885880320
+    m_Key: back_button_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599134528589824
+    m_Key: confirm_discard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599199192174592
+    m_Key: confirm_discard_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599514331205632
+    m_Key: confirm_special
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599580328579072
+    m_Key: 'confirm_special_hover
+
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599643121504256
+    m_Key: select_cpu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599690559082496
+    m_Key: select_cpu_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599815624839168
+    m_Key: role_view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599864249405440
+    m_Key: role_view_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599929667964928
+    m_Key: start_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599974098227200
+    m_Key: start_battle_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9600047142031360
+    m_Key: open_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9600086459437056
+    m_Key: open_hand_hover
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 1992129651983777820
@@ -146,6 +205,90 @@ MonoBehaviour:
           - ko
           - zh-Hans
         - m_KeyId: 5958482330800128
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9598997114802176
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599081885880320
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599134528589824
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599199192174592
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599514331205632
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 9599580328579072
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 9599643121504256
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599690559082496
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599815624839168
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599864249405440
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599929667964928
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9599974098227200
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9600047142031360
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 9600086459437056
           m_TableCodes:
           - zh-Hans
           - en
