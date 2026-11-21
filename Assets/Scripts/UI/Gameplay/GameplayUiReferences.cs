@@ -44,7 +44,9 @@ public sealed class GameplayUiReferences : MonoBehaviour
         SetActive(handRevealPanel, false);
         SetActive(battleGroundHud, false);
         SetActive(discardPreviewRoot, false);
-        SetActive(roleListPanel, false);
+        // The controller lives on GameCanvas; close its popup rather than
+        // disabling the canvas that owns all gameplay views.
+        roleListPanel?.Close();
         SetActive(coinTossPanel, false);
         SetActive(showdownCutInPopup, false);
         SetActive(battleGroundRewardPanel, false);

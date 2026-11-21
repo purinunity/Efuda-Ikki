@@ -2735,7 +2735,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5200927110430047079, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_fontSize
-      value: 36
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 5200927110430047079, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_fontAsset
@@ -2911,7 +2911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8740250987804655198, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_fontSize
-      value: 36
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8740250987804655198, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_fontAsset

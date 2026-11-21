@@ -1,0 +1,24 @@
+[
+  {
+    "key": "bgscene-live-start",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"output\":\"\",\"returnValue\":{\"scene\":\"Assets/Scenes/battleground.unity\",\"gameCanvasActive\":true,\"hudActive\":true,\"confirmationOpened\":true,\"confirmationCancelled\":true,\"lives\":[100,100],\"cards\":[4,4]}}"
+        }
+      ]
+    }
+  },
+  {
+    "key": "bgscene-live-return",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"output\":\"\",\"returnValue\":{\"scene\":\"Assets/Scenes/latest.unity\",\"modeSelectVisible\":true,\"titleVisible\":false,\"cameras\":1,\"listeners\":1,\"eventSystems\":1,\"settings\":1}}"
+        }
+      ]
+    }
+  }
+]

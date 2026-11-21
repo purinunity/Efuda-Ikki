@@ -14,7 +14,7 @@ public sealed class BattleGroundModeTests
     }
 
     [Test]
-    public void RunState_CarriesLifeAndOnlyUnusedCardsAfterVictory()
+    public void RunState_CarriesLifeButNotCardsAndIncreasesCpuLifeAfterVictory()
     {
         CardData firstData = MakeData("first");
         CardData secondData = MakeData("second");
@@ -25,12 +25,16 @@ public sealed class BattleGroundModeTests
         player.SetLifePoints(63);
         player.MarkSpecialCardUsed(first);
         var run = new BattleGroundRunState(new[] { firstData, secondData });
+        Assert.That(run.CpuInitialLife, Is.EqualTo(100));
 
         run.CaptureVictory(player);
 
         Assert.That(run.PlayerLife, Is.EqualTo(63));
         Assert.That(run.WinStreak, Is.EqualTo(1));
-        Assert.That(run.SpecialCards, Is.EquivalentTo(new[] { secondData }));
+        Assert.That(run.SpecialCards, Is.Empty);
+        Assert.That(run.CpuInitialLife, Is.EqualTo(115));
+        run.CaptureVictory(player);
+        Assert.That(run.CpuInitialLife, Is.EqualTo(130));
     }
 
     [Test]

@@ -188,10 +188,10 @@ public sealed class CatalogCharacterizationTests
         yield return Level(2, 45, SpecialCardId.Rain, CpuFixedCardCondition.AtMostNiso, SpecialCardId.Seal, CpuFixedCardCondition.AtLeastNiso);
         yield return Level(3, 55, SpecialCardId.Bonus15, CpuFixedCardCondition.AtLeastIsso, SpecialCardId.Seal, CpuFixedCardCondition.AtLeastNiso);
         yield return Level(4, 70, SpecialCardId.Festival, CpuFixedCardCondition.AtMostSanju, SpecialCardId.Seal, CpuFixedCardCondition.AtLeastNiso);
-        yield return Level(5, 90, SpecialCardId.Swap, CpuFixedCardCondition.AtMostIsso, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostIsso);
-        yield return Level(6, 115, SpecialCardId.Curse, CpuFixedCardCondition.AtLeastNiso, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostIsso);
-        yield return Level(7, 145, SpecialCardId.Bet, CpuFixedCardCondition.NisoThroughSuzi, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostIsso);
-        yield return Level(8, 180, SpecialCardId.DoubleScore, CpuFixedCardCondition.AtLeastNiso, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostIsso);
+        yield return Level(5, 90, SpecialCardId.Swap, CpuFixedCardCondition.AtMostIsso, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostNiso);
+        yield return Level(6, 115, SpecialCardId.Curse, CpuFixedCardCondition.AtLeastNiso, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostNiso);
+        yield return Level(7, 145, SpecialCardId.Bet, CpuFixedCardCondition.AtMostSanju, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostNiso);
+        yield return Level(8, 180, SpecialCardId.DoubleScore, CpuFixedCardCondition.AtLeastNiso, SpecialCardId.Aiko, CpuFixedCardCondition.AtMostNiso);
         yield return Level(9, 220, SpecialCardId.Oni, CpuFixedCardCondition.Always, SpecialCardId.Curse, CpuFixedCardCondition.AtLeastNiso);
     }
 

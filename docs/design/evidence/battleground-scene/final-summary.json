@@ -1,0 +1,22 @@
+{
+  "passed": 325,
+  "total": 325,
+  "failed": 0,
+  "missingExistingFiles": [],
+  "changedExistingFiles": [
+    "Assets\\Editor\\Validation\\UiPrefabBuildValidator.cs",
+    "Assets\\Scripts\\UI\\Gameplay\\GameplayUiReferences.cs",
+    "Assets\\Scripts\\UI\\Menu\\TitleUIManager.cs",
+    "Assets\\Scripts\\UI\\Presentation\\GameEndNavigationService.cs",
+    "ProjectSettings\\EditorBuildSettings.asset"
+  ],
+  "startUtc": "2026-11-21 01:15:56Z",
+  "skipped": 0,
+  "endUtc": "2026-11-21 01:15:59Z",
+  "result": "Passed",
+  "unchanged": [
+    "Assets/Scenes/latest.unity",
+    "Assets/Fonts/YujiSyuku-Regular SDF.asset",
+    "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+  ]
+}

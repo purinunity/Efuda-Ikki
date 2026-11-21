@@ -176,7 +176,7 @@ public static class NovemberUiAuthoring
         if (texts.Length != 7 || texts.Any(text => text.font != font || text.fontSharedMaterial != font.material))
             throw new InvalidOperationException("Numeric fonts/materials are inconsistent.");
         foreach (TextMeshProUGUI text in texts.Where(text => text.name.Contains("Score") || text.name.EndsWith("LifeDeduction")))
-            if (text.enableAutoSizing || text.fontSize != 36f) throw new InvalidOperationException("Score/deduction size changed.");
+            if (text.enableAutoSizing || text.fontSize != 60f) throw new InvalidOperationException("Score/deduction size changed.");
     }
 
     private static void ValidatePopup(ShowdownCutInPopup popup)

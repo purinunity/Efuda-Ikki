@@ -24,7 +24,8 @@ public sealed class BattleGroundFlow
 
     public void Initialize(GameModeData mode)
     {
-        Run = new BattleGroundRunState(mode.SelectedSpecialCardDatas);
+        Run = new BattleGroundRunState(null);
+        mode.ClearSpecialCards();
         mode.SetCurrentLevel(opponents.Select(mode.CurrentLevel, false));
         mode.ResetWinStreak();
     }
@@ -33,7 +34,7 @@ public sealed class BattleGroundFlow
     {
         mode.IncrementWinStreak();
         Run.CaptureVictory(player);
-        mode.ReplaceSpecialCards(Run.SpecialCards);
+        mode.ClearSpecialCards();
     }
 
     public void SelectNextOpponent(GameModeData mode)

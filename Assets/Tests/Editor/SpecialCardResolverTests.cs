@@ -35,6 +35,25 @@ public sealed class SpecialCardResolverTests
         Assert.That(result.EffectSteps, Is.Empty);
     }
 
+    [TestCase(0)]
+    [TestCase(1)]
+    public void TwentyVersusFive_DisplaysAndCommitsFifteenOnlyOnce(int winner)
+    {
+        GameState state = CreateGameState(PairHand(), PairHand());
+        SelectSpecialCard(state, winner, SpecialCardId.Bonus15);
+        var service = new ShowdownFlowService(state, null);
+        PreparedShowdown prepared = service.PrepareShowdown();
+        var display = new ShowdownCutInDataBuilder(state, null).Build(prepared.Result);
+        Assert.That(prepared.Result.Damage, Is.EqualTo(15));
+        Assert.That(display.Damage, Is.EqualTo(15));
+        Assert.That(winner == 0 ? display.CpuLifeAfter : display.PlayerLifeAfter, Is.EqualTo(85));
+        ShowdownCommitResult first = service.Commit(prepared, 1);
+        Assert.That(service.Commit(prepared, 1), Is.SameAs(first));
+        Assert.That(state.PlayerStates[1-winner].LifePoints, Is.EqualTo(85));
+        Assert.That(state.PlayerStates[winner].LifePoints, Is.EqualTo(100));
+        Assert.That(first.RoundResult.Damage, Is.EqualTo(15));
+    }
+
     [Test]
     public void LegacyResolveOverload_AcceptsNullFestivalOverride()
     {
@@ -88,7 +107,7 @@ public sealed class SpecialCardResolverTests
         Assert.That(result.Hands[0].Score, Is.EqualTo(expectedScore));
         Assert.That(result.Hands[1].Score, Is.EqualTo(5));
         Assert.That(result.WinnerIndex, Is.EqualTo(0));
-        Assert.That(result.Damage, Is.EqualTo(expectedScore));
+        Assert.That(result.Damage, Is.EqualTo(expectedScore - 5));
     }
 
     [Test]
@@ -115,11 +134,11 @@ public sealed class SpecialCardResolverTests
 
         Assert.That(result.Hands[0].Score, Is.EqualTo(10));
         Assert.That(result.WinnerIndex, Is.EqualTo(0));
-        Assert.That(result.Damage, Is.EqualTo(10));
+        Assert.That(result.Damage, Is.EqualTo(5));
     }
 
     [TestCase(0, 0, 1, 5)]
-    [TestCase(1, 10, 0, 10)]
+    [TestCase(1, 10, 0, 5)]
     public void Bet_UsesInjectedRandomSource(int randomValue, int expectedPlayerScore, int winner, int damage)
     {
         GameState gameState = CreateGameState(PairHand(), PairHand());
@@ -135,7 +154,7 @@ public sealed class SpecialCardResolverTests
     }
 
     [TestCase(0, 0, 1, 5)]
-    [TestCase(1, 25, 0, 25)]
+    [TestCase(1, 25, 0, 20)]
     public void Festival_UsesInjectedRandomSourceAndClampsAtZero(
         int randomValue,
         int expectedPlayerScore,
@@ -194,7 +213,7 @@ public sealed class SpecialCardResolverTests
         Assert.That(result.Hands[1].CurrentRank, Is.EqualTo(HandEvaluator.HandRank.Niso));
         Assert.That(result.Hands[1].Score, Is.EqualTo(10));
         Assert.That(result.WinnerIndex, Is.EqualTo(1));
-        Assert.That(result.Damage, Is.EqualTo(10));
+        Assert.That(result.Damage, Is.EqualTo(5));
     }
 
     [Test]
@@ -224,7 +243,7 @@ public sealed class SpecialCardResolverTests
         Assert.That(result.EffectSteps[1].OwnerPlayerId, Is.EqualTo(1));
         Assert.That(result.EffectSteps[1].WasSealed, Is.True);
         Assert.That(result.WinnerIndex, Is.EqualTo(0), "Aiko must not apply after Seal.");
-        Assert.That(result.Damage, Is.EqualTo(10));
+        Assert.That(result.Damage, Is.EqualTo(5));
     }
 
     [Test]

@@ -263,8 +263,25 @@ public sealed class SessionBoundaryTests
                 data.number = (Number)rank;
                 pool.cardList.Add(MakeCard(data));
             }
-        return new MatchFlow(state, pool, null, null, null, null,
-            new CpuSetupService(state, null, null, null, null, 0, null), views, null, (min, max) => min);
+        Cards playerSpecial = MakeSpecialPool("Player special pool");
+        Cards cpuSpecial = MakeSpecialPool("CPU special pool");
+        return new MatchFlow(state, pool, null, null, null, playerSpecial,
+            new CpuSetupService(state, null, null, playerSpecial, cpuSpecial, 0, null), views, null, (min, max) => min);
+    }
+
+    private Cards MakeSpecialPool(string name)
+    {
+        var root = Track(new GameObject(name));
+        root.SetActive(false);
+        var pool = root.AddComponent<Cards>();
+        foreach (string id in EfudaIkki.Core.BattleGroundSpecialCardPolicy.RequiredCardIds)
+        {
+            SpecialCardCatalog.TryGet(id, out var entry);
+            var data = Track(ScriptableObject.CreateInstance<CardData>());
+            data.name = entry.LegacyAssetNames[0];
+            pool.cardList.Add(MakeCard(data));
+        }
+        return pool;
     }
 
     private Card MakeCard(CardData data)

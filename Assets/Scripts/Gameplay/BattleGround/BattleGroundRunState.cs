@@ -12,6 +12,7 @@ public sealed class BattleGroundRunState
 
     public int PlayerLife { get; private set; } = MaxLife;
     public int WinStreak { get; private set; }
+    public int CpuInitialLife => (int)Math.Min(int.MaxValue, 100L + 15L * WinStreak);
     public IReadOnlyList<CardData> SpecialCards => specialCards;
 
     public BattleGroundRunState(IEnumerable<CardData> initialCards)
@@ -29,10 +30,8 @@ public sealed class BattleGroundRunState
         if (player != null)
         {
             PlayerLife = Mathf.Clamp(player.LifePoints, 0, MaxLife);
-            var used = new HashSet<CardData>(
-                player.UsedSpecialCards.Where(card => card != null).Select(card => card.CardData));
-            specialCards.RemoveAll(card => card == null || used.Contains(card));
         }
+        specialCards.Clear();
         WinStreak++;
     }
 

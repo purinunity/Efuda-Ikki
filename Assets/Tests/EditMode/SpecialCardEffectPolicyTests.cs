@@ -145,13 +145,32 @@ namespace EfudaIkki.Core.Tests
         }
 
         [Test]
-        public void WinnerDamage_EqualsFinalWinningScore()
+        public void WinnerDamage_EqualsFinalScoreDifference()
         {
             SpecialCardResolutionResult result = Resolve(
                 new[] { HandRole.Sanju, HandRole.Isso });
 
             Assert.That(result.WinnerIndex, Is.EqualTo(0));
-            Assert.That(result.Damage, Is.EqualTo(20));
+            Assert.That(result.Damage, Is.EqualTo(15));
+        }
+
+        [TestCase(HandRole.Sanju, HandRole.Isso, 15)]
+        [TestCase(HandRole.Isso, HandRole.Sanju, 15)]
+        [TestCase(HandRole.Sanju, HandRole.Miezu, 20)]
+        [TestCase(HandRole.Sanju, HandRole.Sanju, 0)]
+        public void Damage_UsesBothFinalScores(HandRole player, HandRole cpu, int expected)
+        {
+            Assert.That(Resolve(new[] { player, cpu }).Damage, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void Damage_RejectsMissingOpponentAndInvalidWinner()
+        {
+            var hands = Resolve(new[] { HandRole.Sanju, HandRole.Isso }).Hands;
+            Assert.That(SpecialCardOutcomeCalculator.CalculateDamage(null, 0), Is.Zero);
+            Assert.That(SpecialCardOutcomeCalculator.CalculateDamage(hands, -1), Is.Zero);
+            Assert.That(SpecialCardOutcomeCalculator.CalculateDamage(hands, 2), Is.Zero);
+            Assert.That(SpecialCardOutcomeCalculator.CalculateDamage(new[] { hands[0] }, 0), Is.Zero);
         }
 
         private static SpecialCardEffectInput E(

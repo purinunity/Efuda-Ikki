@@ -15,6 +15,7 @@ public class CPUController : Controller
     private CpuDifficultySettings defaultDifficultySettings;
     private CpuLevelDefinition currentLevelDefinition = CpuLevelCatalog.GetLevel(CpuLevelCatalog.MinLevel);
     private IRandomSource randomSource;
+    private bool isBattleGround;
 
     private IRandomSource RandomSource => randomSource ?? (randomSource = new UnityRandomSource());
 
@@ -32,8 +33,11 @@ public class CPUController : Controller
 
     public void ApplyLevelDefinition(CpuLevelDefinition levelDefinition)
     {
+        isBattleGround = false;
         currentLevelDefinition = levelDefinition ?? CpuLevelCatalog.GetLevel(CpuLevelCatalog.MinLevel);
     }
+
+    public void SetBattleGroundMode(bool enabled) => isBattleGround = enabled;
 
     public void SetDecisionStrengths(float exchangeStrength, float specialCardStrength)
     {
@@ -83,6 +87,17 @@ public class CPUController : Controller
         List<Card> cpuSpecialCards = cpuState.SpecialCards;
         if (cpuSpecialCards == null || cpuSpecialCards.Count == 0)
         {
+            return;
+        }
+
+        if (isBattleGround)
+        {
+            // Keep empty/used slots in place so the four roles never shift.
+            string[] slots = cpuSpecialCards.Select(card =>
+                card != null && !cpuState.IsSpecialCardUsed(card) ? GetStableSpecialCardId(card) : null).ToArray();
+            int index = BattleGroundSpecialCardPolicy.SelectCardIndex(slots,
+                (HandRole)(int)EvaluateCpuHandRank(gameState, cpuState), cpuState.LifePoints, RandomSource);
+            CardSelectionUtility.SelectOnly(cpuSpecialCards, index >= 0 ? cpuSpecialCards[index] : null);
             return;
         }
 

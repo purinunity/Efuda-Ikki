@@ -28,6 +28,7 @@ public sealed class MatchFlow : IMatchFlow
     private readonly BattleGroundVisualTheme theme;
     private readonly Func<int, int, int> randomRange;
     private readonly List<MatchRoundResult> results = new List<MatchRoundResult>();
+    private readonly BattleGroundSpecialCardService battleGroundCards;
     private GameUiUpdateService uiUpdates;
     private bool gameOver;
     private int generation;
@@ -48,6 +49,7 @@ public sealed class MatchFlow : IMatchFlow
         this.ui = ui;
         this.specialCards = specialCards;
         this.setup = setup;
+        battleGroundCards = setup.CreateBattleGroundSpecialCardService();
         this.presentation = presentation;
         this.theme = theme;
         this.randomRange = randomRange ?? UnityEngine.Random.Range;
@@ -61,6 +63,7 @@ public sealed class MatchFlow : IMatchFlow
         if (player != null) player.CancelPendingInput();
         if (ui != null) ui.SetPlayerSpecialCardInputEnabled(false);
         state.SetWaitingForHandReveal(false);
+        if (cpu != null) cpu.SetBattleGroundMode(false);
     }
 
     public void Surrender()
@@ -94,10 +97,15 @@ public sealed class MatchFlow : IMatchFlow
         if (run != null && state.PlayerStates.Count >= 2)
         {
             state.PlayerStates[0].SetLifePoints(run.PlayerLife);
-            state.PlayerStates[1].SetLifePoints(PlayerState.DefaultLifePoints);
-            mode.ReplaceSpecialCards(run.SpecialCards);
+            state.PlayerStates[1].SetLifePoints(run.CpuInitialLife);
         }
-        setup.ApplySpecialCardsForLevel(mode, mode.CurrentLevel);
+        if (cpu != null) cpu.SetBattleGroundMode(run != null);
+        if (run == null) setup.ApplySpecialCardsForLevel(mode, mode.CurrentLevel);
+        else if (!battleGroundCards.TryDeal(state))
+        {
+            Cancel();
+            yield break;
+        }
         ui?.ResetSpecialCardAreasForNewMatch();
         ResetSpecialSelection();
         if (run != null) theme?.Activate(mode.CurrentLevel);
@@ -116,6 +124,16 @@ public sealed class MatchFlow : IMatchFlow
 
         while (IsCurrent(version) && !gameOver)
         {
+            if (run != null && state.RoundNumber > 1)
+            {
+                if (!battleGroundCards.TryDeal(state))
+                {
+                    Cancel();
+                    yield break;
+                }
+                ui?.ResetSpecialCardAreasForNewMatch();
+                ResetSpecialSelection();
+            }
             var round = new RoundFlowService(state, allCards, controllers,
                 uiUpdates.WaitForUpdate, () => gameOver || !IsCurrent(version));
             yield return round.InitializeRound();
