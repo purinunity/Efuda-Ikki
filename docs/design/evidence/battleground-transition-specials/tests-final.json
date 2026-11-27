@@ -1,0 +1,2713 @@
+{
+  "status": "completed",
+  "mode": "EditMode",
+  "startedAt": "11/27/2026 15:06:11",
+  "completedAt": "2026-11-27T15:06:49.2974706Z",
+  "total": 337,
+  "ranAny": true,
+  "passed": 337,
+  "failed": 0,
+  "skipped": 0,
+  "inconclusive": 0,
+  "finishedCount": 273,
+  "durationSeconds": 4.0367185,
+  "results": [
+    {
+      "name": "Herb_HealsFiftyAndCapsAtOneHundred",
+      "fullName": "BattleGroundModeTests.Herb_HealsFiftyAndCapsAtOneHundred",
+      "status": "passed",
+      "durationSeconds": 0.0098866,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "OpponentSelector_UsesLevelsOneThroughNineAndExcludesPrevious",
+      "fullName": "BattleGroundModeTests.OpponentSelector_UsesLevelsOneThroughNineAndExcludesPrevious",
+      "status": "passed",
+      "durationSeconds": 0.0012451,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RunState_CarriesLifeButNotCardsAndIncreasesCpuLifeAfterVictory",
+      "fullName": "BattleGroundModeTests.RunState_CarriesLifeButNotCardsAndIncreasesCpuLifeAfterVictory",
+      "status": "passed",
+      "durationSeconds": 0.0037454,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RunState_StartsAtOneHundredAndKeepsAtMostFourUniqueCards",
+      "fullName": "BattleGroundModeTests.RunState_StartsAtOneHundredAndKeepsAtMostFourUniqueCards",
+      "status": "passed",
+      "durationSeconds": 0.0013265,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialReward_DoesNotDuplicateAndNeverExceedsFourCards",
+      "fullName": "BattleGroundModeTests.SpecialReward_DoesNotDuplicateAndNeverExceedsFourCards",
+      "status": "passed",
+      "durationSeconds": 0.0008843,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialReward_HasNoCandidatesWhenEveryUnlockedCardIsOwned",
+      "fullName": "BattleGroundModeTests.SpecialReward_HasNoCandidatesWhenEveryUnlockedCardIsOwned",
+      "status": "passed",
+      "durationSeconds": 0.0002305,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "VisualAsset_ContainsEveryBattleGroundMapping",
+      "fullName": "BattleGroundModeTests.VisualAsset_ContainsEveryBattleGroundMapping",
+      "status": "passed",
+      "durationSeconds": 0.0086157,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CancelAndDisable_HideGameplayBeforeRestoringNormalTheme",
+      "fullName": "BattleGroundSceneTests.CancelAndDisable_HideGameplayBeforeRestoringNormalTheme",
+      "status": "passed",
+      "durationSeconds": 5.2125392,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DedicatedScene_IsSelfContainedUsesSharedPrefabsAndIsEnabledInBuild",
+      "fullName": "BattleGroundSceneTests.DedicatedScene_IsSelfContainedUsesSharedPrefabsAndIsEnabledInBuild",
+      "status": "passed",
+      "durationSeconds": 0.1197055,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DirectUnlockedScene_StartsAFreshRunAndVictoryStaysInDedicatedScene",
+      "fullName": "BattleGroundSceneTests.DirectUnlockedScene_StartsAFreshRunAndVictoryStaysInDedicatedScene",
+      "status": "passed",
+      "durationSeconds": 7.5982262,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LockedDedicatedScene_ReturnsToMainMenuWithoutUnlocking",
+      "fullName": "BattleGroundSceneTests.LockedDedicatedScene_ReturnsToMainMenuWithoutUnlocking",
+      "status": "passed",
+      "durationSeconds": 4.765551,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SceneRoundTrip_SurrenderReturnsToMenuAndAnotherRunStartsFresh",
+      "fullName": "BattleGroundSceneTests.SceneRoundTrip_SurrenderReturnsToMenuAndAnotherRunStartsFresh",
+      "status": "passed",
+      "durationSeconds": 7.805475,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuFixedConditionEnumValues_StayAlignedWithCorePolicy",
+      "fullName": "CatalogCharacterizationTests.CpuFixedConditionEnumValues_StayAlignedWithCorePolicy",
+      "status": "passed",
+      "durationSeconds": 0.0009693,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevelCatalog_ClampsOutsideRangeAndDifficultyDefaultsStayStable",
+      "fullName": "CatalogCharacterizationTests.CpuLevelCatalog_ClampsOutsideRangeAndDifficultyDefaultsStayStable",
+      "status": "passed",
+      "durationSeconds": 0.0003302,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_1",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_1",
+      "status": "passed",
+      "durationSeconds": 0.0005556,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_2",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_2",
+      "status": "passed",
+      "durationSeconds": 0.0000635,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_3",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_3",
+      "status": "passed",
+      "durationSeconds": 0.0000474,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_4",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_4",
+      "status": "passed",
+      "durationSeconds": 0.0000567,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_5",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_5",
+      "status": "passed",
+      "durationSeconds": 0.0000446,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_6",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_6",
+      "status": "passed",
+      "durationSeconds": 0.0000424,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_7",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_7",
+      "status": "passed",
+      "durationSeconds": 0.0000443,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_8",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_8",
+      "status": "passed",
+      "durationSeconds": 0.0000576,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CpuLevel_9",
+      "fullName": "CatalogCharacterizationTests.CpuLevel_9",
+      "status": "passed",
+      "durationSeconds": 0.000044,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RegisteredCardDataIdentity_IsPreferredWhenAssetNameIsUnknown",
+      "fullName": "CatalogCharacterizationTests.RegisteredCardDataIdentity_IsPreferredWhenAssetNameIsUnknown",
+      "status": "passed",
+      "durationSeconds": 0.0013024,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardLegacyAssetNames_RemainFallbackMappings",
+      "fullName": "CatalogCharacterizationTests.SpecialCardLegacyAssetNames_RemainFallbackMappings",
+      "status": "passed",
+      "durationSeconds": 0.00136,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardResource_MapsEveryCardDataAndTooltipByStableId",
+      "fullName": "CatalogCharacterizationTests.SpecialCardResource_MapsEveryCardDataAndTooltipByStableId",
+      "status": "passed",
+      "durationSeconds": 0.0019484,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCards_KeepStableIdsPrioritiesAndUnlockOrder",
+      "fullName": "CatalogCharacterizationTests.SpecialCards_KeepStableIdsPrioritiesAndUnlockOrder",
+      "status": "passed",
+      "durationSeconds": 0.0031999,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "StageCharacters_KeepStableIdsAndOneBasedLevels",
+      "fullName": "CatalogCharacterizationTests.StageCharacters_KeepStableIdsAndOneBasedLevels",
+      "status": "passed",
+      "durationSeconds": 0.0008037,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DisabledPlayerController_CancelsRoundBeforeShowdownCanContinue",
+      "fullName": "FlowSafetyTests.DisabledPlayerController_CancelsRoundBeforeShowdownCanContinue",
+      "status": "passed",
+      "durationSeconds": 0.0015473,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "HandRevealState_KeepsSpecialSelectionOpenUntilExplicitLock",
+      "fullName": "FlowSafetyTests.HandRevealState_KeepsSpecialSelectionOpenUntilExplicitLock",
+      "status": "passed",
+      "durationSeconds": 0.0003151,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InitialParent_DeterminesFirstPlayer_ThenAlternatesNextRound(0,1)",
+      "fullName": "FlowSafetyTests.InitialParent_DeterminesFirstPlayer_ThenAlternatesNextRound(0,1)",
+      "status": "passed",
+      "durationSeconds": 0.0002501,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InitialParent_DeterminesFirstPlayer_ThenAlternatesNextRound(1,0)",
+      "fullName": "FlowSafetyTests.InitialParent_DeterminesFirstPlayer_ThenAlternatesNextRound(1,0)",
+      "status": "passed",
+      "durationSeconds": 0.0000619,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "NextRound_ClearsSpecialCardChoiceButPreservesUsedCards",
+      "fullName": "FlowSafetyTests.NextRound_ClearsSpecialCardChoiceButPreservesUsedCards",
+      "status": "passed",
+      "durationSeconds": 0.0007795,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "NullControllerResult_IsHandledAsNoDiscardAndRoundCompletes",
+      "fullName": "FlowSafetyTests.NullControllerResult_IsHandledAsNoDiscardAndRoundCompletes",
+      "status": "passed",
+      "durationSeconds": 0.0033417,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SessionCancel_CompletesPendingPlayerInputAsCancelled",
+      "fullName": "FlowSafetyTests.SessionCancel_CompletesPendingPlayerInputAsCancelled",
+      "status": "passed",
+      "durationSeconds": 0.0006684,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ShowdownCommit_AppliesDamageAndConsumesSpecialCardOnlyOnce",
+      "fullName": "FlowSafetyTests.ShowdownCommit_AppliesDamageAndConsumesSpecialCardOnlyOnce",
+      "status": "passed",
+      "durationSeconds": 0.0124047,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ShowdownCommit_WhenLifeReachesZero_ReportsWinnerImmediately",
+      "fullName": "FlowSafetyTests.ShowdownCommit_WhenLifeReachesZero_ReportsWinnerImmediately",
+      "status": "passed",
+      "durationSeconds": 0.0007112,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ShowdownCutIn_UsesNoSpecialCardSpriteForBothSidesWhenNothingWasSelected",
+      "fullName": "FlowSafetyTests.ShowdownCutIn_UsesNoSpecialCardSpriteForBothSidesWhenNothingWasSelected",
+      "status": "passed",
+      "durationSeconds": 0.0027956,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ShowdownResult_UsesNoSpecialCardSpriteWhenPlayerSelectedNothing",
+      "fullName": "FlowSafetyTests.ShowdownResult_UsesNoSpecialCardSpriteWhenPlayerSelectedNothing",
+      "status": "passed",
+      "durationSeconds": 0.0007695,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CorruptJson_FallsBackToDefaultsAndRepairsSaveData",
+      "fullName": "GameProgressStoreTests.CorruptJson_FallsBackToDefaultsAndRepairsSaveData",
+      "status": "passed",
+      "durationSeconds": 0.0015974,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "EmptyRepository_LoadsAndAutoSavesCurrentDefaults",
+      "fullName": "GameProgressStoreTests.EmptyRepository_LoadsAndAutoSavesCurrentDefaults",
+      "status": "passed",
+      "durationSeconds": 0.0002874,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FailedFlush_IsRetriedEvenWhenInMemoryValuesAlreadyMatch",
+      "fullName": "GameProgressStoreTests.FailedFlush_IsRetriedEvenWhenInMemoryValuesAlreadyMatch",
+      "status": "passed",
+      "durationSeconds": 0.0008938,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FinalVictoryAndBattleGroundStreak_AreMonotonic",
+      "fullName": "GameProgressStoreTests.FinalVictoryAndBattleGroundStreak_AreMonotonic",
+      "status": "passed",
+      "durationSeconds": 0.0002608,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidPrimary_RecoversLatestProgressFromBackup(\"{ broken\")",
+      "fullName": "GameProgressStoreTests.InvalidPrimary_RecoversLatestProgressFromBackup(\"{ broken\")",
+      "status": "passed",
+      "durationSeconds": 0.000675,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidPrimary_RecoversLatestProgressFromBackup(\"{}\")",
+      "fullName": "GameProgressStoreTests.InvalidPrimary_RecoversLatestProgressFromBackup(\"{}\")",
+      "status": "passed",
+      "durationSeconds": 0.0004109,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidPrimary_RecoversLatestProgressFromBackup(\"null\")",
+      "fullName": "GameProgressStoreTests.InvalidPrimary_RecoversLatestProgressFromBackup(\"null\")",
+      "status": "passed",
+      "durationSeconds": 0.0004691,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidPrimary_RecoversLatestProgressFromBackup(\"[]\")",
+      "fullName": "GameProgressStoreTests.InvalidPrimary_RecoversLatestProgressFromBackup(\"[]\")",
+      "status": "passed",
+      "durationSeconds": 0.0003962,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidPrimary_RecoversLatestProgressFromBackup(\"{\\\"unrelated\\\":true}\")",
+      "fullName": "GameProgressStoreTests.InvalidPrimary_RecoversLatestProgressFromBackup(\"{\\\"unrelated\\\":true}\")",
+      "status": "passed",
+      "durationSeconds": 0.0003811,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidPrimaryAndBackup_RecoverLegacyProgress",
+      "fullName": "GameProgressStoreTests.InvalidPrimaryAndBackup_RecoverLegacyProgress",
+      "status": "passed",
+      "durationSeconds": 0.0006279,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidVictoryLevel_DoesNotUnlockOrWriteProgress(0)",
+      "fullName": "GameProgressStoreTests.InvalidVictoryLevel_DoesNotUnlockOrWriteProgress(0)",
+      "status": "passed",
+      "durationSeconds": 0.000375,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InvalidVictoryLevel_DoesNotUnlockOrWriteProgress(10)",
+      "fullName": "GameProgressStoreTests.InvalidVictoryLevel_DoesNotUnlockOrWriteProgress(10)",
+      "status": "passed",
+      "durationSeconds": 0.0001099,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LegacyKeys_AreStillReadWithOriginalMeaning",
+      "fullName": "GameProgressStoreTests.LegacyKeys_AreStillReadWithOriginalMeaning",
+      "status": "passed",
+      "durationSeconds": 0.0002346,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MissingPrimary_RecoversBackupAndHasSaveDataDoesNotWrite",
+      "fullName": "GameProgressStoreTests.MissingPrimary_RecoversBackupAndHasSaveDataDoesNotWrite",
+      "status": "passed",
+      "durationSeconds": 0.0002034,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MutatingLoadedSnapshot_DoesNotChangeSavedProgress",
+      "fullName": "GameProgressStoreTests.MutatingLoadedSnapshot_DoesNotChangeSavedProgress",
+      "status": "passed",
+      "durationSeconds": 0.000166,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "NewerSchema_IsReadableButNeverOverwrittenByOlderBuild",
+      "fullName": "GameProgressStoreTests.NewerSchema_IsReadableButNeverOverwrittenByOlderBuild",
+      "status": "passed",
+      "durationSeconds": 0.0003335,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "OldJsonWithoutCardCount_MigratesAndPersistsUnlocks",
+      "fullName": "GameProgressStoreTests.OldJsonWithoutCardCount_MigratesAndPersistsUnlocks",
+      "status": "passed",
+      "durationSeconds": 0.0001951,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "OutOfRangeJson_IsNormalizedAndAutoSavedOnce",
+      "fullName": "GameProgressStoreTests.OutOfRangeJson_IsNormalizedAndAutoSavedOnce",
+      "status": "passed",
+      "durationSeconds": 0.0002183,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ProgressSurvivesRepositoryRestartWithoutManualSave",
+      "fullName": "GameProgressStoreTests.ProgressSurvivesRepositoryRestartWithoutManualSave",
+      "status": "passed",
+      "durationSeconds": 0.0002359,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RepeatedReadsAndLowerRecords_DoNotFlushAgain",
+      "fullName": "GameProgressStoreTests.RepeatedReadsAndLowerRecords_DoNotFlushAgain",
+      "status": "passed",
+      "durationSeconds": 0.0002579,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ResetProgress_ReplacesBackupSoDeletedProgressCannotReturn",
+      "fullName": "GameProgressStoreTests.ResetProgress_ReplacesBackupSoDeletedProgressCannotReturn",
+      "status": "passed",
+      "durationSeconds": 0.0002529,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ResetProgress_RestoresDefaultsAndAutoSavesCompatibilityKeys",
+      "fullName": "GameProgressStoreTests.ResetProgress_RestoresDefaultsAndAutoSavesCompatibilityKeys",
+      "status": "passed",
+      "durationSeconds": 0.0002865,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "UnlockAllProgress_UnlocksEveryModeStageAndSpecialCard",
+      "fullName": "GameProgressStoreTests.UnlockAllProgress_UnlocksEveryModeStageAndSpecialCard",
+      "status": "passed",
+      "durationSeconds": 0.0002151,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "VictoryProgress_PreservesJsonFieldsAndSynchronizesLegacyKeys",
+      "fullName": "GameProgressStoreTests.VictoryProgress_PreservesJsonFieldsAndSynchronizesLegacyKeys",
+      "status": "passed",
+      "durationSeconds": 0.0002898,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "InactiveSceneAuthoredShowdownPopup_DisplaysSprites",
+      "fullName": "LatestScenePlayModeIntegrationTests.InactiveSceneAuthoredShowdownPopup_DisplaysSprites",
+      "status": "passed",
+      "durationSeconds": 3.8456366,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_OpensByAssetPathAndEntersPlayMode",
+      "fullName": "LatestScenePlayModeIntegrationTests.LatestScene_OpensByAssetPathAndEntersPlayMode",
+      "status": "passed",
+      "durationSeconds": 3.9828167,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(5)",
+      "fullName": "NovemberBattleGroundTests.IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(5)",
+      "status": "passed",
+      "durationSeconds": 0.0017667,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(6)",
+      "fullName": "NovemberBattleGroundTests.IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(6)",
+      "status": "passed",
+      "durationSeconds": 0.0000735,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(7)",
+      "fullName": "NovemberBattleGroundTests.IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(7)",
+      "status": "passed",
+      "durationSeconds": 0.0000534,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(8)",
+      "fullName": "NovemberBattleGroundTests.IkkiFixedSlotTwo_IncludesTwoPairsButExcludesThreeOfAKind(8)",
+      "status": "passed",
+      "durationSeconds": 0.0000525,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiLevelSevenBet_IncludesAllRolesUpToThreeOfAKind",
+      "fullName": "NovemberBattleGroundTests.IkkiLevelSevenBet_IncludesAllRolesUpToThreeOfAKind",
+      "status": "passed",
+      "durationSeconds": 0.000185,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MatchDeal_UsesSeparatePoolsResetsUsageAndDoesNotDependOnUnlocks",
+      "fullName": "NovemberBattleGroundTests.MatchDeal_UsesSeparatePoolsResetsUsageAndDoesNotDependOnUnlocks",
+      "status": "passed",
+      "durationSeconds": 0.0065504,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MissingPoolCard_AbortsWithoutChangingEitherHand",
+      "fullName": "NovemberBattleGroundTests.MissingPoolCard_AbortsWithoutChangingEitherHand",
+      "status": "passed",
+      "durationSeconds": 0.003306,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Session_TwoWinsAndLossSkipsRewardsAndSavesBeforeReturningToMenu",
+      "fullName": "NovemberBattleGroundTests.Session_TwoWinsAndLossSkipsRewardsAndSavesBeforeReturningToMenu",
+      "status": "passed",
+      "durationSeconds": 0.0157277,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CutInBuilder_PassesActualSelectedCardDataToBothTooltipTargets",
+      "fullName": "NovemberUiRequestTests.CutInBuilder_PassesActualSelectedCardDataToBothTooltipTargets",
+      "status": "passed",
+      "durationSeconds": 0.0052753,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0173495,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0101694,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0081967,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0078452,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.00784,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.009025,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0080962,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0082729,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0092656,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Birds)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Birds)",
+      "status": "passed",
+      "durationSeconds": 0.0093777,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.006718,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0071674,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0073826,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0075746,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.008256,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0079091,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0095178,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0095637,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0088756,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Flowers)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Flowers)",
+      "status": "passed",
+      "durationSeconds": 0.0119079,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0099899,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0100316,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0099785,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0089683,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0079371,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0095606,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0085924,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0075777,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0081431,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Wind)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Wind)",
+      "status": "passed",
+      "durationSeconds": 0.0078495,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(0,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0067388,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(1,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0069903,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(2,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0067004,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(3,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0072769,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(4,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0072889,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(5,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0068106,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(6,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0074772,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(7,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.007445,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(8,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0071356,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Moon)",
+      "fullName": "NovemberUiRequestTests.DiscardRows_AreSortedCenteredAndStableAcrossReopen(13,Moon)",
+      "status": "passed",
+      "durationSeconds": 0.0076514,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "NumericFont_ContainsAllScoreAndNegativeNumberCharacters",
+      "fullName": "NovemberUiRequestTests.NumericFont_ContainsAllScoreAndNegativeNumberCharacters",
+      "status": "passed",
+      "durationSeconds": 0.0004003,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "BattleGroundSession_EachWinSavesBestStreakBeforeNextMatch",
+      "fullName": "ProgressAutoSaveIntegrationTests.BattleGroundSession_EachWinSavesBestStreakBeforeNextMatch",
+      "status": "passed",
+      "durationSeconds": 0.0035105,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiSession_WinningSavesBeforeResultScreen(1)",
+      "fullName": "ProgressAutoSaveIntegrationTests.IkkiSession_WinningSavesBeforeResultScreen(1)",
+      "status": "passed",
+      "durationSeconds": 0.0016023,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "IkkiSession_WinningSavesBeforeResultScreen(9)",
+      "fullName": "ProgressAutoSaveIntegrationTests.IkkiSession_WinningSavesBeforeResultScreen(9)",
+      "status": "passed",
+      "durationSeconds": 0.0008592,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LosingOrCancellingSession_DoesNotChangeProgress(False)",
+      "fullName": "ProgressAutoSaveIntegrationTests.LosingOrCancellingSession_DoesNotChangeProgress(False)",
+      "status": "passed",
+      "durationSeconds": 0.0010183,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LosingOrCancellingSession_DoesNotChangeProgress(True)",
+      "fullName": "ProgressAutoSaveIntegrationTests.LosingOrCancellingSession_DoesNotChangeProgress(True)",
+      "status": "passed",
+      "durationSeconds": 0.0003646,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PlayerPrefs_NewRepositoryRestoresAllProgressFields",
+      "fullName": "ProgressAutoSaveIntegrationTests.PlayerPrefs_NewRepositoryRestoresAllProgressFields",
+      "status": "passed",
+      "durationSeconds": 0.0010263,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PlayerPrefs_ResetSurvivesRepositoryRecreation",
+      "fullName": "ProgressAutoSaveIntegrationTests.PlayerPrefs_ResetSurvivesRepositoryRecreation",
+      "status": "passed",
+      "durationSeconds": 0.0005915,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "StartupHook_AutoLoadsAndCreatesInitialSave",
+      "fullName": "ProgressAutoSaveIntegrationTests.StartupHook_AutoLoadsAndCreatesInitialSave",
+      "status": "passed",
+      "durationSeconds": 0.0004189,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardPreview_NonAdjacentRanksFillOneCenteredGroup",
+      "fullName": "Revision1024Tests.DiscardPreview_NonAdjacentRanksFillOneCenteredGroup",
+      "status": "passed",
+      "durationSeconds": 0.0061488,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardPreview_UsesBackgroundSuitOrder",
+      "fullName": "Revision1024Tests.DiscardPreview_UsesBackgroundSuitOrder",
+      "status": "passed",
+      "durationSeconds": 0.0007567,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_MenuScreensKeepActivePrefabRootsAndAuthoredReferences",
+      "fullName": "Revision1024Tests.LatestScene_MenuScreensKeepActivePrefabRootsAndAuthoredReferences",
+      "status": "passed",
+      "durationSeconds": 0.0017021,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MenuScreenSwitch_ChangesOnlyWrapperVisibility(False)",
+      "fullName": "Revision1024Tests.MenuScreenSwitch_ChangesOnlyWrapperVisibility(False)",
+      "status": "passed",
+      "durationSeconds": 0.0021002,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MenuScreenSwitch_ChangesOnlyWrapperVisibility(True)",
+      "fullName": "Revision1024Tests.MenuScreenSwitch_ChangesOnlyWrapperVisibility(True)",
+      "status": "passed",
+      "durationSeconds": 0.0007942,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "OniSprites_AreSeparatedByGameMode",
+      "fullName": "Revision1024Tests.OniSprites_AreSeparatedByGameMode",
+      "status": "passed",
+      "durationSeconds": 0.0260936,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PlayerSpecialDisplay_AlwaysEndsWithExactlyOneNoUseCard",
+      "fullName": "Revision1024Tests.PlayerSpecialDisplay_AlwaysEndsWithExactlyOneNoUseCard",
+      "status": "passed",
+      "durationSeconds": 0.0017798,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleListAndFramelessDeductions_MatchAuthoredLayout",
+      "fullName": "Revision1024Tests.RoleListAndFramelessDeductions_MatchAuthoredLayout",
+      "status": "passed",
+      "durationSeconds": 0.0149679,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "NullControllerResults_AreHandledAsNoDiscard",
+      "fullName": "RuntimeSafetyTests.NullControllerResults_AreHandledAsNoDiscard",
+      "status": "passed",
+      "durationSeconds": 0.0043198,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PresenterSnapshot_IsUnaffectedByLaterStateCollectionChanges",
+      "fullName": "RuntimeSafetyTests.PresenterSnapshot_IsUnaffectedByLaterStateCollectionChanges",
+      "status": "passed",
+      "durationSeconds": 0.0003699,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ShowdownCommit_AppliesDamageAndSpecialConsumptionOnce",
+      "fullName": "RuntimeSafetyTests.ShowdownCommit_AppliesDamageAndSpecialConsumptionOnce",
+      "status": "passed",
+      "durationSeconds": 0.0015431,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DiscardInput_ExplicitReferencesWorkWithRenamedButton",
+      "fullName": "SceneContractTests.DiscardInput_ExplicitReferencesWorkWithRenamedButton",
+      "status": "passed",
+      "durationSeconds": 0.0025962,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_CharacterManagerCpuSpritesMatchStableCharacterIds",
+      "fullName": "SceneContractTests.LatestScene_CharacterManagerCpuSpritesMatchStableCharacterIds",
+      "status": "passed",
+      "durationSeconds": 0.0016465,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_DiscardInputUsesAuthoredButtonAndImageReferences",
+      "fullName": "SceneContractTests.LatestScene_DiscardInputUsesAuthoredButtonAndImageReferences",
+      "status": "passed",
+      "durationSeconds": 0.0007933,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_KeepsMajorSerializedFieldNames",
+      "fullName": "SceneContractTests.LatestScene_KeepsMajorSerializedFieldNames",
+      "status": "passed",
+      "durationSeconds": 0.0028829,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_StageButtonsAndEverySpriteStateMatchStableCharacterIds",
+      "fullName": "SceneContractTests.LatestScene_StageButtonsAndEverySpriteStateMatchStableCharacterIds",
+      "status": "passed",
+      "durationSeconds": 0.0027012,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PlayerControllerReceiveInput_PublicApiRemainsParameterlessVoidInAssemblyCSharp",
+      "fullName": "SceneContractTests.PlayerControllerReceiveInput_PublicApiRemainsParameterlessVoidInAssemblyCSharp",
+      "status": "passed",
+      "durationSeconds": 0.0004182,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RuntimeScriptGuids_AreStable",
+      "fullName": "SceneContractTests.RuntimeScriptGuids_AreStable",
+      "status": "passed",
+      "durationSeconds": 0.0001592,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Scene_HasNoMissingScriptsOrObjectReferences(\"Assets/Scenes/latest.unity\")",
+      "fullName": "SceneContractTests.Scene_HasNoMissingScriptsOrObjectReferences(\"Assets/Scenes/latest.unity\")",
+      "status": "passed",
+      "durationSeconds": 0.04352,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Scene_HasNoMissingScriptsOrObjectReferences(\"Assets/Scenes/furihata.unity\")",
+      "fullName": "SceneContractTests.Scene_HasNoMissingScriptsOrObjectReferences(\"Assets/Scenes/furihata.unity\")",
+      "status": "passed",
+      "durationSeconds": 0.1015758,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SceneYaml_KeepsScriptAndReceiveInputContracts(\"Assets/Scenes/latest.unity\",True)",
+      "fullName": "SceneContractTests.SceneYaml_KeepsScriptAndReceiveInputContracts(\"Assets/Scenes/latest.unity\",True)",
+      "status": "passed",
+      "durationSeconds": 0.3087469,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SceneYaml_KeepsScriptAndReceiveInputContracts(\"Assets/Scenes/furihata.unity\",False)",
+      "fullName": "SceneContractTests.SceneYaml_KeepsScriptAndReceiveInputContracts(\"Assets/Scenes/furihata.unity\",False)",
+      "status": "passed",
+      "durationSeconds": 0.0008462,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "BattleGroundMatch_PreservesDealAndUsageUntilNextOpponent",
+      "fullName": "SessionBoundaryTests.BattleGroundMatch_PreservesDealAndUsageUntilNextOpponent",
+      "status": "passed",
+      "durationSeconds": 0.0533085,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_CancelAtPresentationWaitDoesNotCommitOrAdvance(\"Coin\")",
+      "fullName": "SessionBoundaryTests.Match_CancelAtPresentationWaitDoesNotCommitOrAdvance(\"Coin\")",
+      "status": "passed",
+      "durationSeconds": 0.0081183,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_CancelAtPresentationWaitDoesNotCommitOrAdvance(\"Reveal\")",
+      "fullName": "SessionBoundaryTests.Match_CancelAtPresentationWaitDoesNotCommitOrAdvance(\"Reveal\")",
+      "status": "passed",
+      "durationSeconds": 0.0109154,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_CancelAtPresentationWaitDoesNotCommitOrAdvance(\"Showdown\")",
+      "fullName": "SessionBoundaryTests.Match_CancelAtPresentationWaitDoesNotCommitOrAdvance(\"Showdown\")",
+      "status": "passed",
+      "durationSeconds": 0.0115338,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_CancelBeforeFirstMoveNextDoesNotInitializeSavedInput",
+      "fullName": "SessionBoundaryTests.Match_CancelBeforeFirstMoveNextDoesNotInitializeSavedInput",
+      "status": "passed",
+      "durationSeconds": 0.0047806,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_CompletesUsingRealRoundAndShowdownServices",
+      "fullName": "SessionBoundaryTests.Match_CompletesUsingRealRoundAndShowdownServices",
+      "status": "passed",
+      "durationSeconds": 0.108693,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(\"Coin\")",
+      "fullName": "SessionBoundaryTests.Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(\"Coin\")",
+      "status": "passed",
+      "durationSeconds": 0.0061119,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(\"Reveal\")",
+      "fullName": "SessionBoundaryTests.Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(\"Reveal\")",
+      "status": "passed",
+      "durationSeconds": 0.0100763,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(\"Showdown\")",
+      "fullName": "SessionBoundaryTests.Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(\"Showdown\")",
+      "status": "passed",
+      "durationSeconds": 0.010166,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Round_CancelDuringInitialLayoutDoesNotDealOrChangeTurn",
+      "fullName": "SessionBoundaryTests.Round_CancelDuringInitialLayoutDoesNotDealOrChangeTurn",
+      "status": "passed",
+      "durationSeconds": 0.0009855,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Run_CancelledRewardCannotApplyHerbOrCard(False)",
+      "fullName": "SessionBoundaryTests.Run_CancelledRewardCannotApplyHerbOrCard(False)",
+      "status": "passed",
+      "durationSeconds": 0.0024537,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Run_CancelledRewardCannotApplyHerbOrCard(True)",
+      "fullName": "SessionBoundaryTests.Run_CancelledRewardCannotApplyHerbOrCard(True)",
+      "status": "passed",
+      "durationSeconds": 0.0004945,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Session_CancelledResultCannotRewardSelectOpponentOrStartAgain",
+      "fullName": "SessionBoundaryTests.Session_CancelledResultCannotRewardSelectOpponentOrStartAgain",
+      "status": "passed",
+      "durationSeconds": 0.0007436,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Session_DisposingOldGenerationDoesNotCancelRestart",
+      "fullName": "SessionBoundaryTests.Session_DisposingOldGenerationDoesNotCancelRestart",
+      "status": "passed",
+      "durationSeconds": 0.0003035,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Snapshot_CopiesModeAndStreakWithoutReadingGlobalSelection",
+      "fullName": "SessionBoundaryTests.Snapshot_CopiesModeAndStreakWithoutReadingGlobalSelection",
+      "status": "passed",
+      "durationSeconds": 0.0003046,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Theme_TwoIndependentTargetsRestoreOnlyTheirOwnCardsAndImages",
+      "fullName": "SessionBoundaryTests.Theme_TwoIndependentTargetsRestoreOnlyTheirOwnCardsAndImages",
+      "status": "passed",
+      "durationSeconds": 0.0019077,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AdditiveCards_AddExpectedScoreAndWinnerDamage(Bonus5,10)",
+      "fullName": "SpecialCardResolverTests.AdditiveCards_AddExpectedScoreAndWinnerDamage(Bonus5,10)",
+      "status": "passed",
+      "durationSeconds": 0.0019168,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AdditiveCards_AddExpectedScoreAndWinnerDamage(Bonus10,15)",
+      "fullName": "SpecialCardResolverTests.AdditiveCards_AddExpectedScoreAndWinnerDamage(Bonus10,15)",
+      "status": "passed",
+      "durationSeconds": 0.0004249,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AdditiveCards_AddExpectedScoreAndWinnerDamage(Bonus15,20)",
+      "fullName": "SpecialCardResolverTests.AdditiveCards_AddExpectedScoreAndWinnerDamage(Bonus15,20)",
+      "status": "passed",
+      "durationSeconds": 0.0004341,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AdditiveCards_AddExpectedScoreAndWinnerDamage(Oni,35)",
+      "fullName": "SpecialCardResolverTests.AdditiveCards_AddExpectedScoreAndWinnerDamage(Oni,35)",
+      "status": "passed",
+      "durationSeconds": 0.0004146,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Aiko_ForcesDrawAndZeroDamage",
+      "fullName": "SpecialCardResolverTests.Aiko_ForcesDrawAndZeroDamage",
+      "status": "passed",
+      "durationSeconds": 0.0005931,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Bet_UsesInjectedRandomSource(0,0,1,5)",
+      "fullName": "SpecialCardResolverTests.Bet_UsesInjectedRandomSource(0,0,1,5)",
+      "status": "passed",
+      "durationSeconds": 0.0009357,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Bet_UsesInjectedRandomSource(1,10,0,5)",
+      "fullName": "SpecialCardResolverTests.Bet_UsesInjectedRandomSource(1,10,0,5)",
+      "status": "passed",
+      "durationSeconds": 0.000433,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Curse_ReducesOpponentButNeverBelowZero",
+      "fullName": "SpecialCardResolverTests.Curse_ReducesOpponentButNeverBelowZero",
+      "status": "passed",
+      "durationSeconds": 0.0005701,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DoubleScore_DoublesCurrentScore",
+      "fullName": "SpecialCardResolverTests.DoubleScore_DoublesCurrentScore",
+      "status": "passed",
+      "durationSeconds": 0.0005485,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "EqualHandsWithoutSpecialCards_AreDrawWithNoDamage",
+      "fullName": "SpecialCardResolverTests.EqualHandsWithoutSpecialCards_AreDrawWithNoDamage",
+      "status": "passed",
+      "durationSeconds": 0.0005211,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Festival_UsesInjectedRandomSourceAndClampsAtZero(0,0,1,5)",
+      "fullName": "SpecialCardResolverTests.Festival_UsesInjectedRandomSourceAndClampsAtZero(0,0,1,5)",
+      "status": "passed",
+      "durationSeconds": 0.0006114,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Festival_UsesInjectedRandomSourceAndClampsAtZero(1,25,0,20)",
+      "fullName": "SpecialCardResolverTests.Festival_UsesInjectedRandomSourceAndClampsAtZero(1,25,0,20)",
+      "status": "passed",
+      "durationSeconds": 0.0004336,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LegacyResolveOverload_AcceptsNullFestivalOverride",
+      "fullName": "SpecialCardResolverTests.LegacyResolveOverload_AcceptsNullFestivalOverride",
+      "status": "passed",
+      "durationSeconds": 0.0004801,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Rain_LowersOpponentOneCatalogRank",
+      "fullName": "SpecialCardResolverTests.Rain_LowersOpponentOneCatalogRank",
+      "status": "passed",
+      "durationSeconds": 0.0008191,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RankAdjustment_StopsAtBothCatalogBounds",
+      "fullName": "SpecialCardResolverTests.RankAdjustment_StopsAtBothCatalogBounds",
+      "status": "passed",
+      "durationSeconds": 0.0003486,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RankAdjustment_UsesCoreStrengthOrderAcrossTenshuAndYonju",
+      "fullName": "SpecialCardResolverTests.RankAdjustment_UsesCoreStrengthOrderAcrossTenshuAndYonju",
+      "status": "passed",
+      "durationSeconds": 0.0002283,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Seal_HasPriorityAndMarksEveryLaterEffectAsSealed",
+      "fullName": "SpecialCardResolverTests.Seal_HasPriorityAndMarksEveryLaterEffectAsSealed",
+      "status": "passed",
+      "durationSeconds": 0.0006843,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardEnumValues_StayAlignedWithCoreEffects",
+      "fullName": "SpecialCardResolverTests.SpecialCardEnumValues_StayAlignedWithCoreEffects",
+      "status": "passed",
+      "durationSeconds": 0.000366,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Sunny_RaisesOwnerOneCatalogRank",
+      "fullName": "SpecialCardResolverTests.Sunny_RaisesOwnerOneCatalogRank",
+      "status": "passed",
+      "durationSeconds": 0.0006469,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Swap_ExchangesRoleAndScoreSnapshots",
+      "fullName": "SpecialCardResolverTests.Swap_ExchangesRoleAndScoreSnapshots",
+      "status": "passed",
+      "durationSeconds": 0.0006126,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "TwentyVersusFive_DisplaysAndCommitsFifteenOnlyOnce(0)",
+      "fullName": "SpecialCardResolverTests.TwentyVersusFive_DisplaysAndCommitsFifteenOnlyOnce(0)",
+      "status": "passed",
+      "durationSeconds": 0.001267,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "TwentyVersusFive_DisplaysAndCommitsFifteenOnlyOnce(1)",
+      "fullName": "SpecialCardResolverTests.TwentyVersusFive_DisplaysAndCommitsFifteenOnlyOnce(1)",
+      "status": "passed",
+      "durationSeconds": 0.0004236,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "StableIdButtonListeners_AreIdempotentAndRemovedOnDisable",
+      "fullName": "StageSelectPanelTests.StableIdButtonListeners_AreIdempotentAndRemovedOnDisable",
+      "status": "passed",
+      "durationSeconds": 0.0023682,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ModeSelect_EditorValidationPreservesAuthoredButtonAndLabelValues(True)",
+      "fullName": "UiAuthoringValueProtectionTests.ModeSelect_EditorValidationPreservesAuthoredButtonAndLabelValues(True)",
+      "status": "passed",
+      "durationSeconds": 0.0024497,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ModeSelect_EditorValidationPreservesAuthoredButtonAndLabelValues(False)",
+      "fullName": "UiAuthoringValueProtectionTests.ModeSelect_EditorValidationPreservesAuthoredButtonAndLabelValues(False)",
+      "status": "passed",
+      "durationSeconds": 0.0006553,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "StageSelect_EditorValidationPreservesVisibleLabelsAndSavedReferences",
+      "fullName": "UiAuthoringValueProtectionTests.StageSelect_EditorValidationPreservesVisibleLabelsAndSavedReferences",
+      "status": "passed",
+      "durationSeconds": 0.0013482,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_UsesAllThirteenAuthoredNestedParts",
+      "fullName": "UiComponentOwnershipTests.LatestScene_UsesAllThirteenAuthoredNestedParts",
+      "status": "passed",
+      "durationSeconds": 0.0150435,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MigrationSnapshot_ExcludesNativeReferenceHandlesAndPrefabProvenance",
+      "fullName": "UiComponentOwnershipTests.MigrationSnapshot_ExcludesNativeReferenceHandlesAndPrefabProvenance",
+      "status": "passed",
+      "durationSeconds": 0.2257242,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ShowdownInitialization_PreservesAuthoredTypographyAndImageStyle",
+      "fullName": "UiComponentOwnershipTests.ShowdownInitialization_PreservesAuthoredTypographyAndImageStyle",
+      "status": "passed",
+      "durationSeconds": 0.0123296,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "HandCardArea_InputLockSurvivesSelectionLimitRefresh",
+      "fullName": "UiEventSubscriptionTests.HandCardArea_InputLockSurvivesSelectionLimitRefresh",
+      "status": "passed",
+      "durationSeconds": 0.0015543,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PanelButtonListener_IsRemovedWhileDisabledAndRestoredOnce(MainMenuPanel,\"settingsButton\",\"SettingsRequested\")",
+      "fullName": "UiEventSubscriptionTests.PanelButtonListener_IsRemovedWhileDisabledAndRestoredOnce(MainMenuPanel,\"settingsButton\",\"SettingsRequested\")",
+      "status": "passed",
+      "durationSeconds": 0.0020352,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PanelButtonListener_IsRemovedWhileDisabledAndRestoredOnce(SettingsPanel,\"backButton\",\"BackRequested\")",
+      "fullName": "UiEventSubscriptionTests.PanelButtonListener_IsRemovedWhileDisabledAndRestoredOnce(SettingsPanel,\"backButton\",\"BackRequested\")",
+      "status": "passed",
+      "durationSeconds": 0.0004298,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PanelButtonListener_IsRemovedWhileDisabledAndRestoredOnce(TitleScreenPanel,\"titleButton\",\"ContinueRequested\")",
+      "fullName": "UiEventSubscriptionTests.PanelButtonListener_IsRemovedWhileDisabledAndRestoredOnce(TitleScreenPanel,\"titleButton\",\"ContinueRequested\")",
+      "status": "passed",
+      "durationSeconds": 0.0004253,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PopupPreviewCardArea_RebindingAndDisable_RemoveSourceCardListener",
+      "fullName": "UiEventSubscriptionTests.PopupPreviewCardArea_RebindingAndDisable_RemoveSourceCardListener",
+      "status": "passed",
+      "durationSeconds": 0.0017184,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardArea_ClickDuringLayoutAnimation_IsNotDiscarded",
+      "fullName": "UiEventSubscriptionTests.SpecialCardArea_ClickDuringLayoutAnimation_IsNotDiscarded",
+      "status": "passed",
+      "durationSeconds": 0.0023592,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardArea_NewMatch_ClearsUsageSelectionAndRestoresDeckOrder",
+      "fullName": "UiEventSubscriptionTests.SpecialCardArea_NewMatch_ClearsUsageSelectionAndRestoresDeckOrder",
+      "status": "passed",
+      "durationSeconds": 0.0011936,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardArea_RebindingKeepsGameplaySwitchListener",
+      "fullName": "UiEventSubscriptionTests.SpecialCardArea_RebindingKeepsGameplaySwitchListener",
+      "status": "passed",
+      "durationSeconds": 0.000736,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardArea_RoundResetSelectsNoUseCardWithoutRestoringUsedCards",
+      "fullName": "UiEventSubscriptionTests.SpecialCardArea_RoundResetSelectsNoUseCardWithoutRestoringUsedCards",
+      "status": "passed",
+      "durationSeconds": 0.001422,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialCardArea_TooltipIsEnabledOnlyForTopCard",
+      "fullName": "UiEventSubscriptionTests.SpecialCardArea_TooltipIsEnabledOnlyForTopCard",
+      "status": "passed",
+      "durationSeconds": 0.0009482,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AllScreenPrefabsExistAndAreConnectedExactlyOnce",
+      "fullName": "UiPrefabAuthoringTests.AllScreenPrefabsExistAndAreConnectedExactlyOnce",
+      "status": "passed",
+      "durationSeconds": 0.0020264,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AuthoredCardAndEffectSlotCountsMatchRuntimeLimits",
+      "fullName": "UiPrefabAuthoringTests.AuthoredCardAndEffectSlotCountsMatchRuntimeLimits",
+      "status": "passed",
+      "durationSeconds": 0.0022081,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FixedUiRuntimeCodeDoesNotConstructHierarchy",
+      "fullName": "UiPrefabAuthoringTests.FixedUiRuntimeCodeDoesNotConstructHierarchy",
+      "status": "passed",
+      "durationSeconds": 0.0021575,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "OpeningPrefabContentsDoesNotDirtyLatestScene",
+      "fullName": "UiPrefabAuthoringTests.OpeningPrefabContentsDoesNotDirtyLatestScene",
+      "status": "passed",
+      "durationSeconds": 0.3166433,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "PrefabInstancesHaveNoChildRectTransformOverrides",
+      "fullName": "UiPrefabAuthoringTests.PrefabInstancesHaveNoChildRectTransformOverrides",
+      "status": "passed",
+      "durationSeconds": 0.0021123,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CloseButtonStyle_HidesLegacyTextLabel",
+      "fullName": "UiSceneAuthoringTests.CloseButtonStyle_HidesLegacyTextLabel",
+      "status": "passed",
+      "durationSeconds": 0.0013098,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "CloseButtonStyle_PreservesAuthoredRectTransform",
+      "fullName": "UiSceneAuthoringTests.CloseButtonStyle_PreservesAuthoredRectTransform",
+      "status": "passed",
+      "durationSeconds": 0.0005356,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_CardPoolsAreSceneAuthored",
+      "fullName": "UiSceneAuthoringTests.LatestScene_CardPoolsAreSceneAuthored",
+      "status": "passed",
+      "durationSeconds": 0.0051112,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_FixedUiIsAuthoredAndReferenced",
+      "fullName": "UiSceneAuthoringTests.LatestScene_FixedUiIsAuthoredAndReferenced",
+      "status": "passed",
+      "durationSeconds": 0.0014782,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_ShowdownForegroundOrderKeepsActivationAndCloseVisible",
+      "fullName": "UiSceneAuthoringTests.LatestScene_ShowdownForegroundOrderKeepsActivationAndCloseVisible",
+      "status": "passed",
+      "durationSeconds": 0.0003972,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_RequiredImageResolvesToProductionSprite(\"StageSelectPanel\",\"ui/backgrounds/common/character_select.png\")",
+      "fullName": "UiSpriteReferenceTests.LatestScene_RequiredImageResolvesToProductionSprite(\"StageSelectPanel\",\"ui/backgrounds/common/character_select.png\")",
+      "status": "passed",
+      "durationSeconds": 0.0011009,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_RequiredImageResolvesToProductionSprite(\"SpecialCardSelectPanel\",\"ui/backgrounds/common/ja/card_select.png\")",
+      "fullName": "UiSpriteReferenceTests.LatestScene_RequiredImageResolvesToProductionSprite(\"SpecialCardSelectPanel\",\"ui/backgrounds/common/ja/card_select.png\")",
+      "status": "passed",
+      "durationSeconds": 0.0002839,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_RequiredImageResolvesToProductionSprite(\"D_button\",\"ui/button/common/ja/confirm_discard②.png\")",
+      "fullName": "UiSpriteReferenceTests.LatestScene_RequiredImageResolvesToProductionSprite(\"D_button\",\"ui/button/common/ja/confirm_discard②.png\")",
+      "status": "passed",
+      "durationSeconds": 0.0002256,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_RequiredImageResolvesToProductionSprite(\"StartButton\",\"ui/button/common/ja/confirm_special.png\")",
+      "fullName": "UiSpriteReferenceTests.LatestScene_RequiredImageResolvesToProductionSprite(\"StartButton\",\"ui/button/common/ja/confirm_special.png\")",
+      "status": "passed",
+      "durationSeconds": 0.0001831,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "LatestScene_RoleListPanelUsesProductionSprites",
+      "fullName": "UiSpriteReferenceTests.LatestScene_RoleListPanelUsesProductionSprites",
+      "status": "passed",
+      "durationSeconds": 0.0052555,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "MainMenuPanel_BattleGroundButtonUsesLockedArtworkUntilUnlocked",
+      "fullName": "UiSpriteReferenceTests.MainMenuPanel_BattleGroundButtonUsesLockedArtworkUntilUnlocked",
+      "status": "passed",
+      "durationSeconds": 0.0018903,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "UpdatedCutInAndResultAssetsResolveToRequestedProductionFiles",
+      "fullName": "UiSpriteReferenceTests.UpdatedCutInAndResultAssetsResolveToRequestedProductionFiles",
+      "status": "passed",
+      "durationSeconds": 0.0008721,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackAndDefense_DoNotRollForFreeCards(\"seal\",\"sunny\",1)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackAndDefense_DoNotRollForFreeCards(\"seal\",\"sunny\",1)",
+      "status": "passed",
+      "durationSeconds": 0.0007367,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackAndDefense_DoNotRollForFreeCards(\"seal\",\"swap\",0)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackAndDefense_DoNotRollForFreeCards(\"seal\",\"swap\",0)",
+      "status": "passed",
+      "durationSeconds": 0.0001106,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackAndDefense_DoNotRollForFreeCards(null,\"sunny\",1)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackAndDefense_DoNotRollForFreeCards(null,\"sunny\",1)",
+      "status": "passed",
+      "durationSeconds": 0.0000449,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackAndDefense_DoNotRollForFreeCards(\"seal\",null,0)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackAndDefense_DoNotRollForFreeCards(\"seal\",null,0)",
+      "status": "passed",
+      "durationSeconds": 0.000035,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_05\",Isso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_05\",Isso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0002129,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_05\",Miezu,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_05\",Miezu,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000523,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_10\",Isso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_10\",Isso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000423,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_10\",Miezu,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_10\",Miezu,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000414,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_15\",Isso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_15\",Isso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000403,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_15\",Miezu,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bonus_15\",Miezu,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000382,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"sunny\",Niso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"sunny\",Niso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000393,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"sunny\",Isso,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"sunny\",Isso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000422,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"double_score\",Niso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"double_score\",Niso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000451,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"double_score\",Isso,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"double_score\",Isso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000399,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"rain\",Niso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"rain\",Niso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000402,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"rain\",Sanju,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"rain\",Sanju,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000372,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"festival\",Sanju,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"festival\",Sanju,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000398,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"festival\",Hikari,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"festival\",Hikari,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000379,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bet\",Sanju,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bet\",Sanju,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000422,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"bet\",Hikari,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"bet\",Hikari,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000381,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"swap\",Isso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"swap\",Isso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000378,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "AttackConditions_IncludeTheirSpecifiedBoundary(\"swap\",Niso,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.AttackConditions_IncludeTheirSpecifiedBoundary(\"swap\",Niso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000386,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Deals_UseTwelveTypesWithoutDuplicatesAndAlwaysIncludeBothCpuCategories",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.Deals_UseTwelveTypesWithoutDuplicatesAndAlwaysIncludeBothCpuCategories",
+      "status": "passed",
+      "durationSeconds": 0.0114533,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DefenseConditions_IncludeTheirSpecifiedBoundary(\"seal\",Niso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.DefenseConditions_IncludeTheirSpecifiedBoundary(\"seal\",Niso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0003261,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DefenseConditions_IncludeTheirSpecifiedBoundary(\"seal\",Isso,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.DefenseConditions_IncludeTheirSpecifiedBoundary(\"seal\",Isso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0001292,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DefenseConditions_IncludeTheirSpecifiedBoundary(\"curse\",Niso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.DefenseConditions_IncludeTheirSpecifiedBoundary(\"curse\",Niso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0001073,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DefenseConditions_IncludeTheirSpecifiedBoundary(\"curse\",Isso,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.DefenseConditions_IncludeTheirSpecifiedBoundary(\"curse\",Isso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000893,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DefenseConditions_IncludeTheirSpecifiedBoundary(\"aiko\",Niso,True)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.DefenseConditions_IncludeTheirSpecifiedBoundary(\"aiko\",Niso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000717,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DefenseConditions_IncludeTheirSpecifiedBoundary(\"aiko\",Sanju,False)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.DefenseConditions_IncludeTheirSpecifiedBoundary(\"aiko\",Sanju,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000553,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"rain\",\"bet\",2)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"rain\",\"bet\",2)",
+      "status": "passed",
+      "durationSeconds": 0.0005777,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"rain\",null,2)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"rain\",null,2)",
+      "status": "passed",
+      "durationSeconds": 0.0000961,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(null,\"bet\",3)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(null,\"bet\",3)",
+      "status": "passed",
+      "durationSeconds": 0.000059,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"oni\",\"bet\",3)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"oni\",\"bet\",3)",
+      "status": "passed",
+      "durationSeconds": 0.0000452,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(null,null,-1)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(null,null,-1)",
+      "status": "passed",
+      "durationSeconds": 0.0000431,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"oni\",\"unknown\",-1)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(\"oni\",\"unknown\",-1)",
+      "status": "passed",
+      "durationSeconds": 0.0000393,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(100,0.5f)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(100,0.5f)",
+      "status": "passed",
+      "durationSeconds": 0.0003597,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(101,0.4f)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(101,0.4f)",
+      "status": "passed",
+      "durationSeconds": 0.000066,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(200,0.4f)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(200,0.4f)",
+      "status": "passed",
+      "durationSeconds": 0.0000425,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(201,0.3f)",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(201,0.3f)",
+      "status": "passed",
+      "durationSeconds": 0.0000407,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Priority_IsAttackThenDefenseThenFreeOneThenFreeTwo",
+      "fullName": "EfudaIkki.Core.Tests.BattleGroundSpecialCardPolicyTests.Priority_IsAttackThenDefenseThenFreeOneThenFreeTwo",
+      "status": "passed",
+      "durationSeconds": 0.0002507,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DetermineWinner_ReturnsIndexOfOnlyHighestScore",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.DetermineWinner_ReturnsIndexOfOnlyHighestScore",
+      "status": "passed",
+      "durationSeconds": 0.0005004,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "DetermineWinner_ReturnsMinusOneForEqualScores",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.DetermineWinner_ReturnsMinusOneForEqualScores",
+      "status": "passed",
+      "durationSeconds": 0.0001206,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Miezu",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Miezu",
+      "status": "passed",
+      "durationSeconds": 0.0007015,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Isso",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Isso",
+      "status": "passed",
+      "durationSeconds": 0.0000853,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Niso",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Niso",
+      "status": "passed",
+      "durationSeconds": 0.000063,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Sanju",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Sanju",
+      "status": "passed",
+      "durationSeconds": 0.0000605,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Hikari",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Hikari",
+      "status": "passed",
+      "durationSeconds": 0.0000613,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Suzi",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Suzi",
+      "status": "passed",
+      "durationSeconds": 0.0000738,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Yonju",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Yonju",
+      "status": "passed",
+      "durationSeconds": 0.0000591,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Tenshu",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Tenshu",
+      "status": "passed",
+      "durationSeconds": 0.0003375,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Nanahikari",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Nanahikari",
+      "status": "passed",
+      "durationSeconds": 0.0000768,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Nanasuzi",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Nanasuzi",
+      "status": "passed",
+      "durationSeconds": 0.0000696,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Tenshukaku",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.Tenshukaku",
+      "status": "passed",
+      "durationSeconds": 0.0000651,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "FiveCardSequence_DoesNotUseJackQueenOrKing",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.FiveCardSequence_DoesNotUseJackQueenOrKing",
+      "status": "passed",
+      "durationSeconds": 0.0003019,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Miezu,0,\"不見\",0)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Miezu,0,\"不見\",0)",
+      "status": "passed",
+      "durationSeconds": 0.0003736,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Isso,1,\"一双\",5)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Isso,1,\"一双\",5)",
+      "status": "passed",
+      "durationSeconds": 0.0000728,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Niso,2,\"二双\",10)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Niso,2,\"二双\",10)",
+      "status": "passed",
+      "durationSeconds": 0.0000405,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Sanju,3,\"三珠\",20)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Sanju,3,\"三珠\",20)",
+      "status": "passed",
+      "durationSeconds": 0.0000593,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Hikari,4,\"光\",30)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Hikari,4,\"光\",30)",
+      "status": "passed",
+      "durationSeconds": 0.0000637,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Suzi,5,\"筋\",30)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Suzi,5,\"筋\",30)",
+      "status": "passed",
+      "durationSeconds": 0.0000648,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Yonju,6,\"四珠\",45)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Yonju,6,\"四珠\",45)",
+      "status": "passed",
+      "durationSeconds": 0.0000586,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Tenshu,7,\"天守\",35)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Tenshu,7,\"天守\",35)",
+      "status": "passed",
+      "durationSeconds": 0.0000392,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Nanahikari,8,\"七光\",70)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Nanahikari,8,\"七光\",70)",
+      "status": "passed",
+      "durationSeconds": 0.0000377,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Nanasuzi,9,\"七筋\",70)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Nanasuzi,9,\"七筋\",70)",
+      "status": "passed",
+      "durationSeconds": 0.0000349,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RoleContract_MatchesRoleList(Tenshukaku,10,\"天守閣\",70)",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.RoleContract_MatchesRoleList(Tenshukaku,10,\"天守閣\",70)",
+      "status": "passed",
+      "durationSeconds": 0.0000346,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SequenceContributors_IncludeEveryDuplicateOfASequenceNumber",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.SequenceContributors_IncludeEveryDuplicateOfASequenceNumber",
+      "status": "passed",
+      "durationSeconds": 0.0002543,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SevenCardSequence_DoesNotUseJackQueenOrKing",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.SevenCardSequence_DoesNotUseJackQueenOrKing",
+      "status": "passed",
+      "durationSeconds": 0.0002079,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "StrengthOrder_KeepsTenshuBelowYonjuWithoutChangingEnumValues",
+      "fullName": "EfudaIkki.Core.Tests.CoreHandEvaluatorTests.StrengthOrder_KeepsTenshuBelowYonjuWithoutChangingEnumValues",
+      "status": "passed",
+      "durationSeconds": 0.0001712,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ExchangePolicy_KeepsPairAndDiscardsOtherHandCards",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.ExchangePolicy_KeepsPairAndDiscardsOtherHandCards",
+      "status": "passed",
+      "durationSeconds": 0.0024367,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ExchangePolicy_WithFixedRandom_IsReproducible",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.ExchangePolicy_WithFixedRandom_IsReproducible",
+      "status": "passed",
+      "durationSeconds": 0.0009467,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Miezu,AtMostIsso,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Miezu,AtMostIsso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0002267,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Isso,AtLeastIsso,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Isso,AtLeastIsso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000623,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Miezu,AtLeastIsso,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Miezu,AtLeastIsso,False)",
+      "status": "passed",
+      "durationSeconds": 0.000043,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Niso,AtLeastNiso,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Niso,AtLeastNiso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000465,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Isso,AtLeastNiso,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Isso,AtLeastNiso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000395,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Niso,AtMostIsso,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Niso,AtMostIsso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000396,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Niso,AtMostNiso,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Niso,AtMostNiso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000395,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Sanju,AtMostNiso,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Sanju,AtMostNiso,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000396,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Sanju,AtMostSanju,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Sanju,AtMostSanju,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000477,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Hikari,AtMostSanju,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Hikari,AtMostSanju,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000412,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Niso,NisoThroughSuzi,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Niso,NisoThroughSuzi,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000398,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Yonju,NisoThroughSuzi,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Yonju,NisoThroughSuzi,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000378,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialConditions_AreStable(Tenshukaku,AtLeastNiso,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialConditions_AreStable(Tenshukaku,AtLeastNiso,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000391,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(1,0.5f)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(1,0.5f)",
+      "status": "passed",
+      "durationSeconds": 0.000242,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(4,0.5f)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(4,0.5f)",
+      "status": "passed",
+      "durationSeconds": 0.0000791,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(5,0.4f)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(5,0.4f)",
+      "status": "passed",
+      "durationSeconds": 0.0000671,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(8,0.4f)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(8,0.4f)",
+      "status": "passed",
+      "durationSeconds": 0.0000453,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(9,0.3f)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardProbabilityMatchesCpuLevel(9,0.3f)",
+      "status": "passed",
+      "durationSeconds": 0.0000552,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardUseRollRespectsLevelProbability(1,0.49f,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardUseRollRespectsLevelProbability(1,0.49f,True)",
+      "status": "passed",
+      "durationSeconds": 0.0006658,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardUseRollRespectsLevelProbability(1,0.5f,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardUseRollRespectsLevelProbability(1,0.5f,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000831,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardUseRollRespectsLevelProbability(5,0.39f,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardUseRollRespectsLevelProbability(5,0.39f,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000825,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardUseRollRespectsLevelProbability(5,0.4f,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardUseRollRespectsLevelProbability(5,0.4f,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000855,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardUseRollRespectsLevelProbability(9,0.29f,True)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardUseRollRespectsLevelProbability(9,0.29f,True)",
+      "status": "passed",
+      "durationSeconds": 0.0000551,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_FreeCardUseRollRespectsLevelProbability(9,0.3f,False)",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_FreeCardUseRollRespectsLevelProbability(9,0.3f,False)",
+      "status": "passed",
+      "durationSeconds": 0.0000495,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_SelectsFirstMatchingFixedCard",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_SelectsFirstMatchingFixedCard",
+      "status": "passed",
+      "durationSeconds": 0.0002044,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_UsesSecondFixedCardWhenFirstConditionDoesNotMatch",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_UsesSecondFixedCardWhenFirstConditionDoesNotMatch",
+      "status": "passed",
+      "durationSeconds": 0.0001284,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "SpecialPolicy_WithFixedRandom_IsReproducible",
+      "fullName": "EfudaIkki.Core.Tests.CpuDecisionPolicyTests.SpecialPolicy_WithFixedRandom_IsReproducible",
+      "status": "passed",
+      "durationSeconds": 0.0001711,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Aiko_ForcesDrawAndZeroDamage",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Aiko_ForcesDrawAndZeroDamage",
+      "status": "passed",
+      "durationSeconds": 0.0006643,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Bet_UsesFixedRandomSource(0,0)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Bet_UsesFixedRandomSource(0,0)",
+      "status": "passed",
+      "durationSeconds": 0.000272,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Bet_UsesFixedRandomSource(1,40)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Bet_UsesFixedRandomSource(1,40)",
+      "status": "passed",
+      "durationSeconds": 0.0000592,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Curse_ClampsScoreAtZero",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Curse_ClampsScoreAtZero",
+      "status": "passed",
+      "durationSeconds": 0.0001256,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Damage_RejectsMissingOpponentAndInvalidWinner",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Damage_RejectsMissingOpponentAndInvalidWinner",
+      "status": "passed",
+      "durationSeconds": 0.0002172,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Damage_UsesBothFinalScores(Sanju,Isso,15)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Damage_UsesBothFinalScores(Sanju,Isso,15)",
+      "status": "passed",
+      "durationSeconds": 0.0001957,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Damage_UsesBothFinalScores(Isso,Sanju,15)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Damage_UsesBothFinalScores(Isso,Sanju,15)",
+      "status": "passed",
+      "durationSeconds": 0.0000514,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Damage_UsesBothFinalScores(Sanju,Miezu,20)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Damage_UsesBothFinalScores(Sanju,Miezu,20)",
+      "status": "passed",
+      "durationSeconds": 0.0000399,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Damage_UsesBothFinalScores(Sanju,Sanju,0)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Damage_UsesBothFinalScores(Sanju,Sanju,0)",
+      "status": "passed",
+      "durationSeconds": 0.0000381,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Effects_AreAppliedByPriorityRatherThanInputOrder",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Effects_AreAppliedByPriorityRatherThanInputOrder",
+      "status": "passed",
+      "durationSeconds": 0.0002513,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "EqualFinalScores_AreDraw",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.EqualFinalScores_AreDraw",
+      "status": "passed",
+      "durationSeconds": 0.0001303,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Festival_UsesFixedRandomSource(0,0)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Festival_UsesFixedRandomSource(0,0)",
+      "status": "passed",
+      "durationSeconds": 0.0002218,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Festival_UsesFixedRandomSource(1,40)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Festival_UsesFixedRandomSource(1,40)",
+      "status": "passed",
+      "durationSeconds": 0.0000611,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RainAndSunny_RespectRoleBounds",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.RainAndSunny_RespectRoleBounds",
+      "status": "passed",
+      "durationSeconds": 0.0001852,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "RainAndSunny_UseSharedStrengthOrderAcrossTenshuAndYonju",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.RainAndSunny_UseSharedStrengthOrderAcrossTenshuAndYonju",
+      "status": "passed",
+      "durationSeconds": 0.0002222,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ScoreEffects_ApplyExpectedScore(Bonus5,25)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.ScoreEffects_ApplyExpectedScore(Bonus5,25)",
+      "status": "passed",
+      "durationSeconds": 0.0002094,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ScoreEffects_ApplyExpectedScore(Bonus10,30)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.ScoreEffects_ApplyExpectedScore(Bonus10,30)",
+      "status": "passed",
+      "durationSeconds": 0.000061,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ScoreEffects_ApplyExpectedScore(Bonus15,35)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.ScoreEffects_ApplyExpectedScore(Bonus15,35)",
+      "status": "passed",
+      "durationSeconds": 0.0000456,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ScoreEffects_ApplyExpectedScore(Oni,50)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.ScoreEffects_ApplyExpectedScore(Oni,50)",
+      "status": "passed",
+      "durationSeconds": 0.0000428,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "ScoreEffects_ApplyExpectedScore(DoubleScore,40)",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.ScoreEffects_ApplyExpectedScore(DoubleScore,40)",
+      "status": "passed",
+      "durationSeconds": 0.0000408,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Seal_PreventsLaterEffectByPriority",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Seal_PreventsLaterEffectByPriority",
+      "status": "passed",
+      "durationSeconds": 0.0001827,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "Swap_ExchangesRoleAndScore",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.Swap_ExchangesRoleAndScore",
+      "status": "passed",
+      "durationSeconds": 0.0001835,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "name": "WinnerDamage_EqualsFinalScoreDifference",
+      "fullName": "EfudaIkki.Core.Tests.SpecialCardEffectPolicyTests.WinnerDamage_EqualsFinalScoreDifference",
+      "status": "passed",
+      "durationSeconds": 0.0001392,
+      "message": null,
+      "stackTrace": null
+    }
+  ],
+  "truncated": false
+}
