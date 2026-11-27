@@ -124,16 +124,6 @@ public sealed class MatchFlow : IMatchFlow
 
         while (IsCurrent(version) && !gameOver)
         {
-            if (run != null && state.RoundNumber > 1)
-            {
-                if (!battleGroundCards.TryDeal(state))
-                {
-                    Cancel();
-                    yield break;
-                }
-                ui?.ResetSpecialCardAreasForNewMatch();
-                ResetSpecialSelection();
-            }
             var round = new RoundFlowService(state, allCards, controllers,
                 uiUpdates.WaitForUpdate, () => gameOver || !IsCurrent(version));
             yield return round.InitializeRound();

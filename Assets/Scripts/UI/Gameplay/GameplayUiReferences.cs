@@ -25,6 +25,8 @@ public sealed class GameplayUiReferences : MonoBehaviour
     [SerializeField] private MatchResultPanel matchResultPanel;
     [SerializeField] private SpecialCardTooltip specialCardTooltip;
 
+    private CanvasGroup battleGroundCanvasGroup;
+
     public GameObject GameplayScreen => gameplayScreen;
     public HandRevealPanel HandRevealPanel => handRevealPanel;
     public BattleGroundHud BattleGroundHud => battleGroundHud;
@@ -40,6 +42,13 @@ public sealed class GameplayUiReferences : MonoBehaviour
 
     private void Awake()
     {
+        if (gameObject.scene.path == GameSceneNavigation.BattleGroundScenePath)
+        {
+            battleGroundCanvasGroup = GetComponent<CanvasGroup>();
+            if (battleGroundCanvasGroup == null)
+                Debug.LogError("GameplayUiReferences: Battle Ground requires the scene's CanvasGroup.", this);
+            SetBattleGroundPresentationVisible(false);
+        }
         discardSourceArea?.ConfigurePreview(discardPreviewPanel);
         SetActive(handRevealPanel, false);
         SetActive(battleGroundHud, false);
@@ -53,6 +62,16 @@ public sealed class GameplayUiReferences : MonoBehaviour
         SetActive(surrenderConfirmationRoot, false);
         SetActive(matchResultPanel, false);
         HideTooltip();
+    }
+
+    public void SetBattleGroundPresentationVisible(bool visible)
+    {
+        if (gameObject.scene.path != GameSceneNavigation.BattleGroundScenePath ||
+            battleGroundCanvasGroup == null) return;
+
+        battleGroundCanvasGroup.alpha = visible ? 1f : 0f;
+        battleGroundCanvasGroup.interactable = visible;
+        battleGroundCanvasGroup.blocksRaycasts = visible;
     }
 
     private static void SetActive(Component value, bool active)

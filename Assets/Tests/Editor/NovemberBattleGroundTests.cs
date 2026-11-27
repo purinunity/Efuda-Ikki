@@ -29,7 +29,7 @@ public sealed class NovemberBattleGroundTests
     }
 
     [Test]
-    public void RoundDeal_UsesSeparatePoolsResetsUsageAndDoesNotDependOnUnlocks()
+    public void MatchDeal_UsesSeparatePoolsResetsUsageAndDoesNotDependOnUnlocks()
     {
         var player=Pool(); var cpu=Pool();
         var service=new BattleGroundSpecialCardService(player,cpu,new FirstRandom());

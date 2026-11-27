@@ -177,6 +177,7 @@ public sealed class GameSessionFlow
             if (IsCurrent(version))
             {
                 IsRunning = false;
+                if (mode.Mode == GameModeData.GameMode.BattleGroundMode) presentation.Cancel();
                 theme.Deactivate();
                 if (mode.Mode == GameModeData.GameMode.IkkiMode) navigation.ReturnToStageSelectOrStopEditor();
                 else navigation.ReturnToMainMenuOrStopEditor();

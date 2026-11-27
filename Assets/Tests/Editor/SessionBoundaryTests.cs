@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
@@ -100,6 +101,88 @@ public sealed class SessionBoundaryTests
         Assert.That(flow.Results.Count, Is.GreaterThan(0));
         Assert.That(state.PlayerStates[1 - flow.WinnerIndex].LifePoints, Is.Zero);
         Assert.That(views.ShowdownCount, Is.EqualTo(flow.Results.Count));
+    }
+
+    [Test]
+    public void BattleGroundMatch_PreservesDealAndUsageUntilNextOpponent()
+    {
+        var state = new GameState();
+        var views = new FakePresentation();
+        MatchFlow flow = MakeMatch(state, views);
+        var mode = new GameModeData(GameModeData.GameMode.BattleGroundMode);
+        var run = new BattleGroundRunState(null);
+        var driver = new RoutineDriver(flow.Run(mode, run));
+        driver.Until(() => views.CoinTossCount == 1);
+
+        PlayerState firstPlayer = state.PlayerStates[0];
+        PlayerState firstCpu = state.PlayerStates[1];
+        Card[] playerDeal = firstPlayer.SpecialCards.ToArray();
+        Card[] cpuDeal = firstCpu.SpecialCards.ToArray();
+        Assert.That(playerDeal.Length, Is.EqualTo(4));
+        Assert.That(cpuDeal.Length, Is.EqualTo(4));
+        // Keep this opponent alive while the real round/commit path consumes all four cards.
+        firstPlayer.SetLifePoints(1000);
+        firstCpu.SetLifePoints(1000);
+
+        for (int round = 1; round <= 4; round++)
+        {
+            driver.Until(() => views.HandRevealCount == round);
+            Assert.That(state.RoundNumber, Is.EqualTo(round));
+            Assert.That(firstPlayer.SpecialCards, Is.EqualTo(playerDeal), "The player's deal must survive each round.");
+            Assert.That(firstCpu.SpecialCards, Is.EqualTo(cpuDeal), "CPU defense/attack/free slot order must stay fixed.");
+            Assert.That(firstPlayer.UsedSpecialCards, Is.EquivalentTo(playerDeal.Take(round - 1)));
+            Assert.That(firstCpu.UsedSpecialCards, Is.EquivalentTo(cpuDeal.Take(round - 1)));
+
+            playerDeal[round - 1].IsSelected = true;
+            cpuDeal[round - 1].IsSelected = true;
+            driver.Until(() => views.ShowdownCount == round);
+            Assert.That(views.LastShowdown.EffectSteps.Select(step => step.Card),
+                Is.EquivalentTo(new[] { playerDeal[round - 1], cpuDeal[round - 1] }));
+
+            UnityEngine.Random.State randomBeforeNextRound = UnityEngine.Random.state;
+            // Stop after Commit/NextRound but before the next round's deck shuffle.
+            driver.Until(() => state.RoundNumber == round + 1);
+            Assert.That(UnityEngine.Random.state, Is.EqualTo(randomBeforeNextRound),
+                "Advancing to another round must not draw a new special-card deal.");
+            Assert.That(firstPlayer.UsedSpecialCards, Is.EquivalentTo(playerDeal.Take(round)));
+            Assert.That(firstCpu.UsedSpecialCards, Is.EquivalentTo(cpuDeal.Take(round)));
+            Assert.That(firstPlayer.SpecialCards, Is.EqualTo(playerDeal));
+            Assert.That(firstCpu.SpecialCards, Is.EqualTo(cpuDeal));
+        }
+
+        driver.Until(() => views.HandRevealCount == 5);
+        // A stale or malformed selection cannot reactivate a card already consumed this match.
+        foreach (Card card in playerDeal.Concat(cpuDeal)) card.IsSelected = true;
+        driver.Until(() => views.ShowdownCount == 5);
+        Assert.That(views.LastShowdown.EffectSteps, Is.Empty);
+        Assert.That(firstPlayer.UsedSpecialCards, Is.EquivalentTo(playerDeal));
+        Assert.That(firstCpu.UsedSpecialCards, Is.EquivalentTo(cpuDeal));
+        flow.Surrender();
+        driver.Drain();
+
+        // Supply the session's next-opponent state; scene tests cover victory/result navigation.
+        mode.SetCurrentLevel(2);
+        run.CaptureVictory(firstPlayer);
+        var nextMatch = new RoutineDriver(flow.Run(mode, run));
+        nextMatch.Until(() => views.CoinTossCount == 2);
+        Assert.That(state.RoundNumber, Is.EqualTo(1));
+        Assert.That(state.PlayerStates[0], Is.Not.SameAs(firstPlayer));
+        Assert.That(state.PlayerStates[1], Is.Not.SameAs(firstCpu));
+        foreach (PlayerState owner in state.PlayerStates)
+        {
+            Assert.That(owner.SpecialCards.Count, Is.EqualTo(4));
+            Assert.That(owner.SpecialCards.Distinct().Count(), Is.EqualTo(4));
+            Assert.That(owner.UsedSpecialCards, Is.Empty);
+            Assert.That(owner.SpecialCards.All(card => !card.IsSelected), Is.True);
+        }
+        Assert.That(state.PlayerStates[0].LifePoints, Is.EqualTo(run.PlayerLife));
+        Assert.That(state.PlayerStates[1].LifePoints, Is.EqualTo(115));
+        Assert.That(SpecialCardCatalog.TryGet(state.PlayerStates[1].SpecialCards[0].CardData, out var defense), Is.True);
+        Assert.That(new[] { "seal", "aiko", "curse" }, Does.Contain(defense.Id));
+        Assert.That(SpecialCardCatalog.TryGet(state.PlayerStates[1].SpecialCards[1].CardData, out var attack), Is.True);
+        Assert.That(new[] { "seal", "aiko", "curse", "oni" }, Does.Not.Contain(attack.Id));
+        flow.Cancel();
+        nextMatch.Drain();
     }
 
     [TestCase("Coin")]
@@ -344,14 +427,15 @@ public sealed class SessionBoundaryTests
     private sealed class FakePresentation : ISessionPresentation
     {
         public string LastWait;
-        public int ShowdownCount, RewardCount;
+        public int CoinTossCount, HandRevealCount, ShowdownCount, RewardCount;
+        public SpecialCardResolver.ShowdownResult LastShowdown;
         public bool CardChoice;
         public bool HandRevealConfirmed => true;
         public bool HasRewardPanel { get; set; }
-        public IEnumerator CoinToss(int parentIndex) { LastWait = "Coin"; yield return null; }
-        public IEnumerator HandReveal() { LastWait = "Reveal"; yield return null; }
+        public IEnumerator CoinToss(int parentIndex) { CoinTossCount++; LastWait = "Coin"; yield return null; }
+        public IEnumerator HandReveal() { HandRevealCount++; LastWait = "Reveal"; yield return null; }
         public IEnumerator Showdown(SpecialCardResolver.ShowdownResult result)
-        { ShowdownCount++; LastWait = "Showdown"; yield return null; }
+        { ShowdownCount++; LastShowdown = result; LastWait = "Showdown"; yield return null; }
         public IEnumerator ShowResult(int level, IReadOnlyList<MatchRoundResult> results,
             bool playerWon, string buttonLabel, string summary) { yield return null; }
         public IEnumerator ChooseReward(BattleGroundRunState run, bool canChooseCard,

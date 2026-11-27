@@ -72,7 +72,7 @@ namespace EfudaIkki.Core.Tests
             Assert.That(Choose(new[] { "seal", "swap", "bet", "rain" }, HandRole.Niso, random), Is.EqualTo(0));
             Assert.That(Choose(new[] { "aiko", "swap", "bet", "rain" }, HandRole.Sanju, random), Is.EqualTo(2));
             Assert.That(Choose(new[] { "aiko", "swap", "bet", "rain" }, HandRole.Sanju,
-                new ValuesRandom(0.9f, 0.1f)), Is.EqualTo(3));
+                new ValuesRandom(0.9f, 0.1f)), Is.EqualTo(-1));
             Assert.That(Choose(new[] { "aiko", "swap", null, "rain" }, HandRole.Sanju, random), Is.EqualTo(3));
             Assert.That(Choose(new string[4], HandRole.Sanju, random), Is.EqualTo(-1));
         }
@@ -81,16 +81,46 @@ namespace EfudaIkki.Core.Tests
         [TestCase(101, 0.4f)]
         [TestCase(200, 0.4f)]
         [TestCase(201, 0.3f)]
-        public void FreeProbability_UsesCurrentLifeAndIndependentStrictBoundary(int life, float probability)
+        public void FreeProbability_UsesCurrentLifeAndOneSharedStrictBoundary(int life, float probability)
         {
             var slots = new[] { "aiko", "swap", "rain", "bet" };
             Assert.That(BattleGroundSpecialCardPolicy.GetFreeCardUseProbability(life), Is.EqualTo(probability));
-            Assert.That(BattleGroundSpecialCardPolicy.SelectCardIndex(slots, HandRole.Sanju, life,
-                new ValuesRandom(probability-0.001f)), Is.EqualTo(2));
-            Assert.That(BattleGroundSpecialCardPolicy.SelectCardIndex(slots, HandRole.Sanju, life,
-                new ValuesRandom(probability, probability-0.001f)), Is.EqualTo(3));
-            Assert.That(BattleGroundSpecialCardPolicy.SelectCardIndex(slots, HandRole.Sanju, life,
-                new ValuesRandom(probability)), Is.EqualTo(-1));
+            var below = new ValuesRandom(probability - 0.001f);
+            Assert.That(BattleGroundSpecialCardPolicy.SelectCardIndex(slots, HandRole.Sanju, life, below),
+                Is.EqualTo(2));
+            Assert.That(below.ValueCalls, Is.EqualTo(1));
+
+            // A second winning value must not rescue a failed shared roll.
+            var boundary = new ValuesRandom(probability, probability - 0.001f);
+            Assert.That(BattleGroundSpecialCardPolicy.SelectCardIndex(slots, HandRole.Sanju, life, boundary),
+                Is.EqualTo(-1));
+            Assert.That(boundary.ValueCalls, Is.EqualTo(1));
+        }
+
+        [TestCase("rain", "bet", 2)]
+        [TestCase("rain", null, 2)]
+        [TestCase(null, "bet", 3)]
+        [TestCase("oni", "bet", 3)]
+        [TestCase(null, null, -1)]
+        [TestCase("oni", "unknown", -1)]
+        public void FreeCards_UseFirstAvailableSlotWithAtMostOneRoll(string first, string second, int expected)
+        {
+            var random = new ValuesRandom(0f);
+            Assert.That(Choose(new[] { "aiko", "swap", first, second }, HandRole.Sanju, random),
+                Is.EqualTo(expected));
+            Assert.That(random.ValueCalls, Is.EqualTo(expected >= 0 ? 1 : 0));
+        }
+
+        [TestCase("seal", "sunny", 1)]
+        [TestCase("seal", "swap", 0)]
+        [TestCase(null, "sunny", 1)]
+        [TestCase("seal", null, 0)]
+        public void AttackAndDefense_DoNotRollForFreeCards(string defense, string attack, int expected)
+        {
+            var random = new ValuesRandom(0f);
+            Assert.That(Choose(new[] { defense, attack, "rain", "bet" }, HandRole.Niso, random),
+                Is.EqualTo(expected));
+            Assert.That(random.ValueCalls, Is.Zero);
         }
 
         private static int Choose(string[] slots, HandRole role, IRandomSource random) =>
@@ -100,6 +130,7 @@ namespace EfudaIkki.Core.Tests
         {
             private readonly float[] values;
             private int index;
+            public int ValueCalls => index;
             public ValuesRandom(params float[] values) { this.values=values; }
             public int Range(int min, int max) => min;
             public float Value01() => values[Math.Min(index++,values.Length-1)];

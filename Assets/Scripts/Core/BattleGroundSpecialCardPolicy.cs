@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace EfudaIkki.Core
 {
-    /// <summary>Round-local Battle Ground deals and decisions, independent of Unity assets.</summary>
+    /// <summary>Battle Ground deals and decisions, independent of Unity assets.</summary>
     public static class BattleGroundSpecialCardPolicy
     {
         private static readonly string[] Defensive = { "seal", "aiko", "curse" };
@@ -50,7 +50,11 @@ namespace EfudaIkki.Core
             if (MatchesDefense(slots[0], role)) return 0;
             float probability = GetFreeCardUseProbability(currentLife);
             for (int i = 2; i < 4; i++)
-                if (IsRequiredCard(slots[i]) && random.Value01() < probability) return i;
+            {
+                if (!IsRequiredCard(slots[i])) continue;
+                // One roll covers both free slots; the first available slot has priority.
+                return random.Value01() < probability ? i : -1;
+            }
             return -1;
         }
 
