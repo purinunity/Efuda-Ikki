@@ -5,8 +5,8 @@
 | 項目 | 内容 |
 | --- | --- |
 | 機能 ID / 設計書 | NOV13-BG / docs/design/battleground-spec-alignment.md |
-| 改訂 / 状態 | 2 / Implemented（改訂1の承認・検証履歴も維持） |
-| 作成者 / 日付 | Codex / 2026-11-18 JST、改訂2更新2026-11-21 JST |
+| 改訂 / 状態 | 3 / In Review（改訂1・2の承認・実装・検証履歴を維持） |
+| 作成者 / 日付 | Codex / 2026-11-18 JST、改訂3更新2026-11-27 JST |
 | 要求元 | ../../1113修正依頼まとめ.md のモード実装依頼。最新版では保留表記なし |
 | 仕様 | ../specs/絵札一騎（バトルグラウンドモード）仕様書.md（2026-11-06） |
 | 既存設計 | session-state-boundaries.md。既存分離構造と承認履歴を維持し、今回の動作変更を別承認とする |
@@ -16,8 +16,9 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | 承認済み | ユーザー | 2026-11-18 JST（承認メッセージの正確な時刻は未取得） | 以下の開始・連戦・札配布・CPU選択・終了導線 | 本チャットで4設計改訂1の提示に続く「承認」 |
 | 2 | 承認済み | ユーザー | 2026-11-21 JST（発言の正確な時刻は未取得） | 第12節の専用Scene、往復遷移、Build Settings、検証・コミット | 本チャットで改訂2提示と6項目の追加コミット依頼に続く「承認」 |
+| 3 | 未承認 | — | — | 第13節の開始・終了時の通常画面露出防止と回帰検証 | — |
 
-以下の第2～11節は改訂1の記録。現在の追加変更のレビュー対象は第12節「改訂2：バトルグラウンド専用Scene」。2026-11-21の追加要求に対して改訂2を提示し、6項目の追加コミット依頼に続く「承認」を受領。第1節に記録した改訂2の範囲を実装・検証した。
+以下の第2～11節は改訂1、第12節は改訂2の記録。2026-11-21の追加要求に対して改訂2を提示し、6項目の追加コミット依頼に続く「承認」を受領。第1節に記録した改訂2の範囲を実装・検証した。今回のレビュー対象は第13節「改訂3：開始・終了時の通常画面露出防止」。2026-11-27の修正依頼は本改訂への明示承認として扱わず、承認までは調査・文書作成のみ行う。
 
 ## 2. 目的・要件・対象範囲
 
@@ -281,3 +282,143 @@ Sceneロードはモックだけでなく実PlayのSingleロードで確認す�
 ### 11. 改訂履歴
 
 2026-11-21 JST、ユーザー追加要求に基づき改訂2を作成してIn Review。その後の明示的な「承認」を記録しApprovedへ。実装・全325テスト・両解像度の実Play表示/往復・Windowsビルドを確認してImplementedへ。承認履歴と未実施事項は維持。
+
+## 13. 改訂3：開始・終了時の通常画面露出防止
+
+### 1. 基本情報と承認
+
+NOV13-BG改訂3、In Review、2026-11-27 JST作成。要求は本チャットの「バトルグラウンドモード開始時と終了時に一瞬通常モードの画面が表示されているのを修正せよ」。テンプレート `docs/templates/feature-design.md` に従う。承認記録は第1節。改訂1・2の承認を今回の変更へ流用しない。
+
+環境はUnity 2022.3.62f2、uGUI 1.0.0、TMP 3.0.7、Localization 1.5.13、Test Framework 1.1.33、StandaloneWindows64。バージョン・Package・ProjectSettings・セーブ形式は変更しない。
+
+### 2. 目的・要件・対象範囲
+
+BGの初期化と通常表示への復元の間だけ、既存GameCanvasの描画・入力を遮断する。開始の待機と終了時のテーマ復元・入力解除は保持する。
+
+| ID | 要件・受け入れ条件 |
+| --- | --- |
+| TR1 | メニューから開始、解放済みの専用Scene直起動、再開始のいずれでも、BGの通常背景・人物・通常モードHUDが描画されない |
+| TR2 | BGのテーマ、HUD、札の初期配置が完了してから画面を表示し、コイントス・対戦・連戦の操作ができる |
+| TR3 | 敗北・降参後の結果からメニューへ戻る際、通常テーマ復元前に描画・入力を遮断し、latestのモード選択へ戻る |
+| TR4 | キャンセル・無効化・開始失敗時も復元前に遮断する。復元処理、世代管理、二重開始防止、記録保存、一騎モードの表示制御を維持する |
+| TR5 | Scene・Prefab・ScriptableObject・画像・フォント・既存meta/GUID・Inspector保存値を変更しない |
+
+対象外は新しいフェード演出・待機画面、テーマデザイン変更、ロード方式変更、欠落アセットやSceneロード失敗の自動復旧。遷移中にGameCanvasを隠した期間は既存カメラの単色背景が見える。固定の待機時間や演出時間は追加しない。単色背景の色自体は変更しない。
+
+### 3. 現状調査と影響範囲
+
+2026-11-27にコード、Scene/Prefab YAML、関連テスト、Editor状態を読み取り調査した。
+
+| 対象 | 確認した事実 | 予定変更・影響 |
+| --- | --- | --- |
+| Assets/Scripts/Gameplay/BattleGround/BattleGroundSceneEntry.cs:10–34 | Startで最低1フレーム待ち、ロード完了を待って開始 | 待機を維持。変更予定なし |
+| Assets/Scripts/Gameplay/Session/MatchFlow.cs:87–124 | テーマ適用後にUpdateImmediately、次にCoinTossを呼ぶ | この既存順序を表示開始の境界に利用。変更予定なし |
+| Assets/Scripts/UI/Presentation/GameUiUpdateService.cs:54–65 | UpdateImmediatelyはRenderとRecoverFromStalledUpdateで同期配置を完了する | 変更予定なし |
+| Assets/Scripts/UI/Gameplay/GameplayUiReferences.cs | GameCanvas上に存在。Awakeで既存オーバーレイ・Tooltipを初期化 | BG限定のCanvasGroup表示APIと初期遮断を追加 |
+| Assets/Scripts/UI/Presentation/GameplaySessionPresentation.cs | CoinTossは初期UI更新後の表示境界。Cancelで既存パネルを閉じる | CoinToss入口で表示、Cancel先頭で遮断・Tooltip終了 |
+| Assets/Scripts/Gameplay/Session/GameSessionFlow.cs:91–99,177–188 | 正常終了でtheme.Deactivate→非同期ロード、finallyのCancelでも復元 | BG正常終了で復元前にpresentation.Cancelを呼ぶ |
+| Assets/Scripts/UI/BattleGround/BattleGroundVisualTheme.cs:68–84 | Deactivateが通常の背景・枠・人物・札表示へ復元する | 復元契約を維持。変更予定なし |
+| Assets/Scenes/battleground.unity | GameCanvasのCanvasGroupはalpha/interactable/blocksRaycasts=1。TitleUIManager/UiRootCoordinatorは未配置 | 既存CanvasGroupを実行中だけ制御。保存資産は変更しない |
+| Assets/Tests/Editor/BattleGroundSceneTests.cs | WaitForRun後の状態は確認するが初期化・復元途中の描画は確認しない | 描画直前のフレーム監視を伴う回帰検証を追加 |
+
+Editor調査時はlatestがPlay中、Scene dirty=false、Consoleはerror=0/warning=0/log=196、コンパイル中ではない。ユーザーのPlayを止めず、実遷移の再現操作・テストはまだ実施していない。原因はコード順序と保存状態に基づく判断であり、修正前後のフレーム証跡は承認後に取得する。
+
+既存作業差分のフォント、依頼書、AssetOrganization等は本変更に含めない。作業中の外部変更は都度Gitで照合する。
+
+### 4. 技術設計・ライフサイクル
+
+- `GameplayUiReferences` が同一GameObjectの既存CanvasGroupを一度取得して保持し、BG専用の `SetBattleGroundPresentationVisible(bool)` を所有する。新しいserialized field、AddComponent、Find、静的なSceneオブジェクト保持は追加しない。
+- BG判定は自分の `gameObject.scene.path == GameSceneNavigation.BattleGroundScenePath` とする。ロード中のactiveSceneやstaticのモード選択に依存させない。一騎SceneではこのAPIを何度呼んでもCanvasGroupに触れない。
+- `GameplayUiReferences.Awake` の冒頭でBGのみ `alpha=0 / interactable=false / blocksRaycasts=false`。全GameObjectを有効なまま保ち、Awake/Start/Coroutineの初期化は継続する。
+- 開始順は「初期遮断→既存Entryの待機→セッション開始→札配布→theme.Activate→UpdateImmediately→GameplaySessionPresentation.CoinToss入口で表示→既存コイントス」。表示時は同CanvasGroupを `1 / true / true` にする。1回だけでなく連戦のCoinTossでも同じAPIを安全に呼べる。
+- 終了順は「結果確認→BG分岐でpresentation.Cancel→theme.Deactivate→既存メニュー復帰要求→finallyの既存Cancel」。一騎の正常終了に新たなCancelを挿入しない。
+- `GameplaySessionPresentation.Cancel` は「BG表示遮断→BGのみ既存 `SpecialCardTooltip.Hide(null)` →既存各パネルCancel」の順。Tooltipは別Canvasなので独立して閉じ、ownerも既存APIで解放する。
+- `GameSessionFlow.Cancel` 内の既存 `presentation.Cancel→theme.Deactivate` 順序と世代管理を保持する。GameManager.OnDisableもこの経路を使い、入力停止・Coroutine停止・テーマ復元を残す。繰り返しCancelは安全に処理する。
+- 未解放の直接起動や配布失敗は表示開始点に到達しないため非表示を保つ。存在しないCanvasGroupを実行中に補完しない。現在のScene構成を検証し、参照欠落時は明示エラーとする。
+- セーブ・共有アセットへ新しい状態は保存しない。毎フレームの検索・新規イベント購読・Task・タイマーは追加しない。表示終了時にテーマ復元を省く案は、既存の独立した復元契約を維持するため採用しない。
+
+### 5. 部品・Prefab・Scene構成
+
+既存部品をそのまま再利用する。新しい画面・Prefab・Variant・動的生成は不要であり、Editorでの階層組み替えやイベント再接続は行わない。
+
+```text
+Assets/Scenes/battleground.unity
+├─ GameCanvas [既存Canvas / CanvasScaler / CanvasGroup / GameplayUiReferences]
+│  ├─ GameplayScreen [既存Assets/Prefabs/UI/Game/Gameplay.prefab]
+│  └─ OverlayLayer [既存CoinToss / Showdown / MatchResult等]
+└─ TooltipCanvas [既存SpecialCardTooltip。遮断時は既存Hide APIを呼ぶ]
+```
+
+Gateが変えるのはCanvasGroupの実行中の描画・入力のみ。CanvasScalerの1920×1080、match=0.5、アンカー・ピボット・描画順・参照・UnityEvent・各部品の寿命を維持する。調査した対象PrefabにignoreParentGroups=1の設定はない。実際の描画遮断はフレーム検証でも確認する。
+
+### 6. Inspector設定と保存値保護
+
+| 資産 / Component.Property | 確認した保存値 | 保存後の設計値 | 実行中の所有者・変化 |
+| --- | --- | --- | --- |
+| battleground.unity / GameCanvas.CanvasGroup.alpha | 1 | 1（維持） | GameplayUiReferences。初期化・終了時0、表示準備後1 |
+| 同 / interactable、blocksRaycasts | true、true | true、true（維持） | 同。遮断中false、表示準備後true |
+| 同 / ignoreParentGroups | false | false（維持） | 変更しない |
+| 同 / GameplayUiReferencesの既存参照 | gameplayScreen、coinTossPanel、matchResultPanel、specialCardTooltip等が接続済み | 維持 | 既存接続だけを利用 |
+| 同 / Main Camera.backgroundColor | r=0.19215687,g=0.3019608,b=0.4745098,a=0 | 維持 | Canvas非表示中の既存単色背景 |
+| BattleGroundVisualAssets.asset | 背景9ec8f185…、枠ac59b06f…、人物・札が設定済み | 維持 | 既存テーマで適用・復元 |
+
+Awakeの新規処理はBG実行中の可視状態の所有を明示したもので、EditMode/OnValidate/Resetで保存値を補正しない。フィールド改名・削除・型変更・データ移行・Prefab Apply/Revertなし。変更前後のScene/Prefab/SOとmetaのハッシュ、Git差分、EditorのInspectorを照合する。復元は本改訂のコード・テスト差分だけに限定し、ユーザーの既存差分や実行中のPlay状態を巻き戻さない。
+
+### 7. 実装計画
+
+1. 改訂3の明示承認を記録する。実装前のEditor状態・Console・Git差分・資産ハッシュを保存する。
+2. GameplayUiReferencesのBG限定表示API、Awake初期遮断を追加する。
+3. GameplaySessionPresentationの表示開始・Cancelと、GameSessionFlowのBG正常終了の処理順を接続する。
+4. 既存BattleGroundSceneTestsに描画タイミングの回帰検証を追加し、必要ならSessionBoundaryTestsに終了順序の検証を追加する。
+5. コンパイル、関連テスト、実Play、資産差分を確認し、本書に結果・未実施・残課題を記録する。受け入れ条件を満たしてからImplementedとする。
+6. AGENTS.mdの現行Git規則に従い、設計レビュー・実装・検証の意味のある区切りで本変更のみコミットし、現在の追跡先へpushする。改訂2当時のpush対象外の記録は過去の範囲として保持する。
+
+実装予定ファイルは `Assets/Scripts/UI/Gameplay/GameplayUiReferences.cs`、`Assets/Scripts/UI/Presentation/GameplaySessionPresentation.cs`、`Assets/Scripts/Gameplay/Session/GameSessionFlow.cs`、`Assets/Tests/Editor/BattleGroundSceneTests.cs`、必要な `Assets/Tests/Editor/SessionBoundaryTests.cs`、本設計書。Scene/Prefab/SO/ProjectSettings/Packages/metaは変更予定なし。現在のブランチはfeature/kazutaka、追跡先はorigin/feature/kazutaka。
+
+### 8. 検証計画・受け入れ条件
+
+| ID | 要件 | 方法・操作 | 期待結果 |
+| --- | --- | --- | --- |
+| TR-T1 | TR1,TR2 | 実SingleロードのBG開始をsceneLoadedから監視し、Canvas描画直前にCanvasGroupと実画像・HUDを検査 | 未準備時は描画・入力不可。可視フレームはBG背景・枠・人物・HUDで初期配置済み。準備後は必ず表示 |
+| TR-T2 | TR1,TR4 | 解放済み/未解放の専用Scene直起動、メニュー復帰後の再開始、開始連打 | 通常表示露出なし。新規開始1回、未解放はメニューへ。初戦100/100・連勝0 |
+| TR-T3 | TR3,TR4 | 敗北と降参の結果→メニューをロード前から最終BGフレームまで監視 | 通常テーマ復元時はCanvas非表示・入力不可。latestではモード選択を表示、記録保持 |
+| TR-T4 | TR2,TR4 | 勝利→次戦、コイントス、札選択、降参取消、開始中/表示中のCancel・GameManager無効化 | 連戦の表示・CPU+15・操作正常。Cancel/無効化では表示遮断と既存テーマ復元、古いルーチンの再表示なし |
+| TR-T5 | TR4 | 関連SessionBoundaryTestsと一騎への復帰・開始 | テーマは自身の対象だけを復元。一騎のCanvas制御はUiRootCoordinatorに維持。二重購読・進行変化なし |
+| TR-T6 | TR1,TR2,TR3 | 1920×1080と1280×720のGame Viewで開始・終了とTooltip表示後の終了を確認、遷移フレームを記録 | 通常画面の露出とTooltip残留なし。部品配置・入力・画面復帰が正常 |
+| TR-T7 | TR5 | コンパイル・Console差分、関連テスト、Scene/Prefab/SO/metaのハッシュとInspector照合 | 新規エラーなし、参照切れなし、保存資産の変更なし |
+
+テストの監視はWaitForRun後だけの確認にせず、最初の描画前から捕捉する。描画コールバックはテストの終了・失敗時に必ず解除する。一時進行Repositoryで検証し、元の進行を維持する。適切な終了境界への結果注入を使った場合は実操作完走と区別して記録する。テストが動的生成したフォント差分は開始時の状態へ戻し、既存フォント変更を保持する。
+
+変更は描画タイミングであり、Profilerによる性能測定、全ロケール、実機、フルWindowsビルドは本改訂の必須検証外。未実施は結果に明記する。関連検証成功後に無関係なテスト追加・反復を行わない。
+
+### 9. リスク・未決事項とレビュー
+
+- 現在のBGテーマ資産が正常に設定されていることを前提とする。CoinToss到達自体は欠落テーマ資産の成功判定にはならないため、TR-T1で実画像を検証する。欠落資産のフォールバック再設計は今回対象外。
+- 復帰ロード失敗時は通常表示を再公開せず非表示を保持する。ロード失敗の復旧UI追加は対象外であり、既存エラーを報告する。
+- 非表示中は既存カメラの単色背景になる。完全な無暗転切替や最後のフレーム保持を保証する設計ではない。
+- Editorは調査時にユーザーのPlayが継続していた。承認前は停止・Scene切替・テスト実行をしない。承認後もdirtyや新しいユーザー差分を確認してから検証する。
+
+- [x] 要件・対象外・受け入れ条件が明確
+- [x] 責務、既存部品、Prefab階層、組み立て変更不要の理由が明確
+- [x] Inspector保存値を維持する範囲と、実行中に所有する可視状態が明確
+- [x] 検証計画・復元方法が明確
+- [x] 実装を妨げる仕様上の未決事項なし
+- [ ] 改訂3に対するユーザーの明示承認を記録済み
+
+### 10. 実装結果
+
+未着手。承認前の調査・設計書更新のみ。コード・Scene・Prefab・設定は変更していない。
+
+| 項目 | 状況 |
+| --- | --- |
+| 承認改訂・実装内容・設計との差分 | 改訂3未承認、未着手 |
+| Scene/Prefab/Inspector確認 | YAMLの読み取り調査済み。実装後の保存値・参照・Override照合は未実施 |
+| TR-T1～TR-T7 | すべて未実施。承認後に実行・記録する |
+| 受け入れ条件・残課題 | 未評価。新規修正の効果を確認した実遷移・フレーム証跡はまだない |
+| 完了日 | 未完了 |
+
+### 11. 改訂履歴
+
+| 改訂 | 日付 | 変更内容・理由 | 承認への影響 |
+| --- | --- | --- | --- |
+| 3 | 2026-11-27 JST | 開始待機中の通常初期表示と終了ロード前の通常テーマ復元を調査。既存CanvasGroupによるBG限定の表示・入力遮断、表示開始境界、回帰検証を設計 | In Review。改訂3の明示承認待ち |
