@@ -1,0 +1,38 @@
+{
+  "output": "",
+  "returnValue": {
+    "scope": "Temporary managed GameState only; no scene, asset, save or live session was modified",
+    "checks": [
+      {
+        "before": 20,
+        "damage": 5,
+        "previewAfter": 15,
+        "actualAfter": 15,
+        "isGameOver": false,
+        "winner": -1,
+        "historyAfter": 15,
+        "secondCommitUnchanged": true
+      },
+      {
+        "before": 20,
+        "damage": 20,
+        "previewAfter": 0,
+        "actualAfter": 0,
+        "isGameOver": true,
+        "winner": 1,
+        "historyAfter": 0,
+        "secondCommitUnchanged": true
+      },
+      {
+        "before": 20,
+        "damage": 25,
+        "previewAfter": 0,
+        "actualAfter": 0,
+        "isGameOver": true,
+        "winner": 1,
+        "historyAfter": 0,
+        "secondCommitUnchanged": true
+      }
+    ]
+  }
+}
