@@ -21,7 +21,8 @@ public class TitleUIManager : MonoBehaviour
 
     private void Start()
     {
-        ShowTitleScreen();
+        if (GameSceneNavigation.ConsumeMainMenuReturn()) ShowMainMenu();
+        else ShowTitleScreen();
     }
 
     private void OnDestroy() => UnbindViewEvents();
@@ -254,11 +255,7 @@ public class TitleUIManager : MonoBehaviour
             return;
         }
 
-        currentGameModeData = new GameModeData(GameModeData.GameMode.BattleGroundMode);
-        currentGameModeData.SetCurrentLevel(CpuLevelCatalog.MinLevel);
-        currentGameModeData.ResetWinStreak();
-        GameModeManager.SetGameModeData(currentGameModeData);
-        ShowSpecialCardSelect();
+        if (GameSceneNavigation.TryOpenBattleGround()) currentGameModeData = null;
     }
 
     public void SelectKachinukiMode()

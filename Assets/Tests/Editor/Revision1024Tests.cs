@@ -249,8 +249,8 @@ public sealed class Revision1024Tests
             showdown.GetComponent<ShowdownCutInPopup>().Initialize();
             Assert.That(playerText.enableAutoSizing, Is.False);
             Assert.That(cpuText.enableAutoSizing, Is.False);
-            Assert.That(playerText.fontSize, Is.EqualTo(36f));
-            Assert.That(cpuText.fontSize, Is.EqualTo(36f));
+            Assert.That(playerText.fontSize, Is.EqualTo(60f));
+            Assert.That(cpuText.fontSize, Is.EqualTo(60f));
             Assert.That(playerText.font, Is.EqualTo(AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(NovemberUiAuthoring.FontPath)));
             Assert.That(playerText.fontSizeMin, Is.EqualTo(playerMin));
             Assert.That(playerText.fontSizeMax, Is.EqualTo(playerMax));

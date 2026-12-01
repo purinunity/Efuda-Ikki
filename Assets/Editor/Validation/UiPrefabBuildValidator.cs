@@ -26,38 +26,41 @@ public sealed class UiPrefabBuildValidator : IPreprocessBuildWithReport
                 throw new BuildFailedException("Missing UI screen prefab: " + path);
         }
 
-        Scene scene = SceneManager.GetSceneByPath(UiPrefabMigration.ScenePath);
-        bool opened = !scene.IsValid() || !scene.isLoaded;
-        if (opened) scene = EditorSceneManager.OpenScene(UiPrefabMigration.ScenePath, OpenSceneMode.Additive);
-        try
+        foreach (string path in new[] { GameSceneNavigation.MainScenePath, GameSceneNavigation.BattleGroundScenePath })
         {
-            ValidateSceneOrThrow(scene, true);
-            Debug.Log("UI authoring validation passed.");
+            if (!EditorBuildSettings.scenes.Any(item => item.enabled && item.path == path))
+                Fail("Required scene is not enabled in Build Settings: " + path);
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try { ValidateSceneOrThrow(scene, true); }
+            finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
         }
-        finally
-        {
-            if (opened) EditorSceneManager.CloseScene(scene, true);
-        }
+        Debug.Log("UI authoring validation passed for both scenes.");
     }
 
     public static void ValidateSceneOrThrow(Scene scene, bool requireActiveRoots = true)
     {
         GameObject menu = scene.GetRootGameObjects().SingleOrDefault(root => root.name == "MenuCanvas");
         GameObject game = scene.GetRootGameObjects().SingleOrDefault(root => root.name == "GameCanvas");
-        if (menu == null || game == null) Fail("MenuCanvas or GameCanvas is missing.");
-        if (requireActiveRoots && (!menu.activeSelf || !game.activeSelf))
-            Fail("MenuCanvas and GameCanvas must remain active on disk.");
-        if (menu.GetComponent<CanvasGroup>() == null || game.GetComponent<CanvasGroup>() == null)
-            Fail("Root CanvasGroups are missing.");
-        if (menu.GetComponent<MenuUiReferences>() == null || game.GetComponent<GameplayUiReferences>() == null)
-            Fail("UI reference aggregate is missing.");
-
-        UiRootCoordinator coordinator = scene.GetRootGameObjects()
-            .SelectMany(root => root.GetComponentsInChildren<UiRootCoordinator>(true)).SingleOrDefault();
-        if (coordinator == null) Fail("UiRootCoordinator is missing.");
+        bool battleGround = scene.path == GameSceneNavigation.BattleGroundScenePath;
+        if (game == null || game.GetComponent<CanvasGroup>() == null || game.GetComponent<GameplayUiReferences>() == null)
+            Fail("GameCanvas or its reference aggregate is missing.");
+        if (requireActiveRoots && !game.activeSelf) Fail("GameCanvas must remain active on disk.");
+        if (battleGround) ValidateBattleGroundComposition(scene, game, menu);
+        else
+        {
+            if (menu == null || menu.GetComponent<CanvasGroup>() == null || menu.GetComponent<MenuUiReferences>() == null)
+                Fail("MenuCanvas or its reference aggregate is missing.");
+            if (requireActiveRoots && !menu.activeSelf) Fail("MenuCanvas must remain active on disk.");
+            UiRootCoordinator coordinator = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<UiRootCoordinator>(true)).SingleOrDefault();
+            if (coordinator == null) Fail("UiRootCoordinator is missing.");
+        }
 
         foreach (var item in UiPrefabMigration.ScreenPrefabs)
         {
+            if (battleGround && item.Key.StartsWith("MenuCanvas/", StringComparison.Ordinal)) continue;
             GameObject instance = Find(scene, item.Key);
             if (instance == null) Fail("Missing screen instance: " + item.Key);
             if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(instance) != item.Value)
@@ -92,6 +95,42 @@ public sealed class UiPrefabBuildValidator : IPreprocessBuildWithReport
         if (missing != 0) Fail(scene.path + " contains " + missing + " missing script(s).");
         UiComponentMigration.ValidateScene(scene);
         NovemberUiAuthoring.ValidateScene(scene);
+    }
+
+    private static void ValidateBattleGroundComposition(Scene scene, GameObject game, GameObject menu)
+    {
+        Component[] components = scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<Component>(true)).Where(value => value != null).ToArray();
+        if (menu != null || components.OfType<TitleUIManager>().Any() || components.OfType<UiRootCoordinator>().Any()
+            || components.OfType<GameModeManager>().Any()) Fail("Menu components must not be copied into Battle Ground.");
+        if (components.OfType<Camera>().Count() != 1 || components.OfType<AudioListener>().Count() != 1
+            || components.OfType<UnityEngine.EventSystems.EventSystem>().Count() != 1)
+            Fail("Battle Ground requires one Camera, AudioListener and EventSystem.");
+        GameManager manager = components.OfType<GameManager>().SingleOrDefault();
+        BattleGroundSceneEntry entry = components.OfType<BattleGroundSceneEntry>().SingleOrDefault();
+        if (manager == null || entry == null) Fail("Battle Ground composition root is missing.");
+        if (new SerializedObject(entry).FindProperty("gameManager").objectReferenceValue != manager)
+            Fail("Battle Ground entry must reference its own GameManager.");
+        SerializedObject data = new SerializedObject(manager);
+        if (data.FindProperty("titleUIManager").objectReferenceValue != null
+            || data.FindProperty("uiRootCoordinator").objectReferenceValue != null)
+            Fail("Battle Ground must not reference the main scene's UI controllers.");
+        CanvasGroup group = game.GetComponent<CanvasGroup>();
+        if (group.alpha != 1f || !group.interactable || !group.blocksRaycasts)
+            Fail("Battle Ground canvas must be visible and interactive on disk.");
+        foreach (Component component in components)
+        {
+            SerializedProperty property = new SerializedObject(component).GetIterator();
+            while (property.Next(true))
+            {
+                if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
+                UnityEngine.Object reference = property.objectReferenceValue;
+                GameObject target = reference as GameObject;
+                if (reference is Component referencedComponent) target = referencedComponent.gameObject;
+                if (target != null && target.scene.IsValid() && target.scene != scene)
+                    Fail(component.name + "." + property.propertyPath + " references another scene.");
+            }
+        }
     }
 
     private static void ValidateObjectArray(UnityEngine.Object target, string field, int count)

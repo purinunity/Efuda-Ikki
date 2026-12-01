@@ -142,9 +142,10 @@ public sealed class GameSessionFlow
                 int winner = match.WinnerIndex;
                 if (winner != 0)
                 {
+                    if (battleGround != null) progress.RecordBattleGroundStreak(mode.CurrentWinStreak);
                     Debug.Log($"Mode ended. Winner: Player {winner}.");
                     yield return presentation.ShowResult(mode.CurrentLevel, match.Results, false,
-                        battleGround != null ? "タイトルへ" : "キャラクター選択へ",
+                        battleGround != null ? "メニューへ" : "キャラクター選択へ",
                         battleGround != null ? BattleGroundSummary() : string.Empty);
                     if (!IsCurrent(version)) yield break;
                     break;
@@ -169,13 +170,6 @@ public sealed class GameSessionFlow
                 yield return presentation.ShowResult(mode.CurrentLevel, match.Results, true,
                     "次の対戦へ", BattleGroundSummary());
                 if (!IsCurrent(version)) yield break;
-                IEnumerator reward = battleGround.ShowReward(mode, () => !IsCurrent(version));
-                while (reward.MoveNext())
-                {
-                    yield return reward.Current;
-                    if (!IsCurrent(version)) yield break;
-                }
-                if (!IsCurrent(version)) yield break;
                 battleGround.SelectNextOpponent(mode);
                 Debug.Log($"Battle Ground selected random CPU level {mode.CurrentLevel}.");
             }
@@ -183,9 +177,10 @@ public sealed class GameSessionFlow
             if (IsCurrent(version))
             {
                 IsRunning = false;
+                if (mode.Mode == GameModeData.GameMode.BattleGroundMode) presentation.Cancel();
                 theme.Deactivate();
                 if (mode.Mode == GameModeData.GameMode.IkkiMode) navigation.ReturnToStageSelectOrStopEditor();
-                else navigation.ReturnToTitleOrStopEditor();
+                else navigation.ReturnToMainMenuOrStopEditor();
             }
         }
         finally

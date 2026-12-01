@@ -1,0 +1,10 @@
+{
+  "failed": 0,
+  "total": 321,
+  "endUtc": "2026-11-18 10:48:10Z",
+  "skipped": 0,
+  "fontHashPreserved": "910C4D2A51FCF41494D1A005594B46DD7E4D29F5A8B6AE05B8E9FABAC5679C2F",
+  "passed": 321,
+  "result": "Passed",
+  "startUtc": "2026-11-18 10:48:07Z"
+}

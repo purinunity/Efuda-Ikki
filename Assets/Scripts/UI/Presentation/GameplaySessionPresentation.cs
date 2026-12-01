@@ -15,6 +15,7 @@ public sealed class GameplaySessionPresentation : ISessionPresentation
     private CoinTossPanel coinToss;
     private MatchResultPanel resultPanel;
     private BattleGroundRewardPanel reward;
+    private int coinTossGeneration;
 
     public bool HandRevealConfirmed => handReveal == null || handReveal.WasConfirmed;
     public bool HasRewardPanel => references != null && references.BattleGroundRewardPanel != null;
@@ -37,10 +38,25 @@ public sealed class GameplaySessionPresentation : ISessionPresentation
             references != null ? references.ShowdownCutInPopup : popup, specials);
     }
 
-    public IEnumerator CoinToss(int parentIndex)
+    public IEnumerator CoinToss(int parentIndex) => PlayCoinToss(parentIndex, ++coinTossGeneration);
+
+    private IEnumerator PlayCoinToss(int parentIndex, int version)
     {
+        if (version != coinTossGeneration) yield break;
+        // MatchFlow has applied the mode theme and the initial layout before this boundary.
+        if (references != null) references.SetBattleGroundPresentationVisible(true);
         coinToss = references != null ? references.CoinTossPanel : null;
-        if (coinToss != null) yield return coinToss.Show(parentIndex);
+        if (coinToss == null) yield break;
+        IEnumerator routine = coinToss.Show(parentIndex);
+        try
+        {
+            while (version == coinTossGeneration && routine.MoveNext())
+                yield return routine.Current;
+        }
+        finally
+        {
+            (routine as IDisposable)?.Dispose();
+        }
     }
 
     public IEnumerator HandReveal()
@@ -85,6 +101,13 @@ public sealed class GameplaySessionPresentation : ISessionPresentation
 
     public void Cancel()
     {
+        coinTossGeneration++;
+        if (references != null)
+        {
+            references.SetBattleGroundPresentationVisible(false);
+            if (references.gameObject.scene.path == GameSceneNavigation.BattleGroundScenePath)
+                SpecialCardTooltip.Hide(null);
+        }
         if (resultPanel != null) resultPanel.CancelDisplay();
         if (reward != null) reward.CancelDisplay();
         if (coinToss != null) coinToss.CancelDisplay();

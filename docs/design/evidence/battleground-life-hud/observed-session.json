@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-28 JST",
+  "source": "Existing Unity Console; newest session had already stopped before inspection",
+  "events": [
+    {
+      "m": "BattleGroundMode match started. CPU level 3.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 123
+    },
+    {
+      "m": "Round 1 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Isso -> 一双 (5)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Sanju -> 光 (30)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 1. Damage: 25",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 75",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 100",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Round 2 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Isso -> 一双 (5)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Niso -> 二双 (10)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Round ended in a draw.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 196
+    },
+    {
+      "m": "Round 3 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Isso -> 一双 (5)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Sanju -> 三珠 (20)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 1. Damage: 15",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 60",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 100",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Round 4 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Isso -> 一双 (5)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Sanju -> 三珠 (25)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 1. Damage: 20",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 40",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 100",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Round 5 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Sanju -> 三珠 (40)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Niso -> 二双 (30)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 0. Damage: 10",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 40",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 90",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Round 6 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Sanju -> 一双 (5)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Isso -> 三珠 (20)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 1. Damage: 15",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 25",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 90",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Round 7 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Hikari -> 光 (30)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Tenshu -> 四珠 (35)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 1. Damage: 5",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 20",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 90",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Round 8 started.",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 132
+    },
+    {
+      "m": "Player 0 hand: Sanju -> 三珠 (20)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Player 1 hand: Niso -> 二双 (10)",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 215
+    },
+    {
+      "m": "Winner is Player 0. Damage: 10",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 199
+    },
+    {
+      "m": "Player 0 life: 20",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    },
+    {
+      "m": "Player 1 life: 80",
+      "f": "Gameplay/Session/MatchFlow.cs",
+      "l": 201
+    }
+  ]
+}

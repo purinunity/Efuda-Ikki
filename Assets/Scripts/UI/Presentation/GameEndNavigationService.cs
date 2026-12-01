@@ -36,4 +36,22 @@ public sealed class GameEndNavigationService
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
+
+    public void ReturnToMainMenuOrStopEditor()
+    {
+        if (GameSceneNavigation.IsBattleGroundScene)
+        {
+            GameSceneNavigation.TryReturnToMainMenu();
+            return;
+        }
+        if (titleUIManager != null)
+        {
+            GameModeManager.ResetGameModeData();
+            titleUIManager.ShowMainMenu();
+            return;
+        }
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
 }

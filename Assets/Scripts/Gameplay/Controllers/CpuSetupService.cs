@@ -34,6 +34,11 @@ public sealed class CpuSetupService
         ApplyLevelSettings(stageNumber + 1);
     }
 
+    public BattleGroundSpecialCardService CreateBattleGroundSpecialCardService()
+    {
+        return new BattleGroundSpecialCardService(playerSpecialCardsDeck, cpuSpecialCardsDeck);
+    }
+
     public void ApplyLevelSettings(int level)
     {
         currentLevelDefinition = CpuLevelCatalog.GetLevel(level);

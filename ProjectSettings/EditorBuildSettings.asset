@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/latest.unity
     guid: 296eca1ebcb6a6e49859f021323830cb
+  - enabled: 1
+    path: Assets/Scenes/battleground.unity
+    guid: 87d4df3db6dbed44faf9ed6592e86459
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: d48110311c6173b46a8e97766f689c5e, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 8b6024f3d2f20cf42a2d8ec1a2694e9f, type: 2}
