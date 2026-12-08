@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Roles Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Roles
+  m_TableCollectionNameGuidString: 2964471fafb5cdb4394dfd541b821a56
+  m_Entries:
+  - m_Id: 16282186365423616
+    m_Key: "\u4E0D\u898B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282666747449344
+    m_Key: "\u4E00\u53CC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282669624741888
+    m_Key: "\u4E8C\u53CC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282671768031232
+    m_Key: "\u4E09\u73E0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282777556766720
+    m_Key: "\u56DB\u73E0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282803028774912
+    m_Key: "\u5149"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282820913287168
+    m_Key: "\u7B4B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282841142415360
+    m_Key: "\u4E03\u5149"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282864232058880
+    m_Key: "\u4E03\u7B4B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282900298878976
+    m_Key: "\u5929\u5B88"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16282918439243776
+    m_Key: "\u5929\u5B88\u95A3"
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 7055902655374426114
+  references:
+    version: 2
+    RefIds:
+    - rid: 7055902655374426114
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796338275172

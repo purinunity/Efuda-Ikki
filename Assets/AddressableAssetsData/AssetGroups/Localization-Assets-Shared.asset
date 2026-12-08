@@ -27,6 +27,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2964471fafb5cdb4394dfd541b821a56
+    m_Address: Assets/Localization/Roles Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f0f71406b6a3e224eb9788e7b527b75c
     m_Address: Assets/Localization/UIImages Shared Data.asset
     m_ReadOnly: 1

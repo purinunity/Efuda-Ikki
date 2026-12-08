@@ -17,6 +17,12 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 7e29dda24d77b9e4f8dc719f9352cd8c
   m_SerializeEntries:
+  - m_GUID: 595ec7d5ee4314d488507e6606415807
+    m_Address: Roles_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fcf694a7341f0b64a904067e217d59d6
     m_Address: UI_ko
     m_ReadOnly: 1

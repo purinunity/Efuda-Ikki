@@ -2637,6 +2637,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameplayScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 3207471979884135027, guid: 02c3224ef2859ab4a8ebc5812ab07736, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437069886610852826, guid: 02c3224ef2859ab4a8ebc5812ab07736, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 3772151696044032757, guid: 02c3224ef2859ab4a8ebc5812ab07736, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

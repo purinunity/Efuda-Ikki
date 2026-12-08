@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Metadata:
     m_Items:
     - rid: 1992129651983777820
+    - rid: 7055902730108796931
   m_KeyGenerator:
     rid: 1992129651983777817
   references:
@@ -228,12 +229,6 @@ MonoBehaviour:
           - en
           - ja
           - ko
-        - m_KeyId: 9599199192174592
-          m_TableCodes:
-          - zh-Hans
-          - en
-          - ja
-          - ko
         - m_KeyId: 9599514331205632
           m_TableCodes:
           - ja
@@ -295,4 +290,16 @@ MonoBehaviour:
           - ja
           - ko
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+    - rid: 7055902730108796931
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 9599199192174592
+          m_TableCodes:
+          - ko
+          - ja
+          - en
+          - zh-Hans
+        m_TypeString: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

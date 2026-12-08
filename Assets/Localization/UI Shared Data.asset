@@ -23,6 +23,14 @@ MonoBehaviour:
     m_Key: best_streak
     m_Metadata:
       m_Items: []
+  - m_Id: 18338031882358784
+    m_Key: round_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18339438245072896
+    m_Key: streak_label
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

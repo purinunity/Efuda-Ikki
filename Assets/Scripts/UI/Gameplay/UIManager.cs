@@ -56,6 +56,7 @@ public class UIManager : MonoBehaviour
     private void OnDestroy()
     {
         CancelPendingUiUpdate(true);
+        hudView?.Dispose();
     }
 
     private void OnDisable()

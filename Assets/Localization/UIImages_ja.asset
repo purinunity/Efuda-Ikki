@@ -78,10 +78,6 @@ MonoBehaviour:
     m_Localized: dfb42f88da270944d820f5f217323cec
     m_Metadata:
       m_Items: []
-  - m_Id: 9599199192174592
-    m_Localized: 647eda6849c98b441bb9cb622e9183ad
-    m_Metadata:
-      m_Items: []
   - m_Id: 9599643121504256
     m_Localized: d6391a3252468dd40aad16bf3e4858d5
     m_Metadata:
@@ -120,6 +116,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9599514331205632
     m_Localized: 0e758203cb34029439a69e8234cdbd46
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9599199192174592
+    m_Localized: "647eda6849c98b441bb9cb622e9183ad[confirm_discard\u2461hover]"
     m_Metadata:
       m_Items: []
   references:

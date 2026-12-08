@@ -19,6 +19,26 @@ MonoBehaviour:
     m_Key: MainFont
     m_Metadata:
       m_Items: []
+  - m_Id: 18340346743902208
+    m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18340349667332096
+    m_Key: New Entry 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18340352590761984
+    m_Key: New Entry 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18340354293649408
+    m_Key: New Entry 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18340355140898816
+    m_Key: New Entry 4
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 1992129651983777819
