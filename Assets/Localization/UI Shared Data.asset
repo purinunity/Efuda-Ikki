@@ -31,6 +31,14 @@ MonoBehaviour:
     m_Key: streak_label
     m_Metadata:
       m_Items: []
+  - m_Id: 19041925499342848
+    m_Key: coin_result_player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19042056021889024
+    m_Key: coin_result_cpu
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

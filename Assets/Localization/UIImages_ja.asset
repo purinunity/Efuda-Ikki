@@ -122,6 +122,18 @@ MonoBehaviour:
     m_Localized: "647eda6849c98b441bb9cb622e9183ad[confirm_discard\u2461hover]"
     m_Metadata:
       m_Items: []
+  - m_Id: 19041261687820288
+    m_Localized: 38d2ee33b07604a489ad5d9b28e2331f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19041181492727808
+    m_Localized: ca1e991007e0c7b419a5bba00bacbc1a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19044474050727936
+    m_Localized: 1a1686bece35e5a4f8833ed16ff620f1
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

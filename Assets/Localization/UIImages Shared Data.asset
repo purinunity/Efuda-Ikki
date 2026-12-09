@@ -122,6 +122,18 @@ MonoBehaviour:
     m_Key: open_hand_hover
     m_Metadata:
       m_Items: []
+  - m_Id: 19041181492727808
+    m_Key: coin_parent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19041261687820288
+    m_Key: coin_child
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19044474050727936
+    m_Key: parent_makar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 1992129651983777820
@@ -284,6 +296,24 @@ MonoBehaviour:
           - ja
           - ko
         - m_KeyId: 9600086459437056
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 19041261687820288
+          m_TableCodes:
+          - ja
+          - ko
+          - zh-Hans
+          - en
+        - m_KeyId: 19041181492727808
+          m_TableCodes:
+          - ja
+          - ko
+          - zh-Hans
+          - en
+        - m_KeyId: 19044474050727936
           m_TableCodes:
           - zh-Hans
           - en

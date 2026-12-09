@@ -41,6 +41,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-Hans
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2ee162149343bc64ba45342c807dd478
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3e6c0aa8170c4a84e9ab16cf863f7b47
     m_Address: 3
     m_ReadOnly: 1
@@ -101,8 +107,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-Hans
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 79153ea555739544983b612fba865331
+    m_Address: 2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8fd68ecfe6b119944970122a861317d5
     m_Address: menu1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ffb3a65d8e36184e93f1af844edd6b2
+    m_Address: zh-Han
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-Hans

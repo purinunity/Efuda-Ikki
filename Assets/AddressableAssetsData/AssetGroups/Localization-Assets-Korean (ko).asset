@@ -23,6 +23,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ko
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 065c32a2ddc583647aad1cac7225a097
+    m_Address: 2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 09a02243e6adee24e96e73947a354517
     m_Address: menu2_hover
     m_ReadOnly: 1
@@ -113,6 +119,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ko
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 89aff10e820ce7a4c8cb4af4ec851a09
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8fcbf5dfb11825040b5a0cb789510f81
     m_Address: menu1_hover
     m_ReadOnly: 1
@@ -157,6 +169,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b780aa2d33ed5874eafa6654dbe87e18
     m_Address: "\u623B\u308B"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5f5b7ed08e8109478306ff9cba0fb53
+    m_Address: kr
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ko

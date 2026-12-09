@@ -35,6 +35,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dcd9287836fd794e9321f23d465f66a
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 21c65df9316368d48b06d123eabb2aa3
     m_Address: Lora-Regular SDF
     m_ReadOnly: 1
@@ -79,6 +85,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 71eaa32fe1f796c449b7e0736a34e31c
     m_Address: s (4)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7651be7e6261ecc49b539bdc487276a2
+    m_Address: en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d0b567f4e8fee240b2a87972cb728f3
+    m_Address: 2
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
