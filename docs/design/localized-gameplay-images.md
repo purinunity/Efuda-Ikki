@@ -5,6 +5,7 @@
 | 改訂 | 状態 | 作成者・日付 | 対象環境 | 承認者・日時 |
 | --- | --- | --- | --- | --- |
 | 1 | Approved | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | ユーザー、本チャット「承認」。記録時刻 2026-12-13 11:17 JST |
+| 2 | In Review | Codex、2026-12-13 | 同上、Windows プレイヤー | 未承認。追加範囲は9節のビルド用パス参照 |
 
 対象は `docs/design/localized-gameplay-images.md`。利用者から報告された翻訳画像の適用漏れを、feature/kazutaka の 8a77b33 で調査した。
 
@@ -64,10 +65,36 @@
 
 英語の 8.png は減点を10点、10.png は減点を15点と記載している。SpecialCardCatalog の日本語説明はそれぞれ20点、10点。ゲーム効果と照合し、文面が異なる絵は公開対象として合格扱いにせず報告する。ゲームのルールを画像に合わせて変更しない。
 
+### 改訂2の追加範囲（承認待ち）
+
+Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleSettings で NullReferenceException となり、カタログを生成できない。既存の Default プロファイルを Editor API で検査すると、次の6グループで BuildPath と LoadPath の両方が null に解決された。失敗は素材をバンドルに格納する前に発生する。
+
+| 保存場所 | 対象ファイル（各名称の末尾は _BundledAssetGroupSchema.asset） |
+| --- | --- |
+| Assets/AddressableAssetsData/AssetGroups/Schemas/ | Localization-Asset-Tables-Japanese (ja)、Localization-Asset-Tables-English (en)、Localization-Asset-Tables-Korean (ko)、Localization-Asset-Tables-Chinese (Simplified) (zh-Hans)、Localization-Assets-Shared、Localization-Locales |
+
+| Inspector の参照 | 6件共通の現在値 | 6件共通の変更後の値 |
+| --- | --- | --- |
+| BuildPath | 7743a11be029d9a46a62eb8449907338（未定義） | Local.BuildPath、0f43297a94cd83b4bb94cf81b167188d |
+| LoadPath | 37fc4c60d93116d41a70d7acc89b4180（未定義） | Local.LoadPath、b1ed300efb768ce4b826cedd51c130b5 |
+
+既存のローカル配布先に6グループを接続する。対象は合計12参照。変更後はプロファイル解決、Addressables コンテンツビルド、Windows プレイヤービルドの順に検証し、配布用カタログから両 Scene の4言語の Sprite が表示されることを確認する。復元は設定差分のみを戻す。新規 Prefab・階層・スクリプトは必要ない。
+
 ## 10. 実装結果
 
-未着手。今回の作業はソース・保存値・素材調査と設計まで。PlayMode・ビルドの受け入れ結果は未評価。
+改訂1の実装は 22087b8。4言語に14キーずつ追加し、Tooltip と MatchResult の表示期間だけ翻訳を購読するよう変更した。Gameplay の5コンポーネントと CoinToss の2参照を共通化し、HandReveal と RoleList の固定画像による上書きを抑制した。
+
+| 2026-12-13 の検証 | 結果 |
+| --- | --- |
+| コンパイル・Editor | コンパイルエラー0。両 Scene の UiPrefabBuildValidator が通過。5対象が各1個で、通常・ホバー・親子の Inspector キーも照合済み |
+| PlayMode | latest / battleground × en / ko / zh-Hans / ja の8条件通過。各条件で12札のカットイン用ホバー、カード本体のホバーと退出、勝敗背景、遷移別ボタン、5部品の通常絵とボタンのホバー設定、コインの両面を UIImages のロード結果と照合。検証中の Console はエラー・警告0。専用プローブは検証後に Assets から除去 |
+| 原画照合 | 特殊札48枚の番号とカードを照合。全4言語の8番は祭札の減点を10（実装は20）、10番は呪札の減点を15（実装は10）と記載。英語の9番は役の交換のみを説明し、実装では得点も交換する。原画の修正は未実施 |
+| Windows 配布検証 | Addressables コンテンツビルド失敗。原因と設定案は9節。Windows プレイヤーでの受け入れは保留 |
+| 既存の降参・再入場テスト | SceneRoundTrip_SurrenderReturnsToMenuAndAnotherRunStartsFresh 成功。降参からリザルトを経てメニューに戻り、再入場する経路を確認 |
+| 既存カットイン統合テスト | InactiveSceneAuthoredShowdownPopup_DisplaysSprites は LatestScenePlayModeIntegrationTests.cs 66行で停止。テストが指定する characters/player/normal.png は変更前コミット 8a77b33 にも存在せず、翻訳画像のアサーションに到達しなかった |
 
 ## 11. 改訂履歴
 
 2026-12-13　改訂1。画像の未登録、Scene 間の配線差、動的な固定画像代入に対応する初稿。
+
+2026-12-13　改訂1の承認と実装、PlayMode 検証を記録。改訂2で既存の配布設定6件に対する保存値変更を追加提案。改訂2の承認・実装は未了。
