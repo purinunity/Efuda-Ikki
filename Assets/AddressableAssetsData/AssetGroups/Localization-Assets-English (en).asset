@@ -29,6 +29,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1568ef32467faef45a6ae03137de89a1
+    m_Address: 5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1c5755075320c3c46aa5936b2787b76e
     m_Address: 6
     m_ReadOnly: 1
@@ -59,6 +65,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40327a14f1544874a9735306721633b6
+    m_Address: 2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5e5e074f374e6da4fb36b5e6a3c3abdc
     m_Address: 11
     m_ReadOnly: 1
@@ -83,8 +95,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f4630276e624db469460a160971ae6e
+    m_Address: 4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 71eaa32fe1f796c449b7e0736a34e31c
     m_Address: s (4)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 759ec824b64087a4b8d0e2238d0eb80c
+    m_Address: 2
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -107,6 +131,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 850a8169306e06f40b8c10504a9bd86d
+    m_Address: 8
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8d82d8b8513b3cf41930313f32e5c3a2
     m_Address: menu2_locked
     m_ReadOnly: 1
@@ -121,6 +151,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a7347ec66e9df5440a8ffa7e5235a08f
     m_Address: b2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b1c72516bd88d524cbd9423815d0871c
+    m_Address: 10
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -143,8 +179,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c0fc823d570d6444eb9356122f4af195
+    m_Address: 3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c4a3a3251f24b254291773fb5a7c106c
     m_Address: 4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca79403cea415d54a84bc65f7469ad05
+    m_Address: 11
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb81f78523aca6240b2716d9599cc1f2
+    m_Address: 12
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -161,8 +215,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5ccb004a275c0842ac4bf1edc5fbffb
+    m_Address: 6
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dca7caaef84b1bd4599dd16edd420dd5
     m_Address: menu2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df3e0cb1f29c08f4e8ac14dc5b00b9bd
+    m_Address: 6
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4fbd93b137f3534baab374a370b156a
+    m_Address: 7
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -175,6 +247,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e91189c9e5b7d9a4fb73578117b9571b
     m_Address: en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea46b07154204864ca27b3c184798a3e
+    m_Address: 1
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -193,6 +271,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7c7cd10a8edda34a9beb750ad0213bf
     m_Address: menu1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff6464f6424f41a45b09a1db1e1fa014
+    m_Address: 9
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

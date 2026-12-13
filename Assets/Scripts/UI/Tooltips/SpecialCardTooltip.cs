@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 public sealed class SpecialCardTooltip : MonoBehaviour
@@ -15,8 +16,10 @@ public sealed class SpecialCardTooltip : MonoBehaviour
     private RectTransform rectTransform;
     private Image tooltipImage;
     private object currentOwner;
+    private readonly LocalizedSprite localizedTooltip = new LocalizedSprite { TableReference = "UIImages" };
+    private Sprite fallbackSprite;
 
-    public static void Show(object owner, Sprite sprite, Vector2 screenPosition)
+    public static void Show(object owner, Sprite sprite, Vector2 screenPosition, CardData cardData = null)
     {
         if (sprite == null)
         {
@@ -26,7 +29,7 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         SpecialCardTooltip tooltip = EnsureInstance();
         if (tooltip != null)
         {
-            tooltip.ShowInternal(owner, sprite, screenPosition);
+            tooltip.ShowInternal(owner, sprite, screenPosition, cardData);
         }
     }
 
@@ -55,6 +58,7 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         }
 
         instance.currentOwner = null;
+        instance.StopLocalization();
         if (instance.canvasGroup != null)
         {
             instance.canvasGroup.alpha = 0f;
@@ -119,15 +123,29 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         }
     }
 
-    private void ShowInternal(object owner, Sprite sprite, Vector2 screenPosition)
+    private void ShowInternal(object owner, Sprite sprite, Vector2 screenPosition, CardData cardData)
     {
         Initialize();
+        StopLocalization();
         currentOwner = owner;
+        fallbackSprite = sprite;
         tooltipImage.sprite = sprite;
+        if (SpecialCardCatalog.TryGet(cardData, out var entry) && !entry.IsCpuOnly)
+        {
+            localizedTooltip.TableEntryReference = "tooltip_" + entry.Id;
+            localizedTooltip.AssetChanged += ApplyTooltip;
+        }
         canvasGroup.alpha = 1f;
         canvasGroup.blocksRaycasts = false;
         canvasGroup.interactable = false;
         SetPositionInternal(screenPosition);
+    }
+
+    private void ApplyTooltip(Sprite sprite) => tooltipImage.sprite = sprite != null ? sprite : fallbackSprite;
+
+    private void StopLocalization()
+    {
+        if (localizedTooltip.HasChangeHandler) localizedTooltip.AssetChanged -= ApplyTooltip;
     }
 
     private void SetPositionInternal(Vector2 screenPosition)

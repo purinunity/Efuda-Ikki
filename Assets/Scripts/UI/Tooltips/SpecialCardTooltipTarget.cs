@@ -41,7 +41,7 @@ public sealed class SpecialCardTooltipTarget : MonoBehaviour, IPointerEnterHandl
         }
 
         isPointerOver = true;
-        SpecialCardTooltip.Show(this, tooltipSprite, eventData.position);
+        SpecialCardTooltip.Show(this, tooltipSprite, eventData.position, card.CardData);
     }
 
     public void OnPointerMove(PointerEventData eventData)

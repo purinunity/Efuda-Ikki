@@ -4,7 +4,7 @@
 
 | 改訂 | 状態 | 作成者・日付 | 対象環境 | 承認者・日時 |
 | --- | --- | --- | --- | --- |
-| 1 | In Review | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | 未承認 |
+| 1 | Approved | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | ユーザー、本チャット「承認」。記録時刻 2026-12-13 11:17 JST |
 
 対象は `docs/design/localized-gameplay-images.md`。利用者から報告された翻訳画像の適用漏れを、feature/kazutaka の 8a77b33 で調査した。
 

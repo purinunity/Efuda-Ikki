@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 public sealed class MatchRoundResult
@@ -98,11 +99,16 @@ public sealed class MatchResultPanel : MonoBehaviour
     private Sprite cpuCharacterSprite;
     private bool isWaiting;
     private bool initialized;
+    private readonly LocalizedSprite background = new LocalizedSprite { TableReference = "UIImages" };
+    private readonly LocalizedSprite selectCpu = new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "select_cpu" };
+    private readonly LocalizedSprite selectCpuHover = new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "select_cpu_hover" };
+    private Sprite fallbackBackground;
 
     private void OnEnable() => WireContinueButton();
 
     private void OnDisable()
     {
+        StopLocalization();
         UnwireContinueButton();
         isWaiting = false;
     }
@@ -181,10 +187,11 @@ public sealed class MatchResultPanel : MonoBehaviour
         string buttonLabel,
         string summaryOverride)
     {
-        resultBackground.sprite = visualAssets != null
-            ? (playerWon ? visualAssets.winBackground : visualAssets.loseBackground)
-            : null;
-        resultBackground.color = resultBackground.sprite != null ? Color.white : BackdropColor;
+        StopLocalization();
+        fallbackBackground = playerWon ? visualAssets.winBackground : visualAssets.loseBackground;
+        ApplyBackground(fallbackBackground);
+        background.TableEntryReference = playerWon ? "result_win" : "result_lose";
+        background.AssetChanged += ApplyBackground;
 
         summaryText.text = summaryOverride ?? string.Empty;
         summaryText.gameObject.SetActive(!string.IsNullOrEmpty(summaryText.text));
@@ -223,6 +230,44 @@ public sealed class MatchResultPanel : MonoBehaviour
             ? Selectable.Transition.SpriteSwap
             : Selectable.Transition.ColorTint;
         continueButtonText.gameObject.SetActive(!characterSelect);
+        if (characterSelect)
+        {
+            selectCpu.AssetChanged += ApplySelectButton;
+            selectCpuHover.AssetChanged += ApplySelectHover;
+        }
+    }
+
+    private void ApplyBackground(Sprite sprite)
+    {
+        resultBackground.sprite = sprite != null ? sprite : fallbackBackground;
+        resultBackground.color = resultBackground.sprite != null ? Color.white : BackdropColor;
+    }
+
+    private void ApplySelectButton(Sprite sprite)
+    {
+        var image = continueButton.image;
+        if (image == null) return;
+        image.sprite = sprite != null ? sprite : sharedUiAssets.characterSelectButton;
+        image.color = image.sprite != null ? Color.white : AccentColor;
+        image.preserveAspect = image.sprite != null;
+    }
+
+    private void ApplySelectHover(Sprite sprite)
+    {
+        Sprite pressed = sprite != null ? sprite : sharedUiAssets.characterSelectButtonPressed;
+        var state = continueButton.spriteState;
+        state.highlightedSprite = pressed;
+        state.pressedSprite = pressed;
+        state.selectedSprite = pressed;
+        continueButton.spriteState = state;
+        continueButton.transition = pressed != null ? Selectable.Transition.SpriteSwap : Selectable.Transition.ColorTint;
+    }
+
+    private void StopLocalization()
+    {
+        if (background.HasChangeHandler) background.AssetChanged -= ApplyBackground;
+        if (selectCpu.HasChangeHandler) selectCpu.AssetChanged -= ApplySelectButton;
+        if (selectCpuHover.HasChangeHandler) selectCpuHover.AssetChanged -= ApplySelectHover;
     }
 
     private void WireContinueButton()

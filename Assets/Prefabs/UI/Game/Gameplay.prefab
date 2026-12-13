@@ -66,6 +66,7 @@ GameObject:
   - component: {fileID: 1720496143257021088}
   - component: {fileID: 8649863975797435839}
   - component: {fileID: 1467983170554358891}
+  - component: {fileID: 7001828494143263171}
   m_Layer: 0
   m_Name: HandRevealButton
   m_TagString: Untagged
@@ -189,6 +190,43 @@ MonoBehaviour:
   button: {fileID: 8649863975797435839}
   image: {fileID: 1720496143257021088}
   assets: {fileID: 11400000, guid: c6dc7d8f5f8342db8ab97cfe7921740f, type: 2}
+--- !u!114 &7001828494143263171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 655423493646887539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 9600047142031360
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 9600086459437056
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
 --- !u!1 &952682078892621340
 GameObject:
   m_ObjectHideFlags: 0
@@ -1022,6 +1060,7 @@ GameObject:
   - component: {fileID: 1425076049918978242}
   - component: {fileID: 5469652277749428049}
   - component: {fileID: 4671348551706842722}
+  - component: {fileID: 4311755995257566979}
   m_Layer: 0
   m_Name: RoleListButton
   m_TagString: Untagged
@@ -1131,6 +1170,43 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4311755995257566979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5975951179338497880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 9599815624839168
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 9599864249405440
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
 --- !u!1 &6963478668594230662
 GameObject:
   m_ObjectHideFlags: 0
@@ -1979,13 +2055,58 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 19664847161632197, guid: 117faaef79a08b5488e140561759b3be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1388348437534732779}
   m_SourcePrefab: {fileID: 100100000, guid: 117faaef79a08b5488e140561759b3be, type: 3}
 --- !u!224 &1878049751932261838 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8884797847488117670, guid: 117faaef79a08b5488e140561759b3be, type: 3}
   m_PrefabInstance: {fileID: 7015773540309921384}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6996577102319340461 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 19664847161632197, guid: 117faaef79a08b5488e140561759b3be, type: 3}
+  m_PrefabInstance: {fileID: 7015773540309921384}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1388348437534732779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6996577102319340461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 9599134528589824
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 9599199192174592
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
 --- !u!1001 &7920607099259430730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2187,8 +2308,98 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7064506583195751943, guid: ec6276d1d40b28743a985796026f26a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9080050163068967206}
+    - targetCorrespondingSourceObject: {fileID: 7066725985412747511, guid: ec6276d1d40b28743a985796026f26a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2869547577578237874}
   m_SourcePrefab: {fileID: 100100000, guid: ec6276d1d40b28743a985796026f26a6, type: 3}
+--- !u!1 &1165020121833894913 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7066725985412747511, guid: ec6276d1d40b28743a985796026f26a6, type: 3}
+  m_PrefabInstance: {fileID: 8230599311652283638}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2869547577578237874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165020121833894913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 19044474050727936
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+--- !u!1 &1167238493535040241 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7064506583195751943, guid: ec6276d1d40b28743a985796026f26a6, type: 3}
+  m_PrefabInstance: {fileID: 8230599311652283638}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9080050163068967206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167238493535040241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 19044474050727936
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
 --- !u!224 &7700956381363358705 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1794611266982719239, guid: ec6276d1d40b28743a985796026f26a6, type: 3}

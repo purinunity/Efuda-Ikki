@@ -98,6 +98,43 @@ MonoBehaviour:
   parentSprite: {fileID: 21300000, guid: ca1e991007e0c7b419a5bba00bacbc1a, type: 3}
   childSprite: {fileID: 21300000, guid: 38d2ee33b07604a489ad5d9b28e2331f, type: 3}
   backgroundSprite: {fileID: 21300000, guid: 4ae9ad3fbc64c4e4a9dafb632971c027, type: 3}
+  localizedParentSprite:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 19041181492727808
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  localizedChildSprite:
+    m_TableReference:
+      m_TableCollectionName: GUID:f0f71406b6a3e224eb9788e7b527b75c
+    m_TableEntryReference:
+      m_KeyId: 19041261687820288
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  playerParentText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  cpuParentText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1751867995560480882
 GameObject:
   m_ObjectHideFlags: 0

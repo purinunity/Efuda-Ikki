@@ -13,6 +13,7 @@ public sealed class HandRevealPanel : MonoBehaviour
     private bool confirmed;
     private bool cancelled;
     private bool initialized;
+    private bool usesLocalizedImage;
 
     private void Awake() => Initialize();
 
@@ -25,8 +26,9 @@ public sealed class HandRevealPanel : MonoBehaviour
             return;
         }
         initialized = true;
+        usesLocalizedImage = image.TryGetComponent<LocalizeSprite>(out _);
         button.targetGraphic = image;
-        if (assets != null && assets.handRevealButtonPressed != null)
+        if (!usesLocalizedImage && assets.handRevealButtonPressed != null)
         {
             SpriteState state = button.spriteState;
             state.highlightedSprite = assets.handRevealButtonPressed;
@@ -64,15 +66,16 @@ public sealed class HandRevealPanel : MonoBehaviour
         if (confirmed || cancelled) return;
         confirmed = true;
         button.interactable = false;
-        if (assets != null && assets.handRevealButtonPressed != null)
-            image.sprite = assets.handRevealButtonPressed;
+        Sprite pressed = usesLocalizedImage ? button.spriteState.pressedSprite : assets.handRevealButtonPressed;
+        if (pressed != null) image.overrideSprite = pressed;
     }
 
     private void ResetVisualState()
     {
         if (image != null)
         {
-            image.sprite = assets != null ? assets.handRevealButton : null;
+            image.overrideSprite = null;
+            if (!usesLocalizedImage) image.sprite = assets.handRevealButton;
             image.color = Color.white;
         }
 

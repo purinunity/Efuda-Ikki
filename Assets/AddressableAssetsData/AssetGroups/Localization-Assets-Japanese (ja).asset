@@ -59,6 +59,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2b67f6ff2aa1d2f4da59671c41a32b9a
+    m_Address: 3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2bee4d97473a96949b7355e55ee4964f
     m_Address: "\u624B\u672D\u516C\u958B"
     m_ReadOnly: 1
@@ -77,6 +83,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 360028f87bf0c6d4eb621b6a60badcc1
+    m_Address: 4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37e076bbdc85b0f4f9c562833d5982a2
+    m_Address: 8
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 38d2ee33b07604a489ad5d9b28e2331f
     m_Address: child_coin
     m_ReadOnly: 1
@@ -89,8 +107,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c94cfa720241844f8af6e0512fb6586
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d730d6ba9393fa45b0ad29616eb10c8
+    m_Address: 6
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 41697bbc62e31484f8d022bb7ff22ddf
+    m_Address: 9
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4a77867eb99eada45afdd5fb1377ac39
     m_Address: back
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4da419552bce48841a41dca42039a0e5
+    m_Address: 11
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 505358a283f548c4da0d24e48d5c20b9
+    m_Address: 10
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ja
@@ -113,6 +161,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6accd5ae4a9148a43a25bc53361563f9
+    m_Address: 12
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 724c24c3d0186324687b9e8f7690d6ea
     m_Address: menu2_locked
     m_ReadOnly: 1
@@ -121,6 +175,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8299542f912bb6e4fb1b6f2915534ea3
     m_Address: "\u65E5\u672C\u8A9E_hover"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8906fb7ac4a3dd647b69802313827fec
+    m_Address: win_background
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ja
@@ -145,6 +205,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ab50473debdc92c4299def6fbe70e061
     m_Address: "\u624B\u672D\u516C\u958Bp"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2fd1deb8134310478cbb8309eed1e8f
+    m_Address: 7
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ja
@@ -191,8 +257,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f161cc41c021cc54fab931f526224054
+    m_Address: 5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5c58945a65a38048b66986978756a50
+    m_Address: 2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f69530244cd4b044d8de93353aa37814
     m_Address: card_select
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f9684c9f86d1f4b4098d0112f24c6265
+    m_Address: lose_background
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ja

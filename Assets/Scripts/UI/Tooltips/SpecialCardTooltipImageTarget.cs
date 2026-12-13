@@ -23,7 +23,7 @@ public sealed class SpecialCardTooltipImageTarget : MonoBehaviour,
         Sprite sprite = visualAssets.GetSpecialCardTooltipSprite(cardData);
         if (sprite == null) return;
         isPointerOver = true;
-        SpecialCardTooltip.Show(this, sprite, eventData.position);
+        SpecialCardTooltip.Show(this, sprite, eventData.position, cardData);
     }
 
     public void OnPointerMove(PointerEventData eventData)

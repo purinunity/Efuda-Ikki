@@ -50,7 +50,8 @@ public sealed class RoleListPanelController : MonoBehaviour
 
         Image openImage = openButton.targetGraphic as Image;
         if (openImage == null) openImage = openButton.GetComponent<Image>();
-        ConfigureButtonSprites(openButton, openImage, openButtonSprite, openButtonHighlightedSprite);
+        if (openImage != null && !openImage.TryGetComponent<LocalizeSprite>(out _))
+            ConfigureButtonSprites(openButton, openImage, openButtonSprite, openButtonHighlightedSprite);
         CloseButtonStyle.Apply(closeButton, closeButtonSprite, closeButtonHighlightedSprite);
 
         openButton.onClick.RemoveListener(Open);

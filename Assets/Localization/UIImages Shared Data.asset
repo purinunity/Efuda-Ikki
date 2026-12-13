@@ -134,6 +134,62 @@ MonoBehaviour:
     m_Key: parent_makar
     m_Metadata:
       m_Items: []
+  - m_Id: 20452737157988352
+    m_Key: tooltip_bonus_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097216
+    m_Key: tooltip_bonus_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097217
+    m_Key: tooltip_bonus_15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097218
+    m_Key: tooltip_aiko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097219
+    m_Key: tooltip_seal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097220
+    m_Key: tooltip_sunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097221
+    m_Key: tooltip_rain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097222
+    m_Key: tooltip_festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097223
+    m_Key: tooltip_swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097224
+    m_Key: tooltip_curse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097225
+    m_Key: tooltip_bet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737225097226
+    m_Key: tooltip_double_score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737229291520
+    m_Key: result_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20452737229291521
+    m_Key: result_lose
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 1992129651983777820
@@ -330,6 +386,90 @@ MonoBehaviour:
           - ko
           - ja
           - en
+          - zh-Hans
+        - m_KeyId: 20452737157988352
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097216
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097217
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097218
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097219
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097220
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097221
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097222
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097223
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097224
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097225
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737225097226
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737229291520
+          m_TableCodes:
+          - ja
+          - en
+          - ko
+          - zh-Hans
+        - m_KeyId: 20452737229291521
+          m_TableCodes:
+          - ja
+          - en
+          - ko
           - zh-Hans
         m_TypeString: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
