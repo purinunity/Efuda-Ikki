@@ -1,0 +1,73 @@
+# 対戦画面の翻訳画像を表示する
+
+## 1. 基本情報と承認
+
+| 改訂 | 状態 | 作成者・日付 | 対象環境 | 承認者・日時 |
+| --- | --- | --- | --- | --- |
+| 1 | In Review | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | 未承認 |
+
+対象は `docs/design/localized-gameplay-images.md`。利用者から報告された翻訳画像の適用漏れを、feature/kazutaka の 8a77b33 で調査した。
+
+## 2. 目的と受け入れ条件
+
+通常対戦とバトルグラウンドで、選んだ言語の特殊札説明、勝敗背景、対応する対戦ボタン、親マーカー、コインを表示する。対象言語は ja、en、ko、zh-Hans。カードの識別、勝敗、親子の判定、入力条件は既存処理を使う。訳文の改稿や新規画像の制作は別途素材の確認を要する。
+
+## 3. 現状と原因
+
+- オプションの LanguageSelector が LanguageManager に言語変更を依頼する。通常の画像は LocalizeSprite が有効な間、UIImages の LocalizedSprite.AssetChanged を購読し、Image とボタンの SpriteState へ反映する。ファイル名やフォルダー名からの自動選択は行っていない。
+- UIImages Shared Data には29キー。特殊札説明と勝敗背景のキーがない。SpecialCardTooltipTarget と SpecialCardTooltipImageTarget は ShowdownCutInAssetSet の固定 Sprite を共通の SpecialCardTooltip に渡す。MatchResultPanel.Populate も MatchResultVisualAssets の固定背景を毎回代入する。
+- latest.unity には Gameplay インスタンス上の LocalizeSprite 追加 Override が5個あり、CoinTossPanel の親・子画像も Scene で指定している。battleground.unity にある LocalizeSprite は役一覧ページ用の1個。共通 Gameplay と CoinToss の Prefab に上記の設定がないため、バトルグラウンドに引き継がれない。
+- HandRevealPanel は表示開始・決定時に固定画像を書き込み、RoleListPanelController も初期化時にボタンの固定画像を設定する。翻訳の読み込み順で表示が変わり得る。
+- 英語画像を目視し、背景の 2.png が Victory、6.png が Defeat であることを確認した。勝利.png は特殊札選択画面で、既存の card_select 登録と一致する。ボタン画像 7～10 は Rulebook / Credits の通常・ホバー絵で、本調査では利用画面を特定できていない。
+- 調査時の Unity Console はエラー0、警告0。画面操作での再現・プレイヤービルド検証は未実施。
+
+## 4. 表示とデータの設計
+
+特殊札は SpecialCardCatalog の安定 ID に基づく UIImages キー tooltip_<id> を使う。以下は英語版の絵柄で照合した番号で、実装時に他言語も各画像の内容と照合する。列挙値・解放順から画像番号を推測しない。
+
+| 画像番号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ID | bonus_05 | bonus_10 | bonus_15 | aiko | seal | sunny | rain | festival | swap | curse | bet | double_score |
+
+両 TooltipTarget は対象カードと従来のフォールバックを共通表示先へ渡す。表示側が選択中のカードに限って翻訳を購読する。ポインター退出、無効化、所有者・札の交代で古い購読を解除し、遅れて届く結果を捨てる。鬼札など素材のない札は既存表示を使う。MatchResultPanel は勝敗の bool で result_win / result_lose を選び、開いている間だけ現在の背景を更新する。既存のボタン表示も、キャラクター選択用の画像を出す場合に限り select_cpu / select_cpu_hover を利用し、他の遷移ボタンの表示を保持する。画像取得に失敗した場合は既存 Sprite を使用する。ゲーム進行を読み込み待ちにしない。
+
+## 5. Prefab・Scene 構成
+
+既存の Gameplay、CoinToss、MatchResult、SpecialCardTooltip と各 Image / Button を再利用する。静的な階層、配置、Canvas、生成方式はそのまま使う。Gameplay の5対象には共通 Prefab の段階で LocalizeSprite を1つずつ設定し、latest の対応する追加 Override のみを取り除く。CoinToss も同じ所有単位に寄せる。HandRevealPanel と RoleListPanelController は翻訳を持つボタンの Sprite / SpriteState を固定画像で上書きしない。入力と開閉処理は従来どおりとする。
+
+## 6. Inspector と変更資産
+
+| 資産 / 対象 | 現状 | 承認対象の変更 |
+| --- | --- | --- |
+| Assets/Prefabs/UI/Game/Gameplay.prefab の捨札確定、役一覧、手札公開、両側の親マーカー | latest.unity のみの追加参照 | latest の normal / highlighted の組を順に confirm_discard、role_view、open_hand と各 _hover、マーカーは両方 parent_makar として共通化。locked は空、setNativeSize はオフ |
+| Assets/Prefabs/UI/Game/CoinToss.prefab の CoinTossPanel | Prefab の翻訳画像参照は空 | localizedParentSprite / localizedChildSprite を UIImages の coin_parent / coin_child に設定 |
+| Assets/Scenes/latest.unity | 上記の追加コンポーネント・画像参照 Override あり | 共通化した同一項目だけ個別に整理。文字列の Override は保持 |
+| Assets/Localization/UIImages Shared Data.asset と UIImages_{ja,en,ko,zh-Hans}.asset | 対象14キーなし | 特殊札12キー・勝敗2キーを追加。札画像は production/ui/popup/special_cards 配下、背景は production/ui/backgrounds/common 配下。素材フォルダー kr → ko、zh-Han → zh-Hans。ja/kr/zh-Han の勝敗は win_background / lose_background |
+| Assets/AddressableAssetsData/AssetGroups/Localization-Assets-* | 翻訳テーブル用の既存グループ | 上記 Sprite の登録に必要なエントリー・言語ラベルのみを Localization Editor で追加 |
+
+コード変更対象は Assets/Scripts/UI/Tooltips の SpecialCardTooltip、SpecialCardTooltipTarget、SpecialCardTooltipImageTarget と、Assets/Scripts/UI/Overlays の MatchResultPanel、HandRevealPanel、RoleListPanelController。既存の固定 Sprite、配列順、Button.onClick、RectTransform、Prefab 接続を保護する。セーブ・Package・ProjectSettings の移行は不要。
+
+## 7. 実装順と復元
+
+承認後に素材内容と Sprite インポートを照合し、テーブル登録、動的表示、共通 Prefab 配線の順に進める。Editor 上で両 Scene の実効値とコンポーネント数を比較する。取り消す場合は本件の実装コミット単位で戻す。
+
+## 8. 検証
+
+| 対象 | 操作・合格条件 |
+| --- | --- |
+| テーブル | 14キー×4言語の Sprite をロードし、絵柄とカード ID・勝敗を照合。既存キーの GUID と参照を比較 |
+| 特殊札 | 選択画面・対戦・カットインの該当箇所でホバーし、札の高速移動・即退出・再表示で古い絵が出ない。利用可能な12種と素材のない札の従来動作を確認 |
+| 両 Scene | 各言語で親・子、親交代、捨札確定・役一覧・手札公開の通常／ホバー／決定、勝ち／負け、戻り先別のリザルトボタンを確認 |
+| 回帰 | 再入場、言語切替後の再表示、プレイヤービルドで Addressables を読み込み、Console、Missing 参照、想定外 Override、入力・配置差分を確認 |
+
+## 9. 素材の注意点
+
+英語の 8.png は減点を10点、10.png は減点を15点と記載している。SpecialCardCatalog の日本語説明はそれぞれ20点、10点。ゲーム効果と照合し、文面が異なる絵は公開対象として合格扱いにせず報告する。ゲームのルールを画像に合わせて変更しない。
+
+## 10. 実装結果
+
+未着手。今回の作業はソース・保存値・素材調査と設計まで。PlayMode・ビルドの受け入れ結果は未評価。
+
+## 11. 改訂履歴
+
+2026-12-13　改訂1。画像の未登録、Scene 間の配線差、動的な固定画像代入に対応する初稿。
