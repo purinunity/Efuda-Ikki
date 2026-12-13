@@ -102,7 +102,7 @@ public sealed class MatchResultPanel : MonoBehaviour
     private readonly LocalizedSprite background = new LocalizedSprite { TableReference = "UIImages" };
     private readonly LocalizedSprite selectCpu = new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "select_cpu" };
     private readonly LocalizedSprite selectCpuHover = new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "select_cpu_hover" };
-    private Sprite fallbackBackground;
+    private LocalizeSprite backgroundPresentation, buttonPresentation;
 
     private void OnEnable() => WireContinueButton();
 
@@ -188,10 +188,11 @@ public sealed class MatchResultPanel : MonoBehaviour
         string summaryOverride)
     {
         StopLocalization();
-        fallbackBackground = playerWon ? visualAssets.winBackground : visualAssets.loseBackground;
-        ApplyBackground(fallbackBackground);
+        var fallbackBackground = playerWon ? visualAssets.winBackground : visualAssets.loseBackground;
+        LocalizeSprite.SetSource(resultBackground, fallbackBackground);
+        resultBackground.color = fallbackBackground != null ? Color.white : BackdropColor;
         background.TableEntryReference = playerWon ? "result_win" : "result_lose";
-        if (!LocalizeSprite.Owns(resultBackground, fallbackBackground)) background.AssetChanged += ApplyBackground;
+        backgroundPresentation = LocalizeSprite.Present(resultBackground, background);
 
         summaryText.text = summaryOverride ?? string.Empty;
         summaryText.gameObject.SetActive(!string.IsNullOrEmpty(summaryText.text));
@@ -230,44 +231,15 @@ public sealed class MatchResultPanel : MonoBehaviour
             ? Selectable.Transition.SpriteSwap
             : Selectable.Transition.ColorTint;
         continueButtonText.gameObject.SetActive(!characterSelect);
-        if (characterSelect)
-        {
-            if (!LocalizeSprite.Owns(image, normal)) selectCpu.AssetChanged += ApplySelectButton;
-            if (!LocalizeSprite.Owns(image, pressed, true)) selectCpuHover.AssetChanged += ApplySelectHover;
-        }
-    }
-
-    private void ApplyBackground(Sprite sprite)
-    {
-        LocalizeSprite.SetSource(resultBackground, sprite != null ? sprite : fallbackBackground);
-        resultBackground.color = resultBackground.sprite != null ? Color.white : BackdropColor;
-    }
-
-    private void ApplySelectButton(Sprite sprite)
-    {
-        var image = continueButton.image;
-        if (image == null) return;
-        LocalizeSprite.SetSource(image, sprite != null ? sprite : sharedUiAssets.characterSelectButton);
-        image.color = image.sprite != null ? Color.white : AccentColor;
-        image.preserveAspect = image.sprite != null;
-    }
-
-    private void ApplySelectHover(Sprite sprite)
-    {
-        Sprite pressed = sprite != null ? sprite : sharedUiAssets.characterSelectButtonPressed;
-        var state = LocalizeSprite.GetState(continueButton);
-        state.highlightedSprite = pressed;
-        state.pressedSprite = pressed;
-        state.selectedSprite = pressed;
-        LocalizeSprite.SetState(continueButton, state);
-        continueButton.transition = pressed != null ? Selectable.Transition.SpriteSwap : Selectable.Transition.ColorTint;
+        if (characterSelect && image != null)
+            buttonPresentation = LocalizeSprite.Present(image, selectCpu, selectCpuHover);
     }
 
     private void StopLocalization()
     {
-        if (background.HasChangeHandler) background.AssetChanged -= ApplyBackground;
-        if (selectCpu.HasChangeHandler) selectCpu.AssetChanged -= ApplySelectButton;
-        if (selectCpuHover.HasChangeHandler) selectCpuHover.AssetChanged -= ApplySelectHover;
+        if (backgroundPresentation != null) backgroundPresentation.EndPresentation();
+        if (buttonPresentation != null) buttonPresentation.EndPresentation();
+        backgroundPresentation = buttonPresentation = null;
     }
 
     private void WireContinueButton()

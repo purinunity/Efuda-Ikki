@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Image)), DisallowMultipleComponent]
-public class LocalizeSprite : MonoBehaviour
+public class LocalizeSprite : MonoBehaviour, IMeshModifier
 {
     [SerializeField] private LocalizedSprite normal = new LocalizedSprite();
     [SerializeField] private LocalizedSprite highlighted = new LocalizedSprite();
@@ -33,10 +34,42 @@ public class LocalizeSprite : MonoBehaviour
     private Sprite lastOverride;
     private bool hidden;
     private bool isLocked;
-    private Sprite normalSprite, highlightedSprite, lockedSprite;
-    private readonly Dictionary<Sprite, Sprite> translated = new Dictionary<Sprite, Sprite>();
+    private sealed class Resolution
+    {
+        public bool Complete;
+        public Sprite Sprite;
+    }
+
+    private readonly Dictionary<(TableReference, TableEntryReference), Resolution> requests =
+        new Dictionary<(TableReference, TableEntryReference), Resolution>();
+    private readonly HashSet<Sprite> pendingGraphics = new HashSet<Sprite>();
+    private LocalizedSprite presentationNormal, presentationHover;
+    private Locale requestLocale;
+    private bool applying;
+    private bool mainWasPending;
     private bool MapsSources => sourceMappings != null && sourceMappings.Length > 0;
     public bool IsLocked => isLocked;
+
+    // Result and tooltip presenters choose their keys at runtime. Use the same
+    // resolver and rendering gate as an Inspector binding, including when an
+    // Image has mappings for only some of its source sprites.
+    public static LocalizeSprite Present(Image target, LocalizedSprite main, LocalizedSprite hover = null)
+    {
+        if (!target.TryGetComponent<LocalizeSprite>(out var view))
+            view = target.gameObject.AddComponent<LocalizeSprite>();
+        view.Capture();
+        view.presentationNormal = main;
+        view.presentationHover = hover;
+        if (main != null && !main.IsEmpty) view.hidden = false;
+        view.Apply();
+        return view;
+    }
+
+    public void EndPresentation()
+    {
+        presentationNormal = presentationHover = null;
+        Apply();
+    }
 
     private void Capture()
     {
@@ -111,40 +144,50 @@ public class LocalizeSprite : MonoBehaviour
         }
         view.Capture();
         view.explicitOverride = sprite;
-        view.lastOverride = view.ResolveOverride(sprite);
-        target.overrideSprite = view.lastOverride;
+        view.lastOverride = sprite;
+        target.overrideSprite = sprite;
+        view.Apply();
     }
 
     private void OnEnable()
     {
         Capture();
+        LanguageManager.ImageLanguageChanged += RefreshLanguage;
+        Canvas.preWillRenderCanvases += CheckLocaleBeforeRendering;
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-        if (!MapsSources)
-        {
-            if (!normal.IsEmpty) normal.AssetChanged += OnNormalChanged;
-            if (!highlighted.IsEmpty) highlighted.AssetChanged += OnHighlightedChanged;
-            if (!locked.IsEmpty) locked.AssetChanged += OnLockedChanged;
-        }
+        requestLocale = LocalizationSettings.SelectedLocaleAsync.Result;
         Apply();
     }
 
     private void OnDisable()
     {
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-        if (normal.HasChangeHandler) normal.AssetChanged -= OnNormalChanged;
-        if (highlighted.HasChangeHandler) highlighted.AssetChanged -= OnHighlightedChanged;
-        if (locked.HasChangeHandler) locked.AssetChanged -= OnLockedChanged;
+        LanguageManager.ImageLanguageChanged -= RefreshLanguage;
+        Canvas.preWillRenderCanvases -= CheckLocaleBeforeRendering;
         StopAllCoroutines();
-        translated.Clear();
-        normalSprite = highlightedSprite = lockedSprite = null;
+        requests.Clear();
         if (image != null) Apply();
     }
 
-    private void OnLocaleChanged(Locale locale)
+    private void OnLocaleChanged(Locale _) => RefreshLanguage();
+
+    // Localization may defer its change event until the new locale's preload
+    // finishes. Invalidate the old mesh before the first canvas draw instead.
+    private void CheckLocaleBeforeRendering()
     {
-        StopAllCoroutines();
-        translated.Clear();
-        normalSprite = highlightedSprite = lockedSprite = null;
+        var selected = LocalizationSettings.SelectedLocaleAsync;
+        if (selected.IsDone && selected.Result != requestLocale) RefreshLanguage();
+    }
+
+    private void RefreshLanguage()
+    {
+        var locale = LocalizationSettings.SelectedLocaleAsync.Result;
+        if (requestLocale != locale)
+        {
+            StopAllCoroutines();
+            requests.Clear();
+            requestLocale = locale;
+        }
         Apply();
     }
 
@@ -155,10 +198,6 @@ public class LocalizeSprite : MonoBehaviour
         Apply();
     }
 
-    private void OnNormalChanged(Sprite sprite) { normalSprite = sprite; Apply(); }
-    private void OnHighlightedChanged(Sprite sprite) { highlightedSprite = sprite; Apply(); }
-    private void OnLockedChanged(Sprite sprite) { lockedSprite = sprite; Apply(); }
-
     private string KeyFor(Sprite source)
     {
         foreach (var mapping in sourceMappings)
@@ -166,88 +205,105 @@ public class LocalizeSprite : MonoBehaviour
         return null;
     }
 
-    private Sprite ResolveMapped(Sprite source)
+    private Sprite Resolve(Sprite source, LocalizedSprite reference = null, Sprite pendingFallback = null)
     {
-        if (source == null || !isActiveAndEnabled || !MapsSources) return source;
-        if (translated.TryGetValue(source, out var value)) return value;
-        var key = KeyFor(source);
-        if (key != null)
+        if (!isActiveAndEnabled) return source;
+        string key = MapsSources && source != null ? KeyFor(source) : null;
+        if (key == null && (reference == null || reference.IsEmpty)) return source;
+        TableReference table = key != null ? (TableReference)"UIImages" : reference.TableReference;
+        TableEntryReference entry = key != null ? (TableEntryReference)key : reference.TableEntryReference;
+        if (!LanguageManager.RestoringSavedLanguage)
         {
-            translated[source] = source;
-            StartCoroutine(Load(source, key));
+            if (!requests.TryGetValue((table, entry), out var result))
+            {
+                result = new Resolution();
+                requests.Add((table, entry), result);
+                StartCoroutine(Load(table, entry, result));
+            }
+            if (result.Complete) return result.Sprite != null ? result.Sprite : source;
         }
-        return source;
+        var pending = source != null ? source : pendingFallback;
+        pendingGraphics.Add(pending);
+        return pending;
     }
 
-    private IEnumerator Load(Sprite source, string key)
+    private IEnumerator Load(TableReference tableReference, TableEntryReference key, Resolution result)
     {
-        var operation = LocalizationSettings.AssetDatabase.GetTableAsync("UIImages");
-        yield return operation;
-        var table = operation.Result;
-        var entry = table != null ? table.GetEntry(key) : null;
-        if (entry == null || entry.IsEmpty) yield break;
-        var asset = table.GetAssetAsync<Sprite>(key);
-        yield return asset;
-        if (asset.Result == null) yield break;
-        translated[source] = asset.Result;
-        Apply();
+        var operation = LocalizationSettings.AssetDatabase.GetTableAsync(tableReference, requestLocale);
+        if (!operation.IsDone) yield return operation;
+        var table = operation.IsValid() ? operation.Result : null;
+        var entry = table != null ? table.GetEntryFromReference(key) : null;
+        if (entry != null && !entry.IsEmpty)
+        {
+            var asset = table.GetAssetAsync<Sprite>(key);
+            if (!asset.IsDone) yield return asset;
+            result.Sprite = asset.IsValid() ? asset.Result : null;
+        }
+        result.Complete = true;
+        if (!applying) Apply();
     }
 
-    private Sprite ResolveOverride(Sprite sprite)
+    private LocalizedSprite HoverReference => !MapsSources && !highlighted.IsEmpty ? highlighted : presentationHover;
+
+    // Keep the sprite itself for layout and raycasts. Suppress only its mesh
+    // while its lookup is pending, including the active Selectable override.
+    public void ModifyMesh(VertexHelper vertices)
     {
-        if (sprite == null) return null;
-        if (!MapsSources && highlightedSprite != null &&
-            (sprite == sourceState.pressedSprite || sprite == sourceState.highlightedSprite)) return highlightedSprite;
-        return ResolveMapped(sprite);
+        if (isActiveAndEnabled && image != null && pendingGraphics.Contains(image.overrideSprite)) vertices.Clear();
+    }
+
+    public void ModifyMesh(Mesh mesh)
+    {
+        if (isActiveAndEnabled && image != null && pendingGraphics.Contains(image.overrideSprite)) mesh.Clear();
     }
 
     private void Apply()
     {
         if (image == null) return;
+        applying = true;
+        bool wasPending = pendingGraphics.Count != 0;
+        pendingGraphics.Clear();
         // Selectable can clear a press/hover override without going through SetOverride.
         if (explicitOverride != null && image.overrideSprite != lastOverride) explicitOverride = null;
-        Sprite main = ResolveMapped(sourceSprite);
-        if (!MapsSources)
-        {
-            var fixedSprite = isLocked ? lockedSprite : normalSprite;
-            if (!isLocked && highlightedSprite != null && sourceSprite != null &&
-                sourceSprite == sourceState.pressedSprite) fixedSprite = highlightedSprite;
-            if (fixedSprite != null) main = fixedSprite;
-        }
-        if (hidden) main = null;
-        if (image.sprite != main)
-        {
-            image.sprite = main;
-            if (setNativeSize && main != null) image.SetNativeSize();
-        }
+        LocalizedSprite mainReference = presentationNormal;
+        if (!MapsSources && isLocked) mainReference = locked;
+        else if (!MapsSources && !normal.IsEmpty) mainReference = normal;
+        if (!isLocked && HoverReference != null && sourceSprite != null && sourceSprite == sourceState.pressedSprite)
+            mainReference = HoverReference;
+        Sprite main = hidden ? null : Resolve(sourceSprite, mainReference);
+        bool mainPending = pendingGraphics.Contains(main);
+        bool mainChanged = image.sprite != main;
+        if (mainChanged) image.sprite = main;
+        if (setNativeSize && main != null && !mainPending && (mainChanged || mainWasPending)) image.SetNativeSize();
+        mainWasPending = mainPending;
         if (button != null)
         {
             var state = sourceState;
-            if (MapsSources)
-            {
-                state.highlightedSprite = ResolveMapped(state.highlightedSprite);
-                state.pressedSprite = ResolveMapped(state.pressedSprite);
-                state.selectedSprite = ResolveMapped(state.selectedSprite);
-                state.disabledSprite = ResolveMapped(state.disabledSprite);
-            }
-            else if (isLocked)
+            if (!MapsSources && isLocked)
             {
                 button.transition = Selectable.Transition.None;
                 image.overrideSprite = null;
             }
-            else if (highlightedSprite != null)
+            else if (!hidden)
             {
-                button.transition = Selectable.Transition.SpriteSwap;
-                state.highlightedSprite = state.pressedSprite = highlightedSprite;
-                state.selectedSprite = null;
+                var hover = HoverReference;
+                if (hover != null && !hover.IsEmpty) button.transition = Selectable.Transition.SpriteSwap;
+                state.highlightedSprite = Resolve(state.highlightedSprite, hover, main);
+                state.pressedSprite = Resolve(state.pressedSprite, hover, main);
+                state.selectedSprite = !MapsSources && !highlighted.IsEmpty ? null :
+                    Resolve(state.selectedSprite, state.selectedSprite != null ? hover : null);
+                state.disabledSprite = Resolve(state.disabledSprite);
             }
             if (hidden) state = default;
             if (!button.spriteState.Equals(state)) button.spriteState = state;
         }
         if (explicitOverride != null)
         {
-            lastOverride = ResolveOverride(explicitOverride);
+            var hover = explicitOverride == sourceState.pressedSprite || explicitOverride == sourceState.highlightedSprite;
+            lastOverride = Resolve(explicitOverride, hover ? HoverReference : null);
             image.overrideSprite = lastOverride;
         }
+        applying = false;
+        if (wasPending || pendingGraphics.Count != 0) image.SetVerticesDirty();
     }
 }

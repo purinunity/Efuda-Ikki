@@ -41,6 +41,7 @@ public class GameSettings : MonoBehaviour
         BgmLevel = PlayerPrefs.GetInt(KeyBgm, defaultBgmLevel);
         SeLevel = PlayerPrefs.GetInt(KeySe, defaultSeLevel);
         IsFullscreen = PlayerPrefs.GetInt(KeyFullscreen, defaultFullscreen ? 1 : 0) == 1;
+        StartCoroutine(LanguageManager.ApplySaved());
     }
 
     void Start()
@@ -49,9 +50,6 @@ public class GameSettings : MonoBehaviour
         ApplyVolume(bgmParam, BgmLevel);
         ApplyVolume(seParam, SeLevel);
         ApplyFullscreen(IsFullscreen);
-
-        // 前回選んだ言語を復元(一度も選んでいなければ何もしない)
-        StartCoroutine(LanguageManager.ApplySaved());
     }
 
     // ---------- 音量 ----------

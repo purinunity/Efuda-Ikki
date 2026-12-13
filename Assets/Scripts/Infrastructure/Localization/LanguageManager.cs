@@ -8,6 +8,8 @@ using UnityEngine.Localization.Settings;
 /// </summary>
 public static class LanguageManager
 {
+    public static bool RestoringSavedLanguage { get; private set; }
+    public static event System.Action ImageLanguageChanged;
     const string Key = "Settings.Language";
 
     /// <summary>一度でも言語を選んだことがあるか(初回起動の判定に使う)</summary>
@@ -25,7 +27,8 @@ public static class LanguageManager
     /// <summary>言語を切り替えて保存する(StartCoroutine で呼ぶ)</summary>
     public static IEnumerator SetLanguage(string code)
     {
-        yield return LocalizationSettings.InitializationOperation;
+        var initialization = LocalizationSettings.InitializationOperation;
+        if (!initialization.IsDone) yield return initialization;
 
         var locale = LocalizationSettings.AvailableLocales.GetLocale(code);
         if (locale == null)
@@ -35,6 +38,7 @@ public static class LanguageManager
         }
 
         LocalizationSettings.SelectedLocale = locale;
+        ImageLanguageChanged?.Invoke();
         PlayerPrefs.SetString(Key, code);
         PlayerPrefs.Save();
     }
@@ -43,6 +47,21 @@ public static class LanguageManager
     public static IEnumerator ApplySaved()
     {
         if (!HasChosen) yield break;
-        yield return SetLanguage(SavedCode);
+        if (RestoringSavedLanguage)
+        {
+            while (RestoringSavedLanguage) yield return null;
+            yield break;
+        }
+        RestoringSavedLanguage = true;
+        try
+        {
+            ImageLanguageChanged?.Invoke();
+            yield return SetLanguage(SavedCode);
+        }
+        finally
+        {
+            RestoringSavedLanguage = false;
+            ImageLanguageChanged?.Invoke();
+        }
     }
 }

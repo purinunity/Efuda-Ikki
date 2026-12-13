@@ -17,7 +17,7 @@ public sealed class SpecialCardTooltip : MonoBehaviour
     private Image tooltipImage;
     private object currentOwner;
     private readonly LocalizedSprite localizedTooltip = new LocalizedSprite { TableReference = "UIImages" };
-    private Sprite fallbackSprite;
+    private LocalizeSprite presentation;
 
     public static void Show(object owner, Sprite sprite, Vector2 screenPosition, CardData cardData = null)
     {
@@ -128,12 +128,11 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         Initialize();
         StopLocalization();
         currentOwner = owner;
-        fallbackSprite = sprite;
         LocalizeSprite.SetSource(tooltipImage, sprite);
-        if (!LocalizeSprite.Owns(tooltipImage, sprite) && SpecialCardCatalog.TryGet(cardData, out var entry) && !entry.IsCpuOnly)
+        if (SpecialCardCatalog.TryGet(cardData, out var entry) && !entry.IsCpuOnly)
         {
             localizedTooltip.TableEntryReference = "tooltip_" + entry.Id;
-            localizedTooltip.AssetChanged += ApplyTooltip;
+            presentation = LocalizeSprite.Present(tooltipImage, localizedTooltip);
         }
         canvasGroup.alpha = 1f;
         canvasGroup.blocksRaycasts = false;
@@ -141,11 +140,10 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         SetPositionInternal(screenPosition);
     }
 
-    private void ApplyTooltip(Sprite sprite) => LocalizeSprite.SetSource(tooltipImage, sprite != null ? sprite : fallbackSprite);
-
     private void StopLocalization()
     {
-        if (localizedTooltip.HasChangeHandler) localizedTooltip.AssetChanged -= ApplyTooltip;
+        if (presentation != null) presentation.EndPresentation();
+        presentation = null;
     }
 
     private void SetPositionInternal(Vector2 screenPosition)
