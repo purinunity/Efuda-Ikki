@@ -7,6 +7,7 @@
 | 1 | Approved | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | ユーザー、本チャット「承認」。記録時刻 2026-12-13 11:17 JST |
 | 2 | In Review | Codex、2026-12-13 | 同上、Windows プレイヤー | 未承認。追加範囲は9節のビルド用パス参照 |
 | 3 | Implemented | Codex、2026-12-13 | 同上、通常対戦・バトルグラウンド | ユーザー、本チャットの改訂3提示に対する「承認」。記録時刻 2026-12-13 11:28 JST。9節「改訂3」の札効果と説明 |
+| 5 | In Review | Codex、2026-12-13 | 同上、ゲーム画面の UI Image | 未承認。既存 LocalizeSprite の共通化と対戦相手選択の事前配線 |
 
 対象は `docs/design/localized-gameplay-images.md`。利用者から報告された翻訳画像の適用漏れを、feature/kazutaka の 8a77b33 で調査した。
 
@@ -97,7 +98,7 @@ Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleS
 
 承認後は既存の固定乱数を使って両分岐、0点の下限、15点減点、役交換と点数加減の順序、効果ログを確認する。実行時の説明と計算結果を照合し、該当テスト結果を10節に記録する。復元はこの改訂の実装コミット単位とする。
 
-### 改訂4　対戦相手選択画面の勝利表示（In Review）
+### 改訂4　対戦相手選択画面の勝利表示（未承認・取り下げ）
 
 2026-12-13、未承認。改訂3後の c4d7b5a で StageSelect.prefab の背景・ボタン、latest.unity の Override、StageSelectPanel.RefreshProgression、9人×5状態の原画を調査した。背景は城と配置枠。通常・通常ホバー・ロック中の人物画は文字を含まない。クリア済みの通常・ホバーの18枚に日本語の「勝利」が焼き込まれている。戻るボタンの LocalizeSprite は Scene で back_button / back_button_hover に配線済み。リポジトリ内に、この18枚に対応する他言語の人物画は特定できなかった。
 
@@ -111,6 +112,20 @@ Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleS
 | Assets/Localization/UI Shared Data.asset、UI_{ja,en,ko,zh-Hans}.asset | stage_victory を追加し、順に「勝利」「Victory」「승리」「胜利」を登録。既存の言語別フォント・白縁マテリアルを再利用 |
 
 Prefab と Inspector で組み立て、実行時は選択言語とクリア状態の表示だけを更新する。永続データ移行は不要。実装後に latest の通常導線から入場し、全9人のクリア済み通常・ホバー時の言語、未クリア・ロック時の非表示、押下・戻る・再入場、言語切替、文字切れと二重表示を確認する。画面比率は 1920×1080 / 1280×720 で確認。復元は改訂4の実装コミット単位。実装と検証は未着手。
+
+### 改訂5　LocalizeSprite で静的画像と状態が変わる画像を切り替える（承認待ち）
+
+最新要件は「勝利画像はテーブルに追加したタイミングで切り替わる」。改訂4は履歴として残す。文字の重ね描き・翻訳画像の制作は行わず、登録済み Sprite の表示を目的とする。対象は配布対象の latest / battleground とそこから使う Prefab の Unity UI Image・Button。旧検証 Scene の SpriteRenderer アニメーションは今回の UI Image 配線とは別の表示方式。
+
+| 資産・責務 | 改訂5の変更 |
+| --- | --- |
+| Assets/Scripts/UI/Localization/LocalizeSprite.cs | 既存の normal / highlighted / locked、setNativeSize の名前・型・既存値を維持。単一画像はこれまでどおりアタッチしてテーブルを指定する。複数の元絵を表示する Image には Inspector で「元 Sprite → 翻訳テーブルのキー」の任意リストを設定可能にする。ゲーム側が渡す元絵とボタン状態を記憶して対応するキーだけを解決する。テーブル未登録・言語欄が空・読み込み失敗時はその状態の元絵を表示する |
+| 動的画像の表示元 | Card、PlayerController、BattleGroundVisualTheme、CharacterManager、MainMenuPanel、SpecialCardSelectPanel、StageSelectPanel、FullscreenToggle、CloseButtonStyle、RoleListPanelController、HandRevealPanel、DiscardPreviewPanel、ShowdownCutInPopup.View、CoinTossPanel、MatchResultPanel、SpecialCardTooltip の Sprite / SpriteState / overrideSprite の代入・復元経路を確認し、対象 Image に設定がある場合は同じ表示窓口に元絵を渡す。既存のコイン等の翻訳も活かし、同じ表示先を二重購読しない。null の代入は非表示、同じ元絵の再指定は再ロード不要。表示用の訳済み Sprite をカード判定や元絵の復元値に使わない |
+| Assets/Prefabs/UI/Menu/StageSelect.prefab | 既存の9個の人物ボタンの Image に LocalizeSprite を各1個追加。通常・通常ホバー・ロック・クリア済み・クリア済みホバーの既存 Sprite を各人物の対応リストへ接続。テーブルは UIImages、キーは stage_<StageCharacterCatalog の ID>_<normal / normal_hover / locked / cleared / cleared_hover>。未登録キーは名前で先に保持し、既存 Sprite 参照・並び・Button.onClick・Scene Override を保持。新規階層やラベルは不要 |
+
+**登録時の操作**　例えば boy の勝利絵は UIImages の stage_boy_cleared、ホバー絵は stage_boy_cleared_hover の該当言語欄へ Sprite を登録する。片方だけ登録した場合も、未登録の状態ではその元絵を使う。登録後のテーブルを読み込む次の Play または更新済みビルドから有効になる。各画像を追加するたびにコード・Prefab を直す必要はない。
+
+**実装・検証**　有効化・言語変更・元絵変更時に現在の要求だけを適用し、非表示・破棄時に購読を解除する。クリア済みの一部だけテスト画像を一時登録し、登録前後、通常とホバー、全9人のロック・解放・クリア、再入場、言語の連続切替を検証する。テスト用登録は検証後に除く。カード表裏、コイン、設定のオンオフ、カットイン、結果画面、既存メニューでも表示状態・入力・画像サイズを回帰確認する。対象資産の差分、Inspector 参照、コンパイル・Console を確認し結果を記録する。セーブ移行は不要。復元は改訂5の実装差分単位。現時点では設計のみ。
 
 ## 10. 実装結果
 
