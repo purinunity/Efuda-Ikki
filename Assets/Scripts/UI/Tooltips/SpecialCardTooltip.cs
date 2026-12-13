@@ -129,8 +129,8 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         StopLocalization();
         currentOwner = owner;
         fallbackSprite = sprite;
-        tooltipImage.sprite = sprite;
-        if (SpecialCardCatalog.TryGet(cardData, out var entry) && !entry.IsCpuOnly)
+        LocalizeSprite.SetSource(tooltipImage, sprite);
+        if (!LocalizeSprite.Owns(tooltipImage, sprite) && SpecialCardCatalog.TryGet(cardData, out var entry) && !entry.IsCpuOnly)
         {
             localizedTooltip.TableEntryReference = "tooltip_" + entry.Id;
             localizedTooltip.AssetChanged += ApplyTooltip;
@@ -141,7 +141,7 @@ public sealed class SpecialCardTooltip : MonoBehaviour
         SetPositionInternal(screenPosition);
     }
 
-    private void ApplyTooltip(Sprite sprite) => tooltipImage.sprite = sprite != null ? sprite : fallbackSprite;
+    private void ApplyTooltip(Sprite sprite) => LocalizeSprite.SetSource(tooltipImage, sprite != null ? sprite : fallbackSprite);
 
     private void StopLocalization()
     {

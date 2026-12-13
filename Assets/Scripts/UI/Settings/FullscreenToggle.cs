@@ -38,18 +38,13 @@ public class FullscreenToggle : MonoBehaviour
         Sprite highlighted = on ? onHighlighted : offHighlighted;
 
         // 通常時の画像
-        image.sprite = normal;
+        LocalizeSprite.SetSource(image, normal);
 
         // Sprite Swap で使う画像も ON / OFF に合わせて入れ替える
-        var state = button.spriteState;
+        var state = LocalizeSprite.GetState(button);
         state.highlightedSprite = highlighted;
         state.pressedSprite = highlighted;
         state.selectedSprite = null; // クリック後の「選択中」は通常の見た目にする(マウスを離したらグレーが消える)
-        button.spriteState = state;
-
-        // クリック直後はボタンがグレー表示のままなので、表示中の画像もすぐ更新する
-        // (通常状態では overrideSprite は null になっている)
-        if (image.overrideSprite != null)
-            image.overrideSprite = highlighted;
+        LocalizeSprite.SetState(button, state);
     }
 }

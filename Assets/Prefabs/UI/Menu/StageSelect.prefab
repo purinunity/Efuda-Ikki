@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3660342845957632112}
   - component: {fileID: 8120488458693209888}
   - component: {fileID: 5493764720929197551}
+  - component: {fileID: 5161340227755799521}
   m_Layer: 5
   m_Name: "vs\u9ED2\u9AEA\u30ED\u30F3\u30B0"
   m_TagString: Untagged
@@ -120,6 +121,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5161340227755799521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585027867620105688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: ef18ffb278305414d9cb45860e056cc7, type: 3}
+    key: stage_black_long_normal
+  - source: {fileID: 21300000, guid: b764a40b9d9227e4ca731b420e017fef, type: 3}
+    key: stage_black_long_normal_hover
+  - source: {fileID: 21300000, guid: aa0d6396d408301409f7e1e774162288, type: 3}
+    key: stage_black_long_locked
+  - source: {fileID: 21300000, guid: db7c2cd439cdb5c44995440b96d22440, type: 3}
+    key: stage_black_long_cleared
+  - source: {fileID: 21300000, guid: 04e86faea63993448a5a962416ddf1b9, type: 3}
+    key: stage_black_long_cleared_hover
 --- !u!1 &1961900978428122092
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,6 +181,7 @@ GameObject:
   - component: {fileID: 5942150756673361776}
   - component: {fileID: 3210300284982283887}
   - component: {fileID: 5202768706528871155}
+  - component: {fileID: 2736943826960957957}
   m_Layer: 5
   m_Name: "vs\u30D0\u30FC\u30C6\u30F3\u30C0\u30FC"
   m_TagString: Untagged
@@ -240,6 +290,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2736943826960957957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961900978428122092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: 3587c748d91fc39489f5e8ffd7173432, type: 3}
+    key: stage_bartender_normal
+  - source: {fileID: 21300000, guid: cf37977c63c2e8e42830f81a38bb9164, type: 3}
+    key: stage_bartender_normal_hover
+  - source: {fileID: 21300000, guid: 5a427b2794f796c46af28e356fe25e08, type: 3}
+    key: stage_bartender_locked
+  - source: {fileID: 21300000, guid: 6110346dfada80a408c67e38bf068890, type: 3}
+    key: stage_bartender_cleared
+  - source: {fileID: 21300000, guid: 7706ec7f9f88be14ca4d4972a5220b1d, type: 3}
+    key: stage_bartender_cleared_hover
 --- !u!1 &2119442200341731271
 GameObject:
   m_ObjectHideFlags: 0
@@ -252,6 +350,7 @@ GameObject:
   - component: {fileID: 3745753404846708279}
   - component: {fileID: 6977336749297282842}
   - component: {fileID: 4289537805775760897}
+  - component: {fileID: 7208431087038363125}
   m_Layer: 5
   m_Name: "vs\u30A4\u30F3\u30C6\u30EA"
   m_TagString: Untagged
@@ -360,6 +459,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7208431087038363125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119442200341731271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: f5d17e07728f9d24bb2ae16ca2cfda61, type: 3}
+    key: stage_intellectual_normal
+  - source: {fileID: 21300000, guid: eaca16b5fa715fe4fa225441b7ce3db1, type: 3}
+    key: stage_intellectual_normal_hover
+  - source: {fileID: 21300000, guid: 3e4805daff0b20c4fa401d04d5d594d1, type: 3}
+    key: stage_intellectual_locked
+  - source: {fileID: 21300000, guid: d57353c3d18f56d4aae089ea6c90f551, type: 3}
+    key: stage_intellectual_cleared
+  - source: {fileID: 21300000, guid: b45064b792c944e478a881b7581e421b, type: 3}
+    key: stage_intellectual_cleared_hover
 --- !u!1 &2723562132617288284
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,6 +519,7 @@ GameObject:
   - component: {fileID: 7138392355938833666}
   - component: {fileID: 3445843618323123921}
   - component: {fileID: 8292401227976555678}
+  - component: {fileID: 7192822056878055533}
   m_Layer: 5
   m_Name: "vs\u30B2\u30FC\u30E0\u30DE\u30B9\u30BF"
   m_TagString: Untagged
@@ -480,6 +628,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7192822056878055533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2723562132617288284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: bf8134ace7daa3d489a19e0a9783518c, type: 3}
+    key: stage_game_master_normal
+  - source: {fileID: 21300000, guid: ee2cf18e73da9e04aabe51940ebf8b5a, type: 3}
+    key: stage_game_master_normal_hover
+  - source: {fileID: 21300000, guid: 799ad9887a01684498ee11098eb05cbc, type: 3}
+    key: stage_game_master_locked
+  - source: {fileID: 21300000, guid: f73743136a582fb499358bc935ab1674, type: 3}
+    key: stage_game_master_cleared
+  - source: {fileID: 21300000, guid: e3cc0e3cafc127245a2e57678b2fda07, type: 3}
+    key: stage_game_master_cleared_hover
 --- !u!1 &3001258469464609388
 GameObject:
   m_ObjectHideFlags: 0
@@ -741,6 +937,7 @@ GameObject:
   - component: {fileID: 6060373802787679078}
   - component: {fileID: 2928730502482645135}
   - component: {fileID: 8746648075604277060}
+  - component: {fileID: 4013871128724826783}
   m_Layer: 5
   m_Name: "vs\u308F\u305F\u3042\u3081"
   m_TagString: Untagged
@@ -849,6 +1046,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4013871128724826783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3287857066526565749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: e8b7bc502cc3fd24296d19caadd51fc5, type: 3}
+    key: stage_cotton_candy_normal
+  - source: {fileID: 21300000, guid: c67dc9a2b7369d144b44f9906c1db0ae, type: 3}
+    key: stage_cotton_candy_normal_hover
+  - source: {fileID: 21300000, guid: c7a03b3b94eb8584ab2ee47ffaef28b6, type: 3}
+    key: stage_cotton_candy_locked
+  - source: {fileID: 21300000, guid: d9ef1fc29b42dd446afdce06b3ef62ba, type: 3}
+    key: stage_cotton_candy_cleared
+  - source: {fileID: 21300000, guid: 43962b9a804d533459ca124bf023cadd, type: 3}
+    key: stage_cotton_candy_cleared_hover
 --- !u!1 &5661611476064658641
 GameObject:
   m_ObjectHideFlags: 0
@@ -861,6 +1106,7 @@ GameObject:
   - component: {fileID: 1909179948766824446}
   - component: {fileID: 4041412716303809743}
   - component: {fileID: 7940425754805322088}
+  - component: {fileID: 3091375842378307227}
   m_Layer: 5
   m_Name: "vs\u30B7\u30E7\u30BF"
   m_TagString: Untagged
@@ -969,6 +1215,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3091375842378307227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5661611476064658641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: 04e0e787ece760e4d97b9d82102b4181, type: 3}
+    key: stage_boy_normal
+  - source: {fileID: 21300000, guid: 2f9db5ba770507b4889fd63cea2fe1b3, type: 3}
+    key: stage_boy_normal_hover
+  - source: {fileID: 21300000, guid: e91cc4c3045f1754e9c4dc4000fdcc27, type: 3}
+    key: stage_boy_locked
+  - source: {fileID: 21300000, guid: 063b4eeb1689b7d4abe32c7b86d8429d, type: 3}
+    key: stage_boy_cleared
+  - source: {fileID: 21300000, guid: 10fe0126489240b41841c44d822b5913, type: 3}
+    key: stage_boy_cleared_hover
 --- !u!1 &6174192381668830839
 GameObject:
   m_ObjectHideFlags: 0
@@ -1262,6 +1556,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
   setNativeSize: 0
+  sourceMappings: []
 --- !u!1 &8099795472775137363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1274,6 +1569,7 @@ GameObject:
   - component: {fileID: 895971329285535267}
   - component: {fileID: 3037315058161970058}
   - component: {fileID: 946701470522850001}
+  - component: {fileID: 8581868021229799988}
   m_Layer: 5
   m_Name: "vs\u30D0\u30F3\u30C9\u30DE\u30F3"
   m_TagString: Untagged
@@ -1382,6 +1678,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8581868021229799988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8099795472775137363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: 2b314c230b85d7644a8d46fb1d1a8685, type: 3}
+    key: stage_bandman_normal
+  - source: {fileID: 21300000, guid: 5d08b2490b735164caa9d1690307a6d5, type: 3}
+    key: stage_bandman_normal_hover
+  - source: {fileID: 21300000, guid: 0aa52346a149586418820b8efd76f320, type: 3}
+    key: stage_bandman_locked
+  - source: {fileID: 21300000, guid: 410d15160192df14aa5d5f4047d7a78e, type: 3}
+    key: stage_bandman_cleared
+  - source: {fileID: 21300000, guid: e3e7e2f239cfb294799aa11f244b4f41, type: 3}
+    key: stage_bandman_cleared_hover
 --- !u!1 &8597750290872679671
 GameObject:
   m_ObjectHideFlags: 0
@@ -1394,6 +1738,7 @@ GameObject:
   - component: {fileID: 1694544488488935608}
   - component: {fileID: 4807102262881735450}
   - component: {fileID: 5503806130570097879}
+  - component: {fileID: 4474432927389509188}
   m_Layer: 5
   m_Name: "vs\u91D1\u9AEA\u30DC\u30D6"
   m_TagString: Untagged
@@ -1502,6 +1847,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4474432927389509188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8597750290872679671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: 471196d0219e1a54992ea1fc16c6b6ff, type: 3}
+    key: stage_gold_bob_normal
+  - source: {fileID: 21300000, guid: 3acdf8241f6717a47b04a801f322845a, type: 3}
+    key: stage_gold_bob_normal_hover
+  - source: {fileID: 21300000, guid: 8bfa66b63dcfc824daf82bcf157a2c63, type: 3}
+    key: stage_gold_bob_locked
+  - source: {fileID: 21300000, guid: f9b0cfb946ce085458045d6d40eb6cf8, type: 3}
+    key: stage_gold_bob_cleared
+  - source: {fileID: 21300000, guid: 0eee9d829481fe941a44ce628beaab88, type: 3}
+    key: stage_gold_bob_cleared_hover
 --- !u!1 &9129079758415388104
 GameObject:
   m_ObjectHideFlags: 0
@@ -1623,6 +2016,7 @@ GameObject:
   - component: {fileID: 8729992628314701085}
   - component: {fileID: 2943321676617268705}
   - component: {fileID: 3660791936088616079}
+  - component: {fileID: 2503766770803379320}
   m_Layer: 5
   m_Name: "vs\u30DB\u30B9\u30C8"
   m_TagString: Untagged
@@ -1731,3 +2125,51 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2503766770803379320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9214135318592537058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normal:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: 049b95b9d43eee745bcf865ce19d135b, type: 3}
+    key: stage_host_normal
+  - source: {fileID: 21300000, guid: ff1060f1f8cb8d446aa844f3f5e47b38, type: 3}
+    key: stage_host_normal_hover
+  - source: {fileID: 21300000, guid: c3355f90c3be3c745807a18ce1843337, type: 3}
+    key: stage_host_locked
+  - source: {fileID: 21300000, guid: b5274cee22abb3945bfbca24d98454a2, type: 3}
+    key: stage_host_cleared
+  - source: {fileID: 21300000, guid: 8a1af50bfbc338844b006b7f2949fef6, type: 3}
+    key: stage_host_cleared_hover

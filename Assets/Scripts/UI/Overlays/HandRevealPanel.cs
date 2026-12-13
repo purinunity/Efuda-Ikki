@@ -13,7 +13,6 @@ public sealed class HandRevealPanel : MonoBehaviour
     private bool confirmed;
     private bool cancelled;
     private bool initialized;
-    private bool usesLocalizedImage;
 
     private void Awake() => Initialize();
 
@@ -26,15 +25,14 @@ public sealed class HandRevealPanel : MonoBehaviour
             return;
         }
         initialized = true;
-        usesLocalizedImage = image.TryGetComponent<LocalizeSprite>(out _);
         button.targetGraphic = image;
-        if (!usesLocalizedImage && assets.handRevealButtonPressed != null)
+        if (assets.handRevealButtonPressed != null)
         {
-            SpriteState state = button.spriteState;
+            SpriteState state = LocalizeSprite.GetState(button);
             state.highlightedSprite = assets.handRevealButtonPressed;
             state.pressedSprite = assets.handRevealButtonPressed;
             state.selectedSprite = assets.handRevealButtonPressed;
-            button.spriteState = state;
+            LocalizeSprite.SetState(button, state);
             button.transition = Selectable.Transition.SpriteSwap;
         }
         button.onClick.AddListener(Confirm);
@@ -66,16 +64,16 @@ public sealed class HandRevealPanel : MonoBehaviour
         if (confirmed || cancelled) return;
         confirmed = true;
         button.interactable = false;
-        Sprite pressed = usesLocalizedImage ? button.spriteState.pressedSprite : assets.handRevealButtonPressed;
-        if (pressed != null) image.overrideSprite = pressed;
+        Sprite pressed = LocalizeSprite.GetState(button).pressedSprite;
+        if (pressed != null) LocalizeSprite.SetOverride(image, pressed);
     }
 
     private void ResetVisualState()
     {
         if (image != null)
         {
-            image.overrideSprite = null;
-            if (!usesLocalizedImage) image.sprite = assets.handRevealButton;
+            LocalizeSprite.SetOverride(image, null);
+            LocalizeSprite.SetSource(image, assets.handRevealButton);
             image.color = Color.white;
         }
 

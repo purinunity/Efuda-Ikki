@@ -38,19 +38,19 @@ public sealed class BattleGroundVisualTheme : ICardVisualTheme
         if (assets == null) return;
         if (!IsActive)
         {
-            if (backgroundImage != null) originalBackground = backgroundImage.sprite;
+            if (backgroundImage != null) originalBackground = LocalizeSprite.GetSource(backgroundImage);
             if (roundFrameImage != null)
             {
-                originalRoundFrame = roundFrameImage.sprite;
+                originalRoundFrame = LocalizeSprite.GetSource(roundFrameImage);
                 originalRoundPreserveAspect = roundFrameImage.preserveAspect;
                 originalRoundRaycastTarget = roundFrameImage.raycastTarget;
             }
         }
         IsActive = true;
-        if (backgroundImage != null && assets.battleBackground != null) backgroundImage.sprite = assets.battleBackground;
+        if (backgroundImage != null && assets.battleBackground != null) LocalizeSprite.SetSource(backgroundImage, assets.battleBackground);
         if (roundFrameImage != null && assets.roundCounterFrame != null)
         {
-            roundFrameImage.sprite = assets.roundCounterFrame;
+            LocalizeSprite.SetSource(roundFrameImage, assets.roundCounterFrame);
             roundFrameImage.preserveAspect = true;
             roundFrameImage.raycastTarget = false;
         }
@@ -69,10 +69,10 @@ public sealed class BattleGroundVisualTheme : ICardVisualTheme
     {
         if (!IsActive) return;
         IsActive = false;
-        if (backgroundImage != null) backgroundImage.sprite = originalBackground;
+        if (backgroundImage != null) LocalizeSprite.SetSource(backgroundImage, originalBackground);
         if (roundFrameImage != null)
         {
-            roundFrameImage.sprite = originalRoundFrame;
+            LocalizeSprite.SetSource(roundFrameImage, originalRoundFrame);
             roundFrameImage.preserveAspect = originalRoundPreserveAspect;
             roundFrameImage.raycastTarget = originalRoundRaycastTarget;
         }

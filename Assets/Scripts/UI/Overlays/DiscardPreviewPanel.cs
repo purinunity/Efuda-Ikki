@@ -149,9 +149,9 @@ public sealed class DiscardPreviewPanel : MonoBehaviour
         if (slot == null) return;
 
         bool visible = card != null && card.CardData != null;
-        slot.sprite = visible
+        LocalizeSprite.SetSource(slot, visible
             ? (previewFaceUp ? card.DisplayFaceSprite : card.DisplayBackSprite)
-            : null;
+            : null);
         slot.color = visible ? Color.white : Color.clear;
         slot.preserveAspect = true;
         slot.raycastTarget = false;

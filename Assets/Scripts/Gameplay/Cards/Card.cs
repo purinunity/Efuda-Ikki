@@ -140,7 +140,7 @@ public class Card : MonoBehaviour // カードの表示・状態管理
         runtimeState.SetCardData(cardData);
         if (cardImage != null && CardData != null)
         {
-            cardImage.sprite = DisplayBackSprite;
+            LocalizeSprite.SetSource(cardImage, DisplayBackSprite);
         }
     }
 
@@ -153,9 +153,9 @@ public class Card : MonoBehaviour // カードの表示・状態管理
         IsFaceUp = faceUp;
         if (CardData != null && cardImage != null)
         {
-            cardImage.sprite = IsFaceUp
+            LocalizeSprite.SetSource(cardImage, IsFaceUp
                 ? DisplayFaceSprite
-                : DisplayBackSprite;
+                : DisplayBackSprite);
             cardImage.SetNativeSize();
         }
 
@@ -268,9 +268,9 @@ public class Card : MonoBehaviour // カードの表示・状態管理
         {
             if (cardImage != null && CardData != null)
             {
-                cardImage.sprite = IsFaceUp
+                LocalizeSprite.SetSource(cardImage, IsFaceUp
                     ? DisplayFaceSprite
-                    : DisplayBackSprite;
+                    : DisplayBackSprite);
                 cardImage.SetNativeSize();
                 cardRect.localScale = Vector3.one * DisplayScale;
             }
@@ -483,13 +483,13 @@ public class Card : MonoBehaviour // カードの表示・状態管理
         // 画像を切り替え
         if (IsFaceUp)
         {
-            cardImage.sprite = DisplayFaceSprite;
+            LocalizeSprite.SetSource(cardImage, DisplayFaceSprite);
             cardImage.SetNativeSize();
             rectTransform.localScale = Vector3.one * DisplayScale;
         }
         else
         {
-            cardImage.sprite = DisplayBackSprite;
+            LocalizeSprite.SetSource(cardImage, DisplayBackSprite);
             cardImage.SetNativeSize();
             rectTransform.localScale = Vector3.one * DisplayScale;
         }

@@ -53,7 +53,7 @@ public partial class ShowdownCutInPopup
             screenFillImage.color = fillColor;
         }
 
-        backgroundImage.sprite = sprite;
+        LocalizeSprite.SetSource(backgroundImage, sprite);
         backgroundImage.color = sprite != null ? Color.white : new Color(0f, 0f, 0f, 0.85f);
     }
 
@@ -114,7 +114,7 @@ public partial class ShowdownCutInPopup
             return;
         }
 
-        image.sprite = sprite;
+        LocalizeSprite.SetSource(image, sprite);
         image.color = sprite != null ? Color.white : Color.clear;
         image.gameObject.SetActive(sprite != null);
     }
@@ -187,7 +187,7 @@ public partial class ShowdownCutInPopup
 
         if (image != null)
         {
-            closeButtonDefaultSprite = image.sprite;
+            closeButtonDefaultSprite = LocalizeSprite.GetSource(image);
             closeButtonDefaultImageType = image.type;
             closeButtonDefaultColor = image.color;
         }
@@ -219,7 +219,7 @@ public partial class ShowdownCutInPopup
             closeButton.colors = closeButtonDefaultColors;
             if (image != null)
             {
-                image.sprite = closeButtonDefaultSprite;
+                LocalizeSprite.SetSource(image, closeButtonDefaultSprite);
                 image.type = closeButtonDefaultImageType;
                 image.preserveAspect = false;
                 image.color = closeButtonDefaultColor;
@@ -241,7 +241,7 @@ public partial class ShowdownCutInPopup
 
         if (image != null && assetSet != null && assetSet.closeButton != null)
         {
-            image.sprite = assetSet.closeButton;
+            LocalizeSprite.SetSource(image, assetSet.closeButton);
             image.type = Image.Type.Simple;
             image.preserveAspect = true;
             image.color = Color.white;
@@ -252,11 +252,11 @@ public partial class ShowdownCutInPopup
             : null;
         if (highlightedSprite != null)
         {
-            SpriteState spriteState = closeButton.spriteState;
+            SpriteState spriteState = LocalizeSprite.GetState(closeButton);
             spriteState.highlightedSprite = highlightedSprite;
             spriteState.pressedSprite = highlightedSprite;
             spriteState.selectedSprite = highlightedSprite;
-            closeButton.spriteState = spriteState;
+            LocalizeSprite.SetState(closeButton, spriteState);
         }
 
         ColorBlock closeColors = closeButton.colors;

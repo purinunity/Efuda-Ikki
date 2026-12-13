@@ -52,18 +52,24 @@ public sealed class CoinTossPanel : MonoBehaviour
         yield return LoadLocalizedSprites();
         if (cancelled) yield break;
 
-        coinImage.sprite = currentParentSprite;
+        LocalizeSprite.SetSource(coinImage, currentParentSprite);
         resultText.text = string.Empty;
         gameObject.SetActive(true);
 
         float elapsed = 0f;
+        Sprite previousFace = currentParentSprite;
         while (!cancelled && elapsed < SpinDuration)
         {
             elapsed += Time.unscaledDeltaTime;
             float progress = Mathf.Clamp01(elapsed / SpinDuration);
             float turns = Mathf.Lerp(0f, 7f, 1f - Mathf.Pow(1f - progress, 1.7f));
             float angle = turns * 360f;
-            coinImage.sprite = Mathf.Cos(angle * Mathf.Deg2Rad) >= 0f ? currentParentSprite : currentChildSprite;
+            Sprite face = Mathf.Cos(angle * Mathf.Deg2Rad) >= 0f ? currentParentSprite : currentChildSprite;
+            if (face != previousFace)
+            {
+                LocalizeSprite.SetSource(coinImage, face);
+                previousFace = face;
+            }
             float roll = Mathf.Sin(progress * Mathf.PI) * 24f;
             coinImage.rectTransform.localRotation =
                 baseCoinRotation * Quaternion.Euler(0f, angle, roll);
@@ -75,7 +81,7 @@ public sealed class CoinTossPanel : MonoBehaviour
 
         if (!cancelled)
         {
-            coinImage.sprite = parentPlayerIndex == 0 ? currentParentSprite : currentChildSprite;
+            LocalizeSprite.SetSource(coinImage, parentPlayerIndex == 0 ? currentParentSprite : currentChildSprite);
             RestoreCoinTransform();
             resultText.text = GetResultText(parentPlayerIndex);
             float resultElapsed = 0f;
@@ -102,14 +108,14 @@ public sealed class CoinTossPanel : MonoBehaviour
         currentParentSprite = parentSprite;
         currentChildSprite = childSprite;
 
-        if (!localizedParentSprite.IsEmpty)
+        if (!localizedParentSprite.IsEmpty && !LocalizeSprite.Owns(coinImage, parentSprite))
         {
             var handle = localizedParentSprite.LoadAssetAsync();
             yield return handle;
             if (handle.Result != null) currentParentSprite = handle.Result;
         }
 
-        if (!localizedChildSprite.IsEmpty)
+        if (!localizedChildSprite.IsEmpty && !LocalizeSprite.Owns(coinImage, childSprite))
         {
             var handle = localizedChildSprite.LoadAssetAsync();
             yield return handle;
@@ -140,8 +146,8 @@ public sealed class CoinTossPanel : MonoBehaviour
         }
 
         initialized = true;
-        frameImage.sprite = backgroundSprite;
-        coinImage.sprite = parentSprite;
+        LocalizeSprite.SetSource(frameImage, backgroundSprite);
+        LocalizeSprite.SetSource(coinImage, parentSprite);
         baseCoinPosition = coinImage.rectTransform.anchoredPosition;
         baseCoinRotation = coinImage.rectTransform.localRotation;
         baseCoinScale = coinImage.rectTransform.localScale;

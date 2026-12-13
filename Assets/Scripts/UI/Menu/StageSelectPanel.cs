@@ -215,14 +215,14 @@ public class StageSelectPanel : MonoBehaviour
             if (image != null)
             {
                 Sprite lockedSprite = binding.Locked;
-                Sprite unlockedSprite = binding.Normal != null ? binding.Normal : image.sprite;
+                Sprite unlockedSprite = binding.Normal != null ? binding.Normal : LocalizeSprite.GetSource(image);
                 Sprite clearedSprite = GetClearedSprite(binding, false);
 
-                image.sprite = cleared && clearedSprite != null
+                LocalizeSprite.SetSource(image, cleared && clearedSprite != null
                     ? clearedSprite
                     : unlocked || lockedSprite == null
                         ? unlockedSprite
-                        : lockedSprite;
+                        : lockedSprite);
                 image.color = unlocked || lockedSprite != null
                     ? unlockedCharacterColor
                     : Color.black;
@@ -256,10 +256,10 @@ public class StageSelectPanel : MonoBehaviour
             return;
         }
 
-        SpriteState spriteState = button.spriteState;
+        SpriteState spriteState = LocalizeSprite.GetState(button);
         spriteState.highlightedSprite = hoverSprite;
         spriteState.pressedSprite = hoverSprite;
-        button.spriteState = spriteState;
+        LocalizeSprite.SetState(button, spriteState);
         button.transition = Selectable.Transition.SpriteSwap;
     }
 
@@ -281,10 +281,10 @@ public class StageSelectPanel : MonoBehaviour
             return;
         }
 
-        SpriteState spriteState = binding.Button.spriteState;
+        SpriteState spriteState = LocalizeSprite.GetState(binding.Button);
         spriteState.highlightedSprite = hoverSprite;
         spriteState.pressedSprite = hoverSprite;
-        binding.Button.spriteState = spriteState;
+        LocalizeSprite.SetState(binding.Button, spriteState);
         binding.Button.transition = Selectable.Transition.SpriteSwap;
     }
 
@@ -398,7 +398,7 @@ public class StageSelectPanel : MonoBehaviour
                 image = button.GetComponent<Image>();
             }
 
-            unlockedCharacterSprites[i] = image != null ? image.sprite : null;
+            unlockedCharacterSprites[i] = image != null ? LocalizeSprite.GetSource(image) : null;
         }
     }
 

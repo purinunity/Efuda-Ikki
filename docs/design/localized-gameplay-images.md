@@ -7,7 +7,7 @@
 | 1 | Approved | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | ユーザー、本チャット「承認」。記録時刻 2026-12-13 11:17 JST |
 | 2 | In Review | Codex、2026-12-13 | 同上、Windows プレイヤー | 未承認。追加範囲は9節のビルド用パス参照 |
 | 3 | Implemented | Codex、2026-12-13 | 同上、通常対戦・バトルグラウンド | ユーザー、本チャットの改訂3提示に対する「承認」。記録時刻 2026-12-13 11:28 JST。9節「改訂3」の札効果と説明 |
-| 5 | In Review | Codex、2026-12-13 | 同上、ゲーム画面の UI Image | 未承認。既存 LocalizeSprite の共通化と対戦相手選択の事前配線 |
+| 5 | Approved | Codex、2026-12-13 | 同上、ゲーム画面の UI Image | ユーザー、本チャットの「承認します」。2026-12-13 11:47 JST 記録。既存 LocalizeSprite の共通化と対戦相手選択の事前配線 |
 
 対象は `docs/design/localized-gameplay-images.md`。利用者から報告された翻訳画像の適用漏れを、feature/kazutaka の 8a77b33 で調査した。
 

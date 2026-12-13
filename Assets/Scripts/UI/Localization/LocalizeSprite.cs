@@ -1,123 +1,253 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
-/// <summary>
-/// 文字を焼き込んだ画像を、選択中の言語に合わせて差し替える。
-/// Image に付ける。ボタンの場合は Highlighted にグレー版を設定すると、
-/// マウスを乗せた・押したときの画像も言語に合わせて切り替わる。
-/// 途中で解放されるボタンは Locked にロック中の画像を設定し、
-/// 他のスクリプトから SetLocked(true / false) を呼んで状態を切り替える。
-/// </summary>
-[RequireComponent(typeof(Image))]
+[RequireComponent(typeof(Image)), DisallowMultipleComponent]
 public class LocalizeSprite : MonoBehaviour
 {
-    [SerializeField] LocalizedSprite normal = new LocalizedSprite();
-    [Tooltip("ボタンの場合のみ設定(グレー版)。普通の画像なら空欄のまま")]
-    [SerializeField] LocalizedSprite highlighted = new LocalizedSprite();
-    [Tooltip("途中で解放されるボタンのみ設定(ロック中の画像)。不要なら空欄のまま")]
-    [SerializeField] LocalizedSprite locked = new LocalizedSprite();
-    [Tooltip("言語ごとに画像サイズが違う場合はオン")]
-    [SerializeField] bool setNativeSize = false;
+    [SerializeField] private LocalizedSprite normal = new LocalizedSprite();
+    [SerializeField] private LocalizedSprite highlighted = new LocalizedSprite();
+    [SerializeField] private LocalizedSprite locked = new LocalizedSprite();
+    [SerializeField] private bool setNativeSize;
 
-    Image image;
-    Button button;
+    [Serializable]
+    private class SourceMapping
+    {
+        public Sprite source;
+        [Tooltip("UIImages のキー。未登録の言語は元の Sprite を表示します。")]
+        public string key;
+    }
 
-    // 読み込み済みの、現在の言語の画像
-    Sprite normalSprite;
-    Sprite highlightedSprite;
-    Sprite lockedSprite;
+    [Tooltip("元絵が動的に変わる Image 用。設定すると元 Sprite ごとに翻訳します。")]
+    [SerializeField] private SourceMapping[] sourceMappings = Array.Empty<SourceMapping>();
 
-    bool isLocked;
-
+    private Image image;
+    private Button button;
+    private Sprite sourceSprite;
+    private SpriteState sourceState;
+    private Sprite explicitOverride;
+    private Sprite lastOverride;
+    private bool hidden;
+    private bool isLocked;
+    private Sprite normalSprite, highlightedSprite, lockedSprite;
+    private readonly Dictionary<Sprite, Sprite> translated = new Dictionary<Sprite, Sprite>();
+    private bool MapsSources => sourceMappings != null && sourceMappings.Length > 0;
     public bool IsLocked => isLocked;
 
-    void Awake()
+    private void Capture()
     {
+        if (image != null) return;
         image = GetComponent<Image>();
         button = GetComponent<Button>();
+        if (button == null) button = GetComponentInParent<Button>();
+        if (button != null && button.targetGraphic != image) button = null;
+        sourceSprite = image.sprite;
+        if (button != null) sourceState = button.spriteState;
     }
 
-    void OnEnable()
+    public static Sprite GetSource(Image target)
     {
-        if (!normal.IsEmpty) normal.AssetChanged += OnNormalChanged;
-        if (!highlighted.IsEmpty) highlighted.AssetChanged += OnHighlightedChanged;
-        if (!locked.IsEmpty) locked.AssetChanged += OnLockedChanged;
+        if (!target.TryGetComponent<LocalizeSprite>(out var view)) return target.sprite;
+        view.Capture();
+        return view.sourceSprite;
     }
 
-    void OnDisable()
+    public static SpriteState GetState(Button target)
     {
-        if (!normal.IsEmpty) normal.AssetChanged -= OnNormalChanged;
-        if (!highlighted.IsEmpty) highlighted.AssetChanged -= OnHighlightedChanged;
-        if (!locked.IsEmpty) locked.AssetChanged -= OnLockedChanged;
+        if (target.targetGraphic is Image graphic && graphic.TryGetComponent<LocalizeSprite>(out var view))
+        {
+            view.Capture();
+            return view.sourceState;
+        }
+        return target.spriteState;
     }
 
-    /// <summary>ロック中かどうかを切り替える(解放状態を管理するスクリプトから呼ぶ)</summary>
+    public static bool Owns(Image target, Sprite source, bool hover = false)
+    {
+        if (target == null || !target.TryGetComponent<LocalizeSprite>(out var view) || !view.enabled) return false;
+        if (!view.MapsSources) return !(hover ? view.highlighted : view.normal).IsEmpty;
+        return view.KeyFor(source) != null;
+    }
+
+    public static void SetSource(Image target, Sprite sprite)
+    {
+        if (!target.TryGetComponent<LocalizeSprite>(out var view))
+        {
+            target.sprite = sprite;
+            return;
+        }
+        view.Capture();
+        view.sourceSprite = sprite;
+        view.hidden = sprite == null;
+        if (view.hidden)
+        {
+            view.explicitOverride = null;
+            target.overrideSprite = null;
+        }
+        view.Apply();
+    }
+
+    public static void SetState(Button target, SpriteState state)
+    {
+        if (target.targetGraphic is Image graphic && graphic.TryGetComponent<LocalizeSprite>(out var view))
+        {
+            view.Capture();
+            view.sourceState = state;
+            view.Apply();
+        }
+        else target.spriteState = state;
+    }
+
+    public static void SetOverride(Image target, Sprite sprite)
+    {
+        if (!target.TryGetComponent<LocalizeSprite>(out var view))
+        {
+            target.overrideSprite = sprite;
+            return;
+        }
+        view.Capture();
+        view.explicitOverride = sprite;
+        view.lastOverride = view.ResolveOverride(sprite);
+        target.overrideSprite = view.lastOverride;
+    }
+
+    private void OnEnable()
+    {
+        Capture();
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+        if (!MapsSources)
+        {
+            if (!normal.IsEmpty) normal.AssetChanged += OnNormalChanged;
+            if (!highlighted.IsEmpty) highlighted.AssetChanged += OnHighlightedChanged;
+            if (!locked.IsEmpty) locked.AssetChanged += OnLockedChanged;
+        }
+        Apply();
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+        if (normal.HasChangeHandler) normal.AssetChanged -= OnNormalChanged;
+        if (highlighted.HasChangeHandler) highlighted.AssetChanged -= OnHighlightedChanged;
+        if (locked.HasChangeHandler) locked.AssetChanged -= OnLockedChanged;
+        StopAllCoroutines();
+        translated.Clear();
+        normalSprite = highlightedSprite = lockedSprite = null;
+        if (image != null) Apply();
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        StopAllCoroutines();
+        translated.Clear();
+        normalSprite = highlightedSprite = lockedSprite = null;
+        Apply();
+    }
+
     public void SetLocked(bool value)
     {
+        Capture();
         isLocked = value;
         Apply();
     }
 
-    void OnNormalChanged(Sprite sprite)
+    private void OnNormalChanged(Sprite sprite) { normalSprite = sprite; Apply(); }
+    private void OnHighlightedChanged(Sprite sprite) { highlightedSprite = sprite; Apply(); }
+    private void OnLockedChanged(Sprite sprite) { lockedSprite = sprite; Apply(); }
+
+    private string KeyFor(Sprite source)
     {
-        normalSprite = sprite;
+        foreach (var mapping in sourceMappings)
+            if (mapping != null && mapping.source == source && !string.IsNullOrEmpty(mapping.key)) return mapping.key;
+        return null;
+    }
+
+    private Sprite ResolveMapped(Sprite source)
+    {
+        if (source == null || !isActiveAndEnabled || !MapsSources) return source;
+        if (translated.TryGetValue(source, out var value)) return value;
+        var key = KeyFor(source);
+        if (key != null)
+        {
+            translated[source] = source;
+            StartCoroutine(Load(source, key));
+        }
+        return source;
+    }
+
+    private IEnumerator Load(Sprite source, string key)
+    {
+        var operation = LocalizationSettings.AssetDatabase.GetTableAsync("UIImages");
+        yield return operation;
+        var table = operation.Result;
+        var entry = table != null ? table.GetEntry(key) : null;
+        if (entry == null || entry.IsEmpty) yield break;
+        var asset = table.GetAssetAsync<Sprite>(key);
+        yield return asset;
+        if (asset.Result == null) yield break;
+        translated[source] = asset.Result;
         Apply();
     }
 
-    void OnHighlightedChanged(Sprite sprite)
+    private Sprite ResolveOverride(Sprite sprite)
     {
-        highlightedSprite = sprite;
-        Apply();
+        if (sprite == null) return null;
+        if (!MapsSources && highlightedSprite != null &&
+            (sprite == sourceState.pressedSprite || sprite == sourceState.highlightedSprite)) return highlightedSprite;
+        return ResolveMapped(sprite);
     }
 
-    void OnLockedChanged(Sprite sprite)
+    private void Apply()
     {
-        lockedSprite = sprite;
-        Apply();
-    }
-
-    /// <summary>現在の言語とロック状態に合わせて、表示とボタンの設定を整える</summary>
-    void Apply()
-    {
-        if (image == null) return; // Awake 前に呼ばれた場合は、画像の読み込み完了時に反映される
-
-        // Keep the synchronously assigned locked fallback while the localized
-        // locked sprite is still loading. Treating this as an unlocked state
-        // allowed normalSprite to flash for one frame in player builds.
-        bool showLocked = isLocked;
-
-        Sprite main = showLocked ? lockedSprite : normalSprite;
-        if (main != null)
+        if (image == null) return;
+        // Selectable can clear a press/hover override without going through SetOverride.
+        if (explicitOverride != null && image.overrideSprite != lastOverride) explicitOverride = null;
+        Sprite main = ResolveMapped(sourceSprite);
+        if (!MapsSources)
+        {
+            var fixedSprite = isLocked ? lockedSprite : normalSprite;
+            if (!isLocked && highlightedSprite != null && sourceSprite != null &&
+                sourceSprite == sourceState.pressedSprite) fixedSprite = highlightedSprite;
+            if (fixedSprite != null) main = fixedSprite;
+        }
+        if (hidden) main = null;
+        if (image.sprite != main)
         {
             image.sprite = main;
-            if (setNativeSize) image.SetNativeSize();
+            if (setNativeSize && main != null) image.SetNativeSize();
         }
-
-        if (button == null) return;
-
-        if (showLocked)
+        if (button != null)
         {
-            // ロック中の画像は、マウスを乗せても変わらないようにする
-            button.transition = Selectable.Transition.None;
-            image.overrideSprite = null;
-            return;
+            var state = sourceState;
+            if (MapsSources)
+            {
+                state.highlightedSprite = ResolveMapped(state.highlightedSprite);
+                state.pressedSprite = ResolveMapped(state.pressedSprite);
+                state.selectedSprite = ResolveMapped(state.selectedSprite);
+                state.disabledSprite = ResolveMapped(state.disabledSprite);
+            }
+            else if (isLocked)
+            {
+                button.transition = Selectable.Transition.None;
+                image.overrideSprite = null;
+            }
+            else if (highlightedSprite != null)
+            {
+                button.transition = Selectable.Transition.SpriteSwap;
+                state.highlightedSprite = state.pressedSprite = highlightedSprite;
+                state.selectedSprite = null;
+            }
+            if (hidden) state = default;
+            if (!button.spriteState.Equals(state)) button.spriteState = state;
         }
-
-        if (highlightedSprite != null)
+        if (explicitOverride != null)
         {
-            button.transition = Selectable.Transition.SpriteSwap;
-
-            var state = button.spriteState;
-            state.highlightedSprite = highlightedSprite;
-            state.pressedSprite = highlightedSprite;
-            state.selectedSprite = null; // クリック後に灰色のまま残らないようにする
-            button.spriteState = state;
-
-            // Do not assign Image.overrideSprite here. Its getter falls back to
-            // the normal sprite when no override exists, so using it as a hover
-            // state check makes every button display its hover artwork as soon
-            // as localized assets finish loading.
+            lastOverride = ResolveOverride(explicitOverride);
+            image.overrideSprite = lastOverride;
         }
     }
 }

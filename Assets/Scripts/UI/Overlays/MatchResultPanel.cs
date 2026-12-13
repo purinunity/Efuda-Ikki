@@ -191,7 +191,7 @@ public sealed class MatchResultPanel : MonoBehaviour
         fallbackBackground = playerWon ? visualAssets.winBackground : visualAssets.loseBackground;
         ApplyBackground(fallbackBackground);
         background.TableEntryReference = playerWon ? "result_win" : "result_lose";
-        background.AssetChanged += ApplyBackground;
+        if (!LocalizeSprite.Owns(resultBackground, fallbackBackground)) background.AssetChanged += ApplyBackground;
 
         summaryText.text = summaryOverride ?? string.Empty;
         summaryText.gameObject.SetActive(!string.IsNullOrEmpty(summaryText.text));
@@ -216,30 +216,30 @@ public sealed class MatchResultPanel : MonoBehaviour
 
         if (image != null)
         {
-            image.sprite = normal;
+            LocalizeSprite.SetSource(image, normal);
             image.color = normal != null ? Color.white : AccentColor;
             image.preserveAspect = normal != null;
         }
 
-        SpriteState state = continueButton.spriteState;
+        SpriteState state = LocalizeSprite.GetState(continueButton);
         state.highlightedSprite = pressed;
         state.pressedSprite = pressed;
         state.selectedSprite = pressed;
-        continueButton.spriteState = state;
+        LocalizeSprite.SetState(continueButton, state);
         continueButton.transition = pressed != null
             ? Selectable.Transition.SpriteSwap
             : Selectable.Transition.ColorTint;
         continueButtonText.gameObject.SetActive(!characterSelect);
         if (characterSelect)
         {
-            selectCpu.AssetChanged += ApplySelectButton;
-            selectCpuHover.AssetChanged += ApplySelectHover;
+            if (!LocalizeSprite.Owns(image, normal)) selectCpu.AssetChanged += ApplySelectButton;
+            if (!LocalizeSprite.Owns(image, pressed, true)) selectCpuHover.AssetChanged += ApplySelectHover;
         }
     }
 
     private void ApplyBackground(Sprite sprite)
     {
-        resultBackground.sprite = sprite != null ? sprite : fallbackBackground;
+        LocalizeSprite.SetSource(resultBackground, sprite != null ? sprite : fallbackBackground);
         resultBackground.color = resultBackground.sprite != null ? Color.white : BackdropColor;
     }
 
@@ -247,7 +247,7 @@ public sealed class MatchResultPanel : MonoBehaviour
     {
         var image = continueButton.image;
         if (image == null) return;
-        image.sprite = sprite != null ? sprite : sharedUiAssets.characterSelectButton;
+        LocalizeSprite.SetSource(image, sprite != null ? sprite : sharedUiAssets.characterSelectButton);
         image.color = image.sprite != null ? Color.white : AccentColor;
         image.preserveAspect = image.sprite != null;
     }
@@ -255,11 +255,11 @@ public sealed class MatchResultPanel : MonoBehaviour
     private void ApplySelectHover(Sprite sprite)
     {
         Sprite pressed = sprite != null ? sprite : sharedUiAssets.characterSelectButtonPressed;
-        var state = continueButton.spriteState;
+        var state = LocalizeSprite.GetState(continueButton);
         state.highlightedSprite = pressed;
         state.pressedSprite = pressed;
         state.selectedSprite = pressed;
-        continueButton.spriteState = state;
+        LocalizeSprite.SetState(continueButton, state);
         continueButton.transition = pressed != null ? Selectable.Transition.SpriteSwap : Selectable.Transition.ColorTint;
     }
 
@@ -317,7 +317,7 @@ public sealed class MatchResultPanel : MonoBehaviour
     private static void SetArtworkSprite(Image image, Sprite sprite)
     {
         if (image == null) return;
-        image.sprite = sprite;
+        LocalizeSprite.SetSource(image, sprite);
         image.color = sprite != null ? Color.white : Color.clear;
     }
 

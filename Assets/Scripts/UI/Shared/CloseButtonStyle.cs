@@ -10,18 +10,18 @@ public static class CloseButtonStyle
         Image image = button.targetGraphic as Image ?? button.GetComponent<Image>();
         if (image != null)
         {
-            if (normal != null) image.sprite = normal;
+            if (normal != null) LocalizeSprite.SetSource(image, normal);
             image.color = Color.white;
             image.preserveAspect = true;
             button.targetGraphic = image;
         }
         if (highlighted != null)
         {
-            SpriteState state = button.spriteState;
+            SpriteState state = LocalizeSprite.GetState(button);
             state.highlightedSprite = highlighted;
             state.pressedSprite = highlighted;
             state.selectedSprite = highlighted;
-            button.spriteState = state;
+            LocalizeSprite.SetState(button, state);
             button.transition = Selectable.Transition.SpriteSwap;
         }
 

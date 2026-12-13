@@ -163,12 +163,12 @@ public class PlayerController : Controller
 
         if (decisionButtonNormalSprite == null && decisionButtonImage != null)
         {
-            decisionButtonNormalSprite = decisionButtonImage.sprite;
+            decisionButtonNormalSprite = LocalizeSprite.GetSource(decisionButtonImage);
         }
 
         if (decisionButtonPressedSprite == null && decisionButton != null)
         {
-            decisionButtonPressedSprite = decisionButton.spriteState.pressedSprite;
+            decisionButtonPressedSprite = LocalizeSprite.GetState(decisionButton).pressedSprite;
         }
     }
 
@@ -188,7 +188,7 @@ public class PlayerController : Controller
                 : decisionButtonNormalSprite;
             if (targetSprite != null)
             {
-                decisionButtonImage.sprite = targetSprite;
+                LocalizeSprite.SetSource(decisionButtonImage, targetSprite);
             }
 
             decisionButtonImage.color = decisionButtonNormalColor;

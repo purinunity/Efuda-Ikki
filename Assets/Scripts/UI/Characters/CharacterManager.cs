@@ -62,7 +62,7 @@ public class CharacterManager : MonoBehaviour
     {
         if (playerImage != null)
         {
-            playerImage.sprite = PlayerSprite;
+            LocalizeSprite.SetSource(playerImage, PlayerSprite);
             playerImage.preserveAspect = true;
         }
     }
@@ -75,7 +75,7 @@ public class CharacterManager : MonoBehaviour
         }
 
         CpuNumber = Mathf.Clamp(cpuCharNum, 0, CPUSprite.Length - 1);
-        cpuImage.sprite = CPUSprite[CpuNumber];
+        LocalizeSprite.SetSource(cpuImage, CPUSprite[CpuNumber]);
         cpuImage.preserveAspect = true;
     }
 
@@ -91,12 +91,12 @@ public class CharacterManager : MonoBehaviour
         ResolveImages();
         if (playerImage != null && playerSprite != null)
         {
-            playerImage.sprite = playerSprite;
+            LocalizeSprite.SetSource(playerImage, playerSprite);
             playerImage.preserveAspect = true;
         }
         if (cpuImage != null && cpuSprite != null)
         {
-            cpuImage.sprite = cpuSprite;
+            LocalizeSprite.SetSource(cpuImage, cpuSprite);
             cpuImage.preserveAspect = true;
         }
     }
@@ -130,7 +130,7 @@ public class CharacterManager : MonoBehaviour
         ResolveImages();
         if (playerImage != null && playerImage.sprite != null)
         {
-            return playerImage.sprite;
+            return LocalizeSprite.GetSource(playerImage);
         }
 
         return PlayerSprite;
@@ -141,7 +141,7 @@ public class CharacterManager : MonoBehaviour
         ResolveImages();
         if (cpuImage != null && cpuImage.sprite != null)
         {
-            return cpuImage.sprite;
+            return LocalizeSprite.GetSource(cpuImage);
         }
 
         if (CPUSprite != null && CPUSprite.Length > 0)

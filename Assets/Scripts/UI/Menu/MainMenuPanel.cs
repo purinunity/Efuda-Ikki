@@ -168,10 +168,10 @@ public class MainMenuPanel : MonoBehaviour
                 : lockedBattleGroundButtonSprite;
             if (desiredSprite != null)
             {
-                image.sprite = desiredSprite;
+                LocalizeSprite.SetSource(image, desiredSprite);
             }
 
-            image.overrideSprite = null;
+            LocalizeSprite.SetOverride(image, null);
             image.color = Color.white;
             image.preserveAspect = true;
         }
@@ -185,11 +185,11 @@ public class MainMenuPanel : MonoBehaviour
         // are ready, without changing the already resolved lock state.
         if (unlocked)
         {
-            SpriteState immediateState = battleGroundButton.spriteState;
+            SpriteState immediateState = LocalizeSprite.GetState(battleGroundButton);
             immediateState.highlightedSprite = kachinukiModeButtonHoverSprite;
             immediateState.pressedSprite = kachinukiModeButtonHoverSprite;
             immediateState.selectedSprite = null;
-            battleGroundButton.spriteState = immediateState;
+            LocalizeSprite.SetState(battleGroundButton, immediateState);
             battleGroundButton.transition = Selectable.Transition.SpriteSwap;
         }
         else
@@ -219,11 +219,11 @@ public class MainMenuPanel : MonoBehaviour
         }
         else if (unlocked)
         {
-            SpriteState state = battleGroundButton.spriteState;
+            SpriteState state = LocalizeSprite.GetState(battleGroundButton);
             state.highlightedSprite = kachinukiModeButtonHoverSprite;
             state.pressedSprite = kachinukiModeButtonHoverSprite;
             state.selectedSprite = null;
-            battleGroundButton.spriteState = state;
+            LocalizeSprite.SetState(battleGroundButton, state);
             battleGroundButton.transition = Selectable.Transition.SpriteSwap;
         }
         else
@@ -259,29 +259,26 @@ public class MainMenuPanel : MonoBehaviour
             image = button.GetComponent<Image>();
         }
 
-        // LocalizeSprite が付いているボタンは、画像を上書きしない(言語別の画像を優先する)
-        bool localized = button.GetComponent<LocalizeSprite>() != null;
-
-        if (image != null && (localized || sprite != null))
+        if (image != null && (sprite != null || image.TryGetComponent<LocalizeSprite>(out _)))
         {
-            if (!localized)
+            if (sprite != null)
             {
-                image.sprite = sprite;
+                LocalizeSprite.SetSource(image, sprite);
             }
-            image.overrideSprite = null;
+            LocalizeSprite.SetOverride(image, null);
             image.type = Image.Type.Simple;
             image.preserveAspect = true;
             image.color = Color.white;
             button.targetGraphic = image;
         }
 
-        if (!localized && hoverSprite != null)
+        if (hoverSprite != null)
         {
-            SpriteState state = button.spriteState;
+            SpriteState state = LocalizeSprite.GetState(button);
             state.highlightedSprite = hoverSprite;
             state.pressedSprite = hoverSprite;
             state.selectedSprite = null;
-            button.spriteState = state;
+            LocalizeSprite.SetState(button, state);
             button.transition = Selectable.Transition.SpriteSwap;
         }
 

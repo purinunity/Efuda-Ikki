@@ -209,22 +209,22 @@ public class SpecialCardSelectPanel : MonoBehaviour
                     Sprite selectedSprite = card.IsSelected
                         ? GetSelectedCardSprite(card.CardData)
                         : null;
-                    cardImage.sprite = selectedSprite != null
+                    LocalizeSprite.SetSource(cardImage, selectedSprite != null
                         ? selectedSprite
-                        : card.DisplayFaceSprite;
+                        : card.DisplayFaceSprite);
                     cardImage.color = Color.white;
                 }
 
                 if (!card.IsSelected || displayIndex >= selectedDisplayImages.Count) continue;
                 Image displayImage = selectedDisplayImages[displayIndex++];
-                displayImage.sprite = card.DisplayFaceSprite;
+                LocalizeSprite.SetSource(displayImage, card.DisplayFaceSprite);
                 displayImage.color = Color.white;
             }
         }
 
         for (int i = displayIndex; i < selectedDisplayImages.Count; i++)
         {
-            selectedDisplayImages[i].sprite = null;
+            LocalizeSprite.SetSource(selectedDisplayImages[i], null);
             selectedDisplayImages[i].color = Color.clear;
         }
     }
