@@ -97,6 +97,21 @@ Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleS
 
 承認後は既存の固定乱数を使って両分岐、0点の下限、15点減点、役交換と点数加減の順序、効果ログを確認する。実行時の説明と計算結果を照合し、該当テスト結果を10節に記録する。復元はこの改訂の実装コミット単位とする。
 
+### 改訂4　対戦相手選択画面の勝利表示（In Review）
+
+2026-12-13、未承認。改訂3後の c4d7b5a で StageSelect.prefab の背景・ボタン、latest.unity の Override、StageSelectPanel.RefreshProgression、9人×5状態の原画を調査した。背景は城と配置枠。通常・通常ホバー・ロック中の人物画は文字を含まない。クリア済みの通常・ホバーの18枚に日本語の「勝利」が焼き込まれている。戻るボタンの LocalizeSprite は Scene で back_button / back_button_hover に配線済み。リポジトリ内に、この18枚に対応する他言語の人物画は特定できなかった。
+
+**期待動作**　日本語では既存のクリア済み絵柄を表示する。英語・韓国語・簡体字中国語では対象人物の通常絵・通常ホバー絵の右下に、それぞれ Victory・승리・胜利 を表示する。未クリア・ロック中は印を隠す。
+
+| 変更資産 | 現状からの変更と責務 |
+| --- | --- |
+| Assets/Prefabs/UI/Components/StageVictoryLabel.prefab（新規） | RectTransform、TextMeshProUGUI、LocalizeStringEvent、LocalizeTmpFont で共通ラベルを構成。UI.stage_victory を TMP に接続する。赤文字・白縁、raycastTarget オフ。280×280 の人物ボタン右下にアンカー・ピボット (1,0)、位置 (−8,8)、領域 156×68、単一行・右揃え・自動サイズ 22～52 を初期設計値とする |
+| Assets/Prefabs/UI/Menu/StageSelect.prefab | 既存の9ボタンごとに上記ラベルを子として配置。各ラベルは初期非表示。CharacterBinding に対応するラベル参照を新設して接続する。既存の人物ID、Sprite、Button.onClick、配列順、Scene Override は維持 |
+| Assets/Scripts/UI/Menu/StageSelectPanel.cs | 有効中だけ言語変更を購読。言語初期化完了・言語切替・画面再表示・進捗更新で現在の状態を評価し、通常画像、ホバー画像、ラベル表示を一緒に更新する。旧ラベル非表示処理の影響を受けず再表示できることを確認する。新規参照がない構成は既存表示へフォールバック |
+| Assets/Localization/UI Shared Data.asset、UI_{ja,en,ko,zh-Hans}.asset | stage_victory を追加し、順に「勝利」「Victory」「승리」「胜利」を登録。既存の言語別フォント・白縁マテリアルを再利用 |
+
+Prefab と Inspector で組み立て、実行時は選択言語とクリア状態の表示だけを更新する。永続データ移行は不要。実装後に latest の通常導線から入場し、全9人のクリア済み通常・ホバー時の言語、未クリア・ロック時の非表示、押下・戻る・再入場、言語切替、文字切れと二重表示を確認する。画面比率は 1920×1080 / 1280×720 で確認。復元は改訂4の実装コミット単位。実装と検証は未着手。
+
 ## 10. 実装結果
 
 改訂1の実装は 22087b8。4言語に14キーずつ追加し、Tooltip と MatchResult の表示期間だけ翻訳を購読するよう変更した。Gameplay の5コンポーネントと CoinToss の2参照を共通化し、HandReveal と RoleList の固定画像による上書きを抑制した。
