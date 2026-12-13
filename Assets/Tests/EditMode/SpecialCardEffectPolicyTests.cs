@@ -44,14 +44,15 @@ namespace EfudaIkki.Core.Tests
         }
 
         [Test]
-        public void Swap_ExchangesRoleAndScore()
+        public void Swap_ExchangesRolesAndKeepsEarlierBonusWithItsOwner()
         {
             SpecialCardResolutionResult result = Resolve(
                 new[] { HandRole.Tenshu, HandRole.Isso },
+                E(1, 0, SpecialEffectKind.Bonus5, 350),
                 E(0, 0, SpecialEffectKind.Swap, 400));
 
             Assert.That(result.Hands[0].CurrentRole, Is.EqualTo(HandRole.Isso));
-            Assert.That(result.Hands[0].Score, Is.EqualTo(5));
+            Assert.That(result.Hands[0].Score, Is.EqualTo(10));
             Assert.That(result.Hands[1].CurrentRole, Is.EqualTo(HandRole.Tenshu));
             Assert.That(result.Hands[1].Score, Is.EqualTo(35));
         }
@@ -100,14 +101,17 @@ namespace EfudaIkki.Core.Tests
             Assert.That(rain.Hands[1].Score, Is.EqualTo(35));
         }
 
-        [Test]
-        public void Curse_ClampsScoreAtZero()
+        [TestCase(HandRole.Sanju, 5)]
+        [TestCase(HandRole.Niso, 0)]
+        public void Curse_SubtractsFifteenFromOpponentWithZeroFloor(HandRole opponentRole, int expected)
         {
             SpecialCardResolutionResult result = Resolve(
-                new[] { HandRole.Miezu, HandRole.Isso },
+                new[] { HandRole.Isso, opponentRole },
                 E(0, 0, SpecialEffectKind.Curse, 900));
 
-            Assert.That(result.Hands[1].Score, Is.Zero);
+            Assert.That(result.Hands[0].Score, Is.EqualTo(5));
+            Assert.That(result.Hands[1].Score, Is.EqualTo(expected));
+            Assert.That(result.Logs[0], Does.EndWith("by 15."));
         }
 
         [TestCase(0, 0)]
@@ -122,9 +126,9 @@ namespace EfudaIkki.Core.Tests
             Assert.That(result.Hands[0].Score, Is.EqualTo(expectedScore));
         }
 
-        [TestCase(0, 0)]
-        [TestCase(1, 40)]
-        public void Festival_UsesFixedRandomSource(int rangeValue, int expectedScore)
+        [TestCase(0, 10, "-10")]
+        [TestCase(1, 40, "+20")]
+        public void Festival_UsesFixedRandomSource(int rangeValue, int expectedScore, string signedDelta)
         {
             SpecialCardResolutionResult result = Resolve(
                 new[] { HandRole.Sanju, HandRole.Isso },
@@ -132,6 +136,7 @@ namespace EfudaIkki.Core.Tests
                 E(0, 0, SpecialEffectKind.Festival, 800));
 
             Assert.That(result.Hands[0].Score, Is.EqualTo(expectedScore));
+            Assert.That(result.Logs[0], Does.EndWith($"by {signedDelta}."));
         }
 
         [Test]

@@ -174,6 +174,27 @@ public sealed class SpecialCardResolverTests
     }
 
     [Test]
+    public void Festival_LogsInjectedSwing()
+    {
+        GameState state = CreateGameState(PairHand(), PairHand());
+        SelectSpecialCard(state, 0, SpecialCardId.Festival);
+        ShowdownResult result = SpecialCardResolver.Resolve(state, festivalSwingOverride: 7);
+        Assert.That(result.Hands[0].Score, Is.EqualTo(12));
+        Assert.That(result.Logs[0], Does.EndWith("by +7."));
+    }
+
+    [TestCase("sp 10", "祭札", "50%で自分の得点を20点上げ、50%で10点下げる。")]
+    [TestCase("sp 4", "呪札", "相手の得点を15点下げる。")]
+    [TestCase("sp 12", "換札", "自分と相手の役を入れ替える。")]
+    public void Tooltip_DescribesAuthoredEffect(string assetName, string name, string description)
+    {
+        Card card = CreateCard(Number.Joker, Suit.Joker, assetName);
+        Assert.That(SpecialCardResolver.TryGetSpecialCardTooltip(card.CardData, out var actualName, out var actualDescription), Is.True);
+        Assert.That(actualName, Is.EqualTo(name));
+        Assert.That(actualDescription, Is.EqualTo(description));
+    }
+
+    [Test]
     public void Sunny_RaisesOwnerOneCatalogRank()
     {
         GameState gameState = CreateGameState(PairHand(), PairHand());

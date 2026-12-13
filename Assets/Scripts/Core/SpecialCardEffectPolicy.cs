@@ -115,10 +115,10 @@ namespace EfudaIkki.Core
                 case SpecialEffectKind.Curse:
                     foreach (SpecialResolvedHand opponent in Opponents(context.Hands, effect.OwnerPlayerId))
                     {
-                        AddScore(opponent, -10);
+                        AddScore(opponent, -15);
                     }
                     context.Logs.Add(
-                        $"Player {effect.OwnerPlayerId}: Curse reduced the opponent by 10.");
+                        $"Player {effect.OwnerPlayerId}: Curse reduced the opponent by 15.");
                     break;
                 case SpecialEffectKind.Bonus10:
                     AddScore(owner, 10);
@@ -155,11 +155,10 @@ namespace EfudaIkki.Core
                     break;
                 case SpecialEffectKind.Festival:
                     int swing = context.FestivalSwingOverride ??
-                        (randomSource.Range(0, 2) == 0 ? -20 : 20);
+                        (randomSource.Range(0, 2) == 0 ? -10 : 20);
                     AddScore(owner, swing);
                     context.Logs.Add(
-                        $"Player {effect.OwnerPlayerId}: Festival changed the hand score by " +
-                        (swing >= 0 ? "+20." : "-20."));
+                        $"Player {effect.OwnerPlayerId}: Festival changed the hand score by {swing:+0;-0;0}.");
                     break;
                 case SpecialEffectKind.Sunny:
                     bool steppedUp = StepRank(owner, 1);
@@ -172,13 +171,10 @@ namespace EfudaIkki.Core
                     if (swapTarget != null)
                     {
                         HandRole role = owner.CurrentRole;
-                        int score = owner.Score;
-                        owner.CurrentRole = swapTarget.CurrentRole;
-                        owner.Score = swapTarget.Score;
-                        swapTarget.CurrentRole = role;
-                        swapTarget.Score = score;
+                        ChangeRole(owner, swapTarget.CurrentRole);
+                        ChangeRole(swapTarget, role);
                         context.Logs.Add(
-                            $"Player {effect.OwnerPlayerId}: Swap exchanged both hand results.");
+                            $"Player {effect.OwnerPlayerId}: Swap exchanged both roles.");
                     }
                     break;
             }
@@ -203,11 +199,16 @@ namespace EfudaIkki.Core
                 return false;
             }
 
+            ChangeRole(hand, next);
+            return true;
+        }
+
+        private static void ChangeRole(SpecialResolvedHand hand, HandRole next)
+        {
             int scoreDelta = HandRoleRules.GetScore(next) -
                              HandRoleRules.GetScore(hand.CurrentRole);
             hand.CurrentRole = next;
             AddScore(hand, scoreDelta);
-            return true;
         }
     }
 }

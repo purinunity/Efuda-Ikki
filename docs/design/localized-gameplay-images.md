@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | Approved | Codex、2026-12-13 | Unity 2022.3.62f2、Localization 1.5.13、既存プレイヤー | ユーザー、本チャット「承認」。記録時刻 2026-12-13 11:17 JST |
 | 2 | In Review | Codex、2026-12-13 | 同上、Windows プレイヤー | 未承認。追加範囲は9節のビルド用パス参照 |
-| 3 | In Review | Codex、2026-12-13 | 同上、通常対戦・バトルグラウンド | 未承認。9節「改訂3」の札効果と説明。配布設定の改訂2は別承認 |
+| 3 | Implemented | Codex、2026-12-13 | 同上、通常対戦・バトルグラウンド | ユーザー、本チャットの改訂3提示に対する「承認」。記録時刻 2026-12-13 11:28 JST。9節「改訂3」の札効果と説明 |
 
 対象は `docs/design/localized-gameplay-images.md`。利用者から報告された翻訳画像の適用漏れを、feature/kazutaka の 8a77b33 で調査した。
 
@@ -81,7 +81,7 @@ Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleS
 
 既存のローカル配布先に6グループを接続する。対象は合計12参照。変更後はプロファイル解決、Addressables コンテンツビルド、Windows プレイヤービルドの順に検証し、配布用カタログから両 Scene の4言語の Sprite が表示されることを確認する。復元は設定差分のみを戻す。新規 Prefab・階層・スクリプトは必要ない。
 
-### 改訂3　特殊札の効果を説明画像に合わせる（承認待ち）
+### 改訂3　特殊札の効果を説明画像に合わせる（承認済み）
 
 ユーザーの依頼「画像に合わせて修正して」に基づく。4言語の特殊札画像8・9・10と、既存文書「【0901更新】絵札一騎仕様書」の特殊札一覧が一致する。改訂1で報告に留めたゲームルールを次の範囲で修正する。
 
@@ -110,6 +110,12 @@ Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleS
 | 既存の降参・再入場テスト | SceneRoundTrip_SurrenderReturnsToMenuAndAnotherRunStartsFresh 成功。降参からリザルトを経てメニューに戻り、再入場する経路を確認 |
 | 既存カットイン統合テスト | InactiveSceneAuthoredShowdownPopup_DisplaysSprites は LatestScenePlayModeIntegrationTests.cs 66行で停止。テストが指定する characters/player/normal.png は変更前コミット 8a77b33 にも存在せず、翻訳画像のアサーションに到達しなかった |
 
+### 改訂3の実装・検証記録（2026-12-13）
+
+SpecialCardEffectPolicy と SpecialCardCatalog に9節の3枚の効果・説明を反映した。SpecialCardEffectPolicyTests と SpecialCardResolverTests で、祭札の両分岐と0点止まり、指定した変動値のログ、呪札の15点減点と下限、換札の前後に加点がある場合の所有者、3枚の表示名と説明を検証した。
+
+Unity 2022.3.62f2 の EditMode で上記2クラスと BattleGroundSpecialCardPolicyTests、CatalogCharacterizationTests の計106件がすべて成功。コンパイルエラー0、確認時の Console はエラー0・警告0。差分は上記4スクリプトと本書。今回の検証はルールと対戦側APIを対象とし、Windows プレイヤーの配布検証は改訂2の承認待ち。
+
 ## 11. 改訂履歴
 
 2026-12-13　改訂1。画像の未登録、Scene 間の配線差、動的な固定画像代入に対応する初稿。
@@ -117,3 +123,5 @@ Addressables 1.25.0 の BuildPlayerContent が BuildScriptBase.ErrorCheckBundleS
 2026-12-13　改訂1の承認と実装、PlayMode 検証を記録。改訂2で既存の配布設定6件に対する保存値変更を追加提案。改訂2の承認・実装は未了。
 
 2026-12-13　改訂3として、画像を基準にした祭札・呪札・換札の修正を提案。設計レビュー待ち。ゲーム処理の変更・検証は未着手。
+
+2026-12-13　改訂3をユーザーが承認。同日、実装・検証を完了し Implemented に更新。
