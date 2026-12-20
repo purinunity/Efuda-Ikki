@@ -7,6 +7,8 @@ using System.Collections.Generic;
 /// </summary>
 public class LimitedSelectableCardArea : CardArea
 {
+    public event System.Action SelectionChanged;
+
     [SerializeField] private TextMeshProUGUI selectionCountText;
     [SerializeField] private int maxSelectableCount = 1;
     [SerializeField] private float selectMoveDuration = 0.3f;
@@ -110,6 +112,7 @@ public class LimitedSelectableCardArea : CardArea
         card.IsSelected = !card.IsSelected;
         card.MoveAndTurnCard(selectMoveDuration);
         RefreshSelectionState();
+        SelectionChanged?.Invoke();
         return true;
     }
 

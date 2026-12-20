@@ -24,8 +24,7 @@ public class SpecialCardSelectPanel : MonoBehaviour
     public event Action BackRequested;
 
     private GameModeData currentGameModeData;
-    private readonly Dictionary<Card, Button> subscribedCardButtons =
-        new Dictionary<Card, Button>();
+    private LimitedSelectableCardArea subscribedArea;
     private Button subscribedStartGameButton;
     private Button subscribedBackButton;
     private bool started;
@@ -33,7 +32,7 @@ public class SpecialCardSelectPanel : MonoBehaviour
     private void Start()
     {
         started = true;
-        SubscribePanelButtons();
+        SubscribePanelEvents();
         CreateSpecialCardUI();
         ValidateDisplaySlots();
         ConfigureSelectionLimiter();
@@ -47,20 +46,17 @@ public class SpecialCardSelectPanel : MonoBehaviour
             return;
         }
 
-        SubscribePanelButtons();
-        SubscribeDisplayedCards();
+        SubscribePanelEvents();
     }
 
     private void OnDisable()
     {
-        UnsubscribePanelButtons();
-        UnsubscribeAllCards();
+        UnsubscribePanelEvents();
     }
 
     private void OnDestroy()
     {
-        UnsubscribePanelButtons();
-        UnsubscribeAllCards();
+        UnsubscribePanelEvents();
     }
 
     private void CreateSpecialCardUI()
@@ -81,7 +77,6 @@ public class SpecialCardSelectPanel : MonoBehaviour
 
             card.gameObject.SetActive(true);
             card.ForceSetFaceUp(true);
-            SetupCardSelection(card);
             cardsToDisplay.Add(card);
         }
 
@@ -93,30 +88,6 @@ public class SpecialCardSelectPanel : MonoBehaviour
             card.IsSelectable = true;
         }
 
-    }
-
-    private void SetupCardSelection(Card card)
-    {
-        if (card == null)
-        {
-            return;
-        }
-
-        Button cardButton = card.GetComponent<Button>();
-        if (cardButton == null) return;
-
-        if (subscribedCardButtons.TryGetValue(card, out Button subscribedButton))
-        {
-            if (subscribedButton == cardButton)
-            {
-                return;
-            }
-
-            subscribedButton?.onClick.RemoveListener(HandleCardSelectionChanged);
-        }
-
-        subscribedCardButtons[card] = cardButton;
-        cardButton.onClick.AddListener(HandleCardSelectionChanged);
     }
 
     private void LayoutCardsInGrid(IReadOnlyList<Card> cards)
@@ -242,32 +213,11 @@ public class SpecialCardSelectPanel : MonoBehaviour
             : null;
     }
 
-    private void SubscribeDisplayedCards()
+    private void SubscribePanelEvents()
     {
-        if (selectionCardArea == null || selectionCardArea.cardsInArea == null)
-        {
-            return;
-        }
-
-        foreach (Card card in selectionCardArea.cardsInArea)
-        {
-            SetupCardSelection(card);
-        }
-    }
-
-    private void UnsubscribeAllCards()
-    {
-        foreach (KeyValuePair<Card, Button> pair in subscribedCardButtons)
-        {
-            pair.Value?.onClick.RemoveListener(HandleCardSelectionChanged);
-        }
-
-        subscribedCardButtons.Clear();
-    }
-
-    private void SubscribePanelButtons()
-    {
-        UnsubscribePanelButtons();
+        UnsubscribePanelEvents();
+        subscribedArea = selectionCardArea;
+        if (subscribedArea != null) subscribedArea.SelectionChanged += HandleCardSelectionChanged;
         if (startGameButton != null)
         {
             subscribedStartGameButton = startGameButton;
@@ -281,8 +231,10 @@ public class SpecialCardSelectPanel : MonoBehaviour
         }
     }
 
-    private void UnsubscribePanelButtons()
+    private void UnsubscribePanelEvents()
     {
+        if (subscribedArea != null) subscribedArea.SelectionChanged -= HandleCardSelectionChanged;
+        subscribedArea = null;
         subscribedStartGameButton?.onClick.RemoveListener(HandleStartGameClicked);
         subscribedBackButton?.onClick.RemoveListener(HandleBackClicked);
         subscribedStartGameButton = null;

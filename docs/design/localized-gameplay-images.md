@@ -240,3 +240,17 @@ Assets/ 以下。Unity Editorで次の項目だけを変更する。階層、Rec
 - 9e56c21 の UIImages Shared Data の各IDを4言語の m_Localized と突き合わせ、PNGの .meta と各言語の Addressables グループまで21件ずつ計84件を確認。簡体字は CPU4 が7、CPU6 が8で他言語と逆。通常画像を日本語と目視比較し、CPU4は紫髪、CPU6は眼鏡で一致した。番号を揃える変更は行わない。実際のロード、ホバー表示、言語変更は未検証。
 - SpecialCardSelect.prefab の SPContainer に選択上限を扱う LimitedSelectableCardArea があり、SelectableCards 以下の各札は Card.ToggleSelect から選択を切り替える。別途 SpecialCardSelectPanel.HandleCardSelectionChanged が同じ Button.onClick で表示更新とモードへの反映を行う。TitleUIManager は画面の親を無効化・再有効化するため、初回と再入場で両リスナーの登録順が変わる可能性がある。現時点では原因未確定。
 - 既存 LatestScenePlayModeIntegrationTests の当該操作は説明表示と退出を確認する。追加の再現確認では初回と「戻る→再入場」の両方で、1枚選択→解除→4枚選択→5枚目の試行→1枚入替→開始を実施する。各クリック直後に IsSelected、枚数表示、選択枠、SelectedSpecialCardDatas が一致すること、開始時に最後の操作が反映されることを確認する。5枚目の試行と入替には、5枚以上を解放済みのテストデータを使う。
+
+## 特殊札選択の再入場・改訂8（Approved）
+
+1. 2026-12-20 JST、Codex。ユーザーが本チャットで「改訂8を承認」（2026-12-20 11:44 JST確認）。改訂7の調査で再現した選択不整合に限る。改訂7の承認は維持。
+2. 戻る→再入場でも1クリックで札・枚数・選択枠・開始データを一致させる。
+3. Logs/dec-repro.xml の SelectionStaysInSyncOnReentry で2回目の最初の sp_bonus5 は IsSelected が真なのに SelectedSpecialCardDatas が空。親パネルと子Cardが同じButton.onClickに再登録し、選択前の状態で同期する経路がある。
+4. Assets/Scripts/UI/Cards/LimitedSelectableCardArea.cs の TryToggleSelection 成功時、状態と枚数の更新直後に C# イベント SelectionChanged を1回発火。失敗時には通知しない。Assets/Scripts/UI/Menu/SpecialCardSelectPanel.cs は既存の selectionCardArea を通じてこれを購読し、札ごとのクリック購読と管理辞書を廃止する。Start・再有効化時に登録し、無効化・破棄時に解除する。
+5. SpecialCardSelect → SPContainer（LimitedSelectableCardArea）→ SelectableCards → Slot → Card（Button）の既存構成を維持。
+6. Prefab・Scene・Inspector・セーブデータ・上限値の変更なし。通常の手札は追加イベントを購読しない。
+7. 上記2ファイルの変更と回帰試験のみ。復旧は当該差分を戻す。
+8. DecemberRevisionTests で初回と再入場、連打、解除、上限4枚、入替、開始時のデータを照合し、通常手札の既存試験も実行する。
+9. 選択時のアニメーションと同期の順を確認。仕様や保存値の変更が必要なら再レビュー。
+10. 再現確認済み、修正・検証は未実施。
+11. 改訂8初稿。改訂7で調査のみだった部分の修正提案。
