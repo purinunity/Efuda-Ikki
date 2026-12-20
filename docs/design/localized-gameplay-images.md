@@ -232,3 +232,9 @@ Assets/ 以下。Unity Editorで次の項目だけを変更する。階層、Rec
 ### 9〜11. 未決事項・結果・履歴
 
 2026-12-20 改訂7初稿。原本で仮画像作成は完了行と赤字の両方にあり、提供素材を組み込む提案とした。CPU敗北絵の使用先はプレイヤー勝利リザルトと仮定。入力異常の原因は未確定。調査のみで実装・Unity検証は承認待ち。
+
+### 改訂7の追加調査（2026-12-20、承認範囲の変更なし）
+
+- 9e56c21 の UIImages Shared Data の各IDを4言語の m_Localized と突き合わせ、PNGの .meta と各言語の Addressables グループまで21件ずつ計84件を確認。簡体字は CPU4 が7、CPU6 が8で他言語と逆。通常画像を日本語と目視比較し、CPU4は紫髪、CPU6は眼鏡で一致した。番号を揃える変更は行わない。実際のロード、ホバー表示、言語変更は未検証。
+- SpecialCardSelect.prefab の SPContainer に選択上限を扱う LimitedSelectableCardArea があり、SelectableCards 以下の各札は Card.ToggleSelect から選択を切り替える。別途 SpecialCardSelectPanel.HandleCardSelectionChanged が同じ Button.onClick で表示更新とモードへの反映を行う。TitleUIManager は画面の親を無効化・再有効化するため、初回と再入場で両リスナーの登録順が変わる可能性がある。現時点では原因未確定。
+- 既存 LatestScenePlayModeIntegrationTests の当該操作は説明表示と退出を確認する。追加の再現確認では初回と「戻る→再入場」の両方で、1枚選択→解除→4枚選択→5枚目の試行→1枚入替→開始を実施する。各クリック直後に IsSelected、枚数表示、選択枠、SelectedSpecialCardDatas が一致すること、開始時に最後の操作が反映されることを確認する。5枚目の試行と入替には、5枚以上を解放済みのテストデータを使う。
