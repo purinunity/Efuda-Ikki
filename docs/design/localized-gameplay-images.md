@@ -241,7 +241,13 @@ Assets/ 以下。Unity Editorで次の項目だけを変更する。階層、Rec
 - SpecialCardSelect.prefab の SPContainer に選択上限を扱う LimitedSelectableCardArea があり、SelectableCards 以下の各札は Card.ToggleSelect から選択を切り替える。別途 SpecialCardSelectPanel.HandleCardSelectionChanged が同じ Button.onClick で表示更新とモードへの反映を行う。TitleUIManager は画面の親を無効化・再有効化するため、初回と再入場で両リスナーの登録順が変わる可能性がある。現時点では原因未確定。
 - 既存 LatestScenePlayModeIntegrationTests の当該操作は説明表示と退出を確認する。追加の再現確認では初回と「戻る→再入場」の両方で、1枚選択→解除→4枚選択→5枚目の試行→1枚入替→開始を実施する。各クリック直後に IsSelected、枚数表示、選択枠、SelectedSpecialCardDatas が一致すること、開始時に最後の操作が反映されることを確認する。5枚目の試行と入替には、5枚以上を解放済みのテストデータを使う。
 
-## 特殊札選択の再入場・改訂8（Approved）
+### 改訂7の途中結果（2026-12-20 JST）
+
+StageSelect.prefab の18キー、Title.prefab の背景、MatchResultVisualAssets の9枚と MatchResultPanel の表示を変更。横長の仮画像はCPU敗北時だけ縦横比を維持し、非表示時に従来値を復元する。既存の勝敗背景キーは維持。DecemberRevisionTests でタイトルからの遷移、9人の画像割当、4言語のクリア済み通常・ホバー・押下・ホバー解除、勝敗背景、CPU敗北画像と通常画像の復帰を確認。画像は原本指定の仮素材。Unity Editor内での確認で、配布用Addressablesビルドと実機は対象外。Card.prefab単体の翻訳確認のみでは実際の対戦を保証できず、配線先の変更を改訂9に記載。
+
+Logs/dec-reviewed.xml の全346件中340件成功。失敗は LatestScenePlayModeIntegrationTests のカットイン素材参照、UiSpriteReferenceTests の3画像と役一覧、UiPrefabAuthoringTests の GameplayScreen Override の計6件。マージ直後9e56c21のコピーで同じ6件の失敗を確認した（Logs/dec-before.xml）。既存不具合は変更範囲外。
+
+## 特殊札選択の再入場・改訂8（Implemented）
 
 1. 2026-12-20 JST、Codex。ユーザーが本チャットで「改訂8を承認」（2026-12-20 11:44 JST確認）。改訂7の調査で再現した選択不整合に限る。改訂7の承認は維持。
 2. 戻る→再入場でも1クリックで札・枚数・選択枠・開始データを一致させる。
@@ -252,5 +258,19 @@ Assets/ 以下。Unity Editorで次の項目だけを変更する。階層、Rec
 7. 上記2ファイルの変更と回帰試験のみ。復旧は当該差分を戻す。
 8. DecemberRevisionTests で初回と再入場、連打、解除、上限4枚、入替、開始時のデータを照合し、通常手札の既存試験も実行する。
 9. 選択時のアニメーションと同期の順を確認。仕様や保存値の変更が必要なら再レビュー。
-10. 再現確認済み、修正・検証は未実施。
+10. 2026-12-20 実装・検証済み。LimitedSelectableCardArea の選択成功後に SpecialCardSelectPanel が表示とデータを更新。DecemberRevisionTests.SelectionStaysInSyncOnReentry でメモリ内の進行データを使用し、初回・再入場、解除、上限、入替、枚数表示、選択枠と実際の開始手札の一致を確認した。Sceneカメラで1280×720と1920×1080の描画も確認。通常手札テストを含む全体試験で新規失敗なし。実機での入力は未実施。
 11. 改訂8初稿。改訂7で調査のみだった部分の修正提案。
+
+## 実際に対戦で使う「特殊札なし」への翻訳設定・改訂9（In Review）
+
+1. Codex、2026-12-20 JST、未承認。改訂7で承認済みの言語とキーを維持。
+2. 通常対戦とBGのプレイヤーの「特殊札なし」を選択言語に合わせる。
+3. Card.prefab 単体の4言語テストは成功したが、Gameplay.prefab の player_special_card_pool は接続のない配置済みCardを使用する。UIManager が両モードで表示する Card_14_sp_no_use に翻訳設定が届かない。CPUは表示対象外、選択画面では非表示。
+4. 汎用の全札が言語変更を購読するのを避けるため、改訂7で追加した LocalizeSprite だけを実際の表示対象に移す。
+5. Assets/Prefabs/UI/Components/player_special_card_pool.prefab の SceneCardPool → Card_14_sp_no_use（既存Card、Image、Button、Tooltip）に LocalizeSprite を1個追加。新規生成や階層変更なし。
+6. 上記の未設定→sourceMappings 2件（通常 e9b28186bb99fdd40a374d27839af953、BG bd2650d91f2aed4458b6993308799d77 を各 no_special）、固定キー空、setNativeSize=false。Assets/Prefabs/Cards/Card.prefab は改訂7追加前へ戻す。既存Image、配列順、Scene、Overrideは維持。
+7. Unity Editorで対象だけ設定し、汎用札から追加分を除去。問題時は本改訂差分のみ戻す。
+8. DecemberRevisionTests で両Sceneの実際のプレイヤー札を取得し、ja、en、ko、zh-Hansで翻訳画像と一致し他札に影響しないことを確認する。
+9. 既存の対戦開始・再配布での反映、非表示時の解除を確認する。
+10. 調査のみ。実装とUnity検証は承認待ち。
+11. 改訂9初稿。改訂7の「特殊札なし」の配線先を訂正。
