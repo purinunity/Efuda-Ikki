@@ -39,6 +39,7 @@ public sealed class BattleGroundFlow
 
     public void SelectNextOpponent(GameModeData mode)
     {
+        Run.PrepareNextOpponent();
         mode.SetCurrentLevel(opponents.Select(mode.CurrentLevel, true));
     }
 

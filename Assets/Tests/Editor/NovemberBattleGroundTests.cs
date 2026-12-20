@@ -77,7 +77,7 @@ public sealed class NovemberBattleGroundTests
         Assert.That(session.TryStart(mode,out IEnumerator routine),Is.True);
         Drain(routine);
         Assert.That(match.CpuLife,Is.EqualTo(new[]{100,115,130}));
-        Assert.That(match.PlayerLife,Is.EqualTo(new[]{100,73,73}));
+        Assert.That(match.PlayerLife,Is.EqualTo(new[]{100,100,100}));
         Assert.That(progress.Saves,Is.EqualTo(new[]{1,2,2}));
         Assert.That(views.Rewards,Is.Zero);
         Assert.That(views.Buttons,Is.EqualTo(new[]{"次の対戦へ","次の対戦へ","メニューへ"}));

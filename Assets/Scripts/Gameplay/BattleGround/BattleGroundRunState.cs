@@ -35,6 +35,11 @@ public sealed class BattleGroundRunState
         WinStreak++;
     }
 
+    public void PrepareNextOpponent()
+    {
+        PlayerLife = MaxLife;
+    }
+
     public int Heal(int amount)
     {
         PlayerLife = Mathf.Clamp(PlayerLife + Mathf.Max(0, amount), 0, MaxLife);
