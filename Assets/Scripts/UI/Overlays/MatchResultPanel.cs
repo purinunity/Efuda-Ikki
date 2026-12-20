@@ -97,6 +97,7 @@ public sealed class MatchResultPanel : MonoBehaviour
     private Button subscribedContinueButton;
     private Sprite playerCharacterSprite;
     private Sprite cpuCharacterSprite;
+    private bool? originalCpuAspect;
     private bool isWaiting;
     private bool initialized;
     private readonly LocalizedSprite background = new LocalizedSprite { TableReference = "UIImages" };
@@ -110,6 +111,9 @@ public sealed class MatchResultPanel : MonoBehaviour
     {
         StopLocalization();
         UnwireContinueButton();
+        if (originalCpuAspect.HasValue && cpuCharacterImage != null)
+            cpuCharacterImage.preserveAspect = originalCpuAspect.Value;
+        originalCpuAspect = null;
         isWaiting = false;
     }
 
@@ -204,9 +208,11 @@ public sealed class MatchResultPanel : MonoBehaviour
         MatchRoundResult playerBest = FindBestResult(results, true);
         MatchRoundResult cpuBest = FindBestResult(results, false);
         SetArtworkSprite(playerCharacterImage, playerCharacterSprite);
-        SetArtworkSprite(cpuCharacterImage, playerWon
-            ? visualAssets.GetCpuDefeatSprite(cpuLevel, cpuCharacterSprite)
-            : cpuCharacterSprite);
+        Sprite defeat = playerWon ? visualAssets.GetCpuDefeatSprite(cpuLevel, null) : null;
+        // The temporary illustrations are widescreen, while the portrait slot is square.
+        originalCpuAspect ??= cpuCharacterImage.preserveAspect;
+        cpuCharacterImage.preserveAspect = defeat != null || originalCpuAspect.Value;
+        SetArtworkSprite(cpuCharacterImage, defeat != null ? defeat : cpuCharacterSprite);
         PopulateCardRow(playerBest, true, playerHandImages, playerCommonImages, playerSpecialImage);
         PopulateCardRow(cpuBest, false, cpuHandImages, cpuCommonImages, cpuSpecialImage);
     }
