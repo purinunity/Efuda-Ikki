@@ -292,3 +292,21 @@ Logs/dec-reviewed.xml の全346件中340件成功。失敗は LatestScenePlayMod
 - [一騎は10局目に0対5で敗北](evidence/1201-play/bg-win-ikki-loss.txt)。[再戦では3局目に90対0で勝利](evidence/1201-play/ikki-win.txt)。[一騎のCPU①](evidence/1201-play/ikki-win-en.png)と[BGのCPU②](evidence/1201-play/bg-win-en.png)で仮敗北画像が変わった。横長の白い仮素材の文字は小さい。他の7人への勝利は今回の実プレイでは未確認。
 - 検証中に演出送りがタイムアウトしたため、検証用のキー入力タイミングを変更して再実行した。両モードの勝敗背景を4言語で照合。切替直後は画像参照が合っていても背景がまだ描画されない場合があり、再試験で描画用メッシュの生成も確認した（Logs/play1201-7.xml の2件成功）。[日本語のBG敗北](evidence/1201-play/bg-loss-ja.png)・[一騎勝利](evidence/1201-play/ikki-win-ja.png)とも読み込み後は表示された。[一騎の対戦中の英語表示](evidence/1201-play/no_specialen.png)も記録した。
 - 操作条件は [BGのプレイ記録](battleground-spec-alignment.md)と同じ。検証用コードは撤去し、ゲーム本体・Prefab・Inspector への変更は残していない。
+
+## 改訂10　1201プレイ確認で見つかった表示4件（In Review）
+
+1. 2026-12-20 Codex。feature/kazutaka 9ebd47e、Unity 2022.3.62f2、Localization 1.5.13。承認者・日時は未記録。
+2. 一騎・BG の手役を枠内に収め、BG の降参と結果文、両モードの結果の特殊札なしを4言語に対応させる。CPU仮敗北絵の文字を読みやすくする。対戦ルール、進行保存、通常肖像、タイトル、原画、未使用の報酬画面は対象外。
+3. 上記プレイ画像参照。PlayerRole は固定180で折返しあり。降参は固定文、GameSessionFlow が日本語のボタン名・記録を組み立て、結果の特殊札2枠には翻訳設定がない。2048×1152の仮絵を幅180に縮小しており、文字の高さは約7px。
+4. Assets/Localization の UI String Table（Shared Data と ja、en、ko、zh-Hans）に降参、確認文、確定、戻る、メニューへ、次の対戦へ、今回と最高の2引数書式の7キーを追加。既存値は維持。静的文は Unity Localization の既存コンポーネントで翻訳。BGの現在・最高記録を数値で GameSessionFlow → ISessionPresentation → GameplaySessionPresentation → MatchResultPanel に渡し、勝敗に応じたボタン名と記録を表示側で解決。表示中の言語変更に追従、非表示で購読解除。未取得時は現行日本語に戻す。一騎の既存選択ボタン、任意の表示指定は維持。
+5. Assets/Prefabs/UI 配下の既存階層を利用。Scene、オブジェクト階層、アンカー、入力配線、Prefab 接続と既存 Override は変更しない。以下の変更は Unity Editor で行う。
+6. Inspector の変更対象は次の通り。
+   - Components/character_hud.prefab の CharacterManager → role_frame → PlayerRole の TMP は Auto Size を無効から有効、最小18を維持、最大72から180、折返しを有効から無効へ。縮尺0.01の表示領域が高さ約50しかないため RectTransform.sizeDelta.y を46から236に広げ、位置・幅・親枠は維持。ルーレットと確定表示を共通で収める。
+   - Game/Gameplay.prefab の SurrenderButton/Label と Game/SurrenderConfirmation.prefab の Panel 配下 Question、Confirm/Label、Cancel/Label は固定文をフォールバックとして保持し、未設定の翻訳イベントに各 TMP.text と上記キーを設定。Game/MatchResult.prefab の Summary と ContinueButton/Label を含む計6つの TMP に未設定の LocalizeTmpFont を追加し、Fonts/MainFont を参照。既存フォントとサイズ設定を保持。
+   - 同 MatchResult の PlayerSpecial と CpuSpecial は LocalizeSprite なしから改訂9と同じ2件の sourceMappings（通常・BG → UIImages/no_special、固定キー空、setNativeSize=false）を追加。その他の札は変更しない。
+   - 同 CpuCharacter の Image に表示用のメッシュ補正コンポーネントを追加し、MatchResultPanel から参照を新設。勝利時の仮絵のみ中央を等比拡大（CPU①～⑧は3.5倍、ゲームマスターは2倍）。文字の横幅は原画上で約462・840px。中央の白い余白のみを除き、枠・Sprite参照・縦横比は保存。通常絵・終了時は補正なし。新しい画像は作らない。
+7. 翻訳テーブルと表示、結果への数値受け渡し、Prefab設定、Editor回帰試験の順で実施。既存のテスト用 ISessionPresentation 実装も追従。検証用Editor処理は撤去。
+8. 4言語×全11役、BG降参確認・取消・確定、勝敗と連勝数、言語切替、両者の特殊札なしと他札の復帰、仮絵9人と通常絵復帰を検証。1280×720・1920×1080で枠、欠字、見切れを確認。Play Mode で再対戦し、Console、Inspector、参照、差分、既存失敗との差を記録する。
+9. 長文のはみ出し、言語切替時の描画待ち、仮素材以外への拡大適用に注意。保存値や対象資産の追加変更は再レビュー。
+10. 未実装・未検証。
+11. 2026-12-20 改訂10初稿。ユーザーの修正依頼を受けたレビュー案。
