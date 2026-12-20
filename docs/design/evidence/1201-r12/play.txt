@@ -1,0 +1,247 @@
+QA bg=True match=1 round=1 life=100/100 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+R12 en Unseen (513.59, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en One Pair (599.53, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Two Pair (609.49, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Three Jewels (660.97, 124.96, 0.00) (655.24, 240.48) 86.3 lines=1
+R12 en Light (380.77, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Line (310.81, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Keep (343.81, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Four Jewels (661.79, 137.92, 0.00) (655.24, 240.48) 95.25 lines=1
+R12 en Seven Lights (660.99, 126.27, 0.00) (655.24, 240.48) 87.2 lines=1
+R12 en Seven Lines (661.57, 136.91, 0.00) (655.24, 240.48) 94.55 lines=1
+R12 en Castle Keep (661.57, 136.91, 0.00) (655.24, 240.48) 94.55 lines=1
+QA translated no_special en
+R12 ko 불견 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 일쌍 (224.53, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 이쌍 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 삼주 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 광 (114.00, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 줄 (114.00, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 천수 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 사주 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 칠광 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 칠줄 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 천수각 (342.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+QA translated no_special ko
+R12 zh-Hans 不见 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 一双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 二双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 三珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 光 (128.40, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 顺 (128.40, 158.04, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 天守 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 四珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 七光 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 七顺 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 天守阁 (385.20, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+QA translated no_special zh-Hans
+R12 ja 不見 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 一双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 二双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 三珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 光 (128.40, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 筋 (128.40, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 天守 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 四珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 七光 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 七筋 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 天守閣 (385.20, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+QA translated no_special ja
+QA reveal sp_bonus5
+Player 0 hand: Sanju -> 三珠 (25)
+Player 1 hand: Niso -> 二双 (20)
+Player 0: Bonus+5 applied.
+Player 1: Bet multiplied the hand score by 2.
+Winner is Player 0. Damage: 5
+Player 0 life: 100
+Player 1 life: 95
+QA bg=True match=1 round=2 life=100/95 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Isso -> 一双 (5)
+Player 1 hand: Hikari -> 光 (30)
+Player 1: Seal disabled every later special card.
+Winner is Player 1. Damage: 25
+Player 0 life: 75
+Player 1 life: 95
+QA bg=True match=1 round=3 life=75/95 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Yonju -> 天守 (45)
+Player 1 hand: Sanju -> 三珠 (25)
+Player 1: Bonus+5 applied.
+Winner is Player 0. Damage: 20
+Player 0 life: 75
+Player 1 life: 75
+QA bg=True match=1 round=4 life=75/75 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Isso -> 二双 (10)
+Player 1: Sunny raised the hand by one rank.
+Winner is Player 0. Damage: 20
+Player 0 life: 75
+Player 1 life: 55
+QA bg=True match=1 round=5 life=75/55 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Niso -> 二双 (10)
+Winner is Player 0. Damage: 20
+Player 0 life: 75
+Player 1 life: 35
+QA bg=True match=1 round=6 life=75/35 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Isso -> 一双 (5)
+Player 1 hand: Sanju -> 三珠 (20)
+Winner is Player 1. Damage: 15
+Player 0 life: 60
+Player 1 life: 35
+QA bg=True match=1 round=7 life=60/35 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Suzi -> 筋 (30)
+Round ended in a draw.
+QA bg=True match=1 round=8 life=60/35 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Tenshu -> 四珠 (35)
+Player 1 hand: Nanahikari -> 七光 (70)
+Winner is Player 1. Damage: 35
+Player 0 life: 25
+Player 1 life: 35
+QA bg=True match=1 round=9 life=25/35 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Isso -> 一双 (5)
+Winner is Player 0. Damage: 25
+Player 0 life: 25
+Player 1 life: 10
+QA bg=True match=1 round=10 life=25/10 stack=sp_swap,sp_aiko,sp_seal,sp_bonus5,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Tenshu -> 四珠 (35)
+Player 1 hand: Sanju -> 三珠 (20)
+Winner is Player 0. Damage: 15
+Player 0 life: 25
+Player 1 life: 0
+Match ended. Winner: Player 0.
+QA RESULT bg=True match=1 life=25/0 cpu=CPU③ (UnityEngine.Sprite)
+QA translated result_win en
+QA translated result_win ko
+QA translated result_win zh-Hans
+QA translated result_win ja
+QA bg=True match=2 round=1 life=100/115 stack=sp_seal,sp_bet,sp_swap,sp_bonus15,sp_no_use
+QA surrender result=MatchResultPanel (MatchResultPanel)
+QA translated stages en
+QA translated stages ko
+QA translated stages zh-Hans
+QA translated stages ja
+QA bg=False match=1 round=1 life=100/40 stack=sp_bonus10,sp_bonus15,sp_curse,sp_double_score,sp_no_use
+R12 en Unseen (513.59, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en One Pair (599.53, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Two Pair (609.49, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Three Jewels (660.97, 124.96, 0.00) (655.24, 240.48) 86.3 lines=1
+R12 en Light (380.77, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Line (310.81, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Keep (343.81, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 en Four Jewels (661.79, 137.92, 0.00) (655.24, 240.48) 95.25 lines=1
+R12 en Seven Lights (660.99, 126.27, 0.00) (655.24, 240.48) 87.2 lines=1
+R12 en Seven Lines (661.57, 136.91, 0.00) (655.24, 240.48) 94.55 lines=1
+R12 en Castle Keep (661.57, 136.91, 0.00) (655.24, 240.48) 94.55 lines=1
+QA translated no_special en
+R12 ko 불견 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 일쌍 (224.53, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 이쌍 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 삼주 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 광 (114.00, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 줄 (114.00, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 천수 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 사주 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 칠광 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 칠줄 (228.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+R12 ko 천수각 (342.01, 120.00, 0.00) (655.24, 240.48) 120 lines=1
+QA translated no_special ko
+R12 zh-Hans 不见 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 一双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 二双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 三珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 光 (128.40, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 顺 (128.40, 158.04, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 天守 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 四珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 七光 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 七顺 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 zh-Hans 天守阁 (385.20, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+QA translated no_special zh-Hans
+R12 ja 不見 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 一双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 二双 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 三珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 光 (128.40, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 筋 (128.40, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 天守 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 四珠 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 七光 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 七筋 (256.80, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+R12 ja 天守閣 (385.20, 173.76, 0.00) (655.24, 240.48) 120 lines=1
+QA translated no_special ja
+QA reveal sp_curse
+Player 0 hand: Isso -> 一双 (5)
+Player 1 hand: Sanju -> 光 (15)
+Player 1: Sunny raised the hand by one rank.
+Player 0: Curse reduced the opponent by 15.
+Winner is Player 1. Damage: 10
+Player 0 life: 90
+Player 1 life: 40
+QA bg=False match=1 round=2 life=90/40 stack=sp_double_score,sp_bonus10,sp_bonus15,sp_curse,sp_no_use
+QA reveal sp_double_score
+Player 0 hand: Niso -> 二双 (20)
+Player 1 hand: Isso -> 一双 (20)
+Player 1: Bonus+15 applied.
+Player 0: DoubleScore doubled the hand score.
+Round ended in a draw.
+QA bg=False match=1 round=3 life=90/40 stack=sp_bonus10,sp_bonus15,sp_curse,sp_double_score,sp_no_use
+QA reveal sp_bonus15
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Niso -> 二双 (10)
+Player 1: Seal disabled every later special card.
+Player 0: 副札15 was sealed.
+Winner is Player 0. Damage: 20
+Player 0 life: 90
+Player 1 life: 20
+QA bg=False match=1 round=4 life=90/20 stack=sp_bonus10,sp_curse,sp_double_score,sp_bonus15,sp_no_use
+QA reveal sp_bonus10
+Player 0 hand: Niso -> 二双 (20)
+Player 1 hand: Niso -> 二双 (20)
+Player 0: Bonus+10 applied.
+Player 1: DoubleScore doubled the hand score.
+Round ended in a draw.
+QA bg=False match=1 round=5 life=90/20 stack=sp_curse,sp_double_score,sp_bonus15,sp_bonus10,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Miezu -> 不見 (0)
+Player 1 hand: Niso -> 二双 (10)
+Winner is Player 1. Damage: 10
+Player 0 life: 80
+Player 1 life: 20
+QA bg=False match=1 round=6 life=80/20 stack=sp_curse,sp_double_score,sp_bonus15,sp_bonus10,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Niso -> 二双 (10)
+Winner is Player 0. Damage: 10
+Player 0 life: 80
+Player 1 life: 10
+QA bg=False match=1 round=7 life=80/10 stack=sp_curse,sp_double_score,sp_bonus15,sp_bonus10,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Miezu -> 不見 (0)
+Player 1 hand: Isso -> 一双 (5)
+Winner is Player 1. Damage: 5
+Player 0 life: 75
+Player 1 life: 10
+QA bg=False match=1 round=8 life=75/10 stack=sp_curse,sp_double_score,sp_bonus15,sp_bonus10,sp_no_use
+QA reveal sp_no_use
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Sanju -> 三珠 (20)
+Winner is Player 0. Damage: 10
+Player 0 life: 75
+Player 1 life: 0
+Match ended. Winner: Player 0.
+QA RESULT bg=False match=1 life=75/0 cpu=CPU① (UnityEngine.Sprite)
+QA translated result_win en
+QA translated result_win ko
+QA translated result_win zh-Hans
+QA translated result_win ja

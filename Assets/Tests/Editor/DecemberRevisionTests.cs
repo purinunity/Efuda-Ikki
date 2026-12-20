@@ -329,6 +329,13 @@ public sealed class DecemberRevisionTests
                     string context = code + " " + role.text;
                     Assert.That(role.textInfo.lineCount, Is.EqualTo(1), context);
                     Assert.That(role.isTextOverflowing, Is.False, context);
+                    // A larger size lets the descenders in Light and Keep touch the bottom border.
+                    Assert.That(role.fontSize, Is.LessThanOrEqualTo(120f), context);
+                    foreach (var character in role.textInfo.characterInfo.Take(role.textInfo.characterCount))
+                    {
+                        if (!char.IsWhiteSpace(character.character))
+                            Assert.That(character.isVisible, Is.True, context);
+                    }
                     // The white panel is narrower than the roof of the role_frame sprite.
                     float width = role.textBounds.size.x * role.rectTransform.localScale.x;
                     Assert.That(width, Is.InRange(0.01f, 7f), context);
