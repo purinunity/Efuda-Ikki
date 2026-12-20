@@ -293,9 +293,9 @@ Logs/dec-reviewed.xml の全346件中340件成功。失敗は LatestScenePlayMod
 - 検証中に演出送りがタイムアウトしたため、検証用のキー入力タイミングを変更して再実行した。両モードの勝敗背景を4言語で照合。切替直後は画像参照が合っていても背景がまだ描画されない場合があり、再試験で描画用メッシュの生成も確認した（Logs/play1201-7.xml の2件成功）。[日本語のBG敗北](evidence/1201-play/bg-loss-ja.png)・[一騎勝利](evidence/1201-play/ikki-win-ja.png)とも読み込み後は表示された。[一騎の対戦中の英語表示](evidence/1201-play/no_specialen.png)も記録した。
 - 操作条件は [BGのプレイ記録](battleground-spec-alignment.md)と同じ。検証用コードは撤去し、ゲーム本体・Prefab・Inspector への変更は残していない。
 
-## 改訂10　1201プレイ確認で見つかった表示4件（In Review）
+## 改訂10　1201プレイ確認で見つかった表示4件（Approved）
 
-1. 2026-12-20 Codex。feature/kazutaka 9ebd47e、Unity 2022.3.62f2、Localization 1.5.13。承認者・日時は未記録。
+1. 2026-12-20 Codex。feature/kazutaka 9ebd47e、Unity 2022.3.62f2、Localization 1.5.13。ユーザーが本チャットで 8301ab2 の提示に「改訂10を承認」と回答。2026-12-20 12:39 JST 記録。
 2. 一騎・BG の手役を枠内に収め、BG の降参と結果文、両モードの結果の特殊札なしを4言語に対応させる。CPU仮敗北絵の文字を読みやすくする。対戦ルール、進行保存、通常肖像、タイトル、原画、未使用の報酬画面は対象外。
 3. 上記プレイ画像参照。PlayerRole は固定180で折返しあり。降参は固定文、GameSessionFlow が日本語のボタン名・記録を組み立て、結果の特殊札2枠には翻訳設定がない。2048×1152の仮絵を幅180に縮小しており、文字の高さは約7px。
 4. Assets/Localization の UI String Table（Shared Data と ja、en、ko、zh-Hans）に降参、確認文、確定、戻る、メニューへ、次の対戦へ、今回と最高の2引数書式の7キーを追加。既存値は維持。静的文は Unity Localization の既存コンポーネントで翻訳。BGの現在・最高記録を数値で GameSessionFlow → ISessionPresentation → GameplaySessionPresentation → MatchResultPanel に渡し、勝敗に応じたボタン名と記録を表示側で解決。表示中の言語変更に追従、非表示で購読解除。未取得時は現行日本語に戻す。一騎の既存選択ボタン、任意の表示指定は維持。
