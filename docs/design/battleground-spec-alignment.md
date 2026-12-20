@@ -600,3 +600,17 @@ Unity・Package・対象プラットフォームは第13節と同じ。環境・
 ### 作業結果
 
 調査・文書化のみ。コード・Scene・Prefab・Inspector・セーブ形式は未変更。新しい修正テストや実Play再現は未実施。既存の337件成功を今回の不具合修正成功として流用しない。原因・修正仕様・実装/検証計画を確定してから設計改訂と承認へ進む。
+
+## 1201修正ポイント・改訂5（In Review）
+
+1. Codex、2026-12-20 JST、未承認。Unity 2022.3.62f2、Test Framework 1.1.33、Windows。既存の承認・調査記録を維持する。今回の範囲は原本の赤字のうち次の3件。以前の勝敗判定の調査とは別件。
+2. BGで次の相手に進むたびプレイヤーを100点に戻す。特殊札の最前面を揃え、呪札の15点減点も確認する。通常対戦の初期値や局間の残点、連勝記録は変えない。
+3. 9e56c21 で BattleGroundRunState.CaptureVictory が残点を保存し、MatchFlow が次戦に反映。NovemberBattleGroundTests も100→73→73を期待。SpecialCardEffectPolicy と SpecialCardCatalog は既に15点。過去ログの AnyOf エラーは現行での再現未確認。
+4. Assets/Scripts/Gameplay/BattleGround/BattleGroundRunState.cs に次戦準備処理を設け、BattleGroundFlow.SelectNextOpponent で結果画面終了後、PlayerLife を MaxLife にする。対戦中・勝利直後の結果値やCPUの100＋連勝数×15、再抽選、キャンセル判定は維持。
+5. Assets/Prefabs/UI/Components/{player,cpu}_special_card_area.prefab の SpecialCardArea → AuthoringSlots → Slot_NN（RectTransform、UiCardSlot）→ 既存Cardを使用。プレイヤー5枠は(-4,4)～(0,0)、CPU4枠は(-3,3)～(0,0)。少数時に先頭から割り当てると最前面が原点に届かない。
+6. 保存値、配列順、Scene、イベント、Prefab構成は変更しない。実機相当でずれを再現した場合、BGに限り Assets/Scripts/UI/Cards/SpecialCardArea.cs の時間指定・速度指定・即時配置で末尾から表示枚数分を使用する。切替演出も同じ対応に揃える。枠不足時は既存計算を維持。
+7. 先に Assets/Tests/Editor/NovemberBattleGroundTests.cs の連戦期待値と少数枚の位置テストを整備し、次戦処理、位置の順に修正。戻す場合は該当コードとテストの差分のみ戻す。セーブ移行なし。
+8. EditModeで残点73→次戦100→次々戦100、CPU100→115→130、同一対戦の局間残点維持、勝利直後の残点保持、既存 Curse_SubtractsFifteenFromOpponentWithZeroFloor を確認。PlayModeで両Scene、1280×720と1920×1080、1枚～全枠、回転・使用・再配布後の位置と入力、Consoleを確認。
+9. 位置ずれの原因は仮説。別原因や保存値変更を要する場合は再設計。降参画像・次の対戦ボタン制作は原本の黒字で対象外。
+10. 実装・Unity検証は承認待ち。上記は静的調査。
+11. 2026-12-20 改訂5を提案。改訂4までの記録は維持。

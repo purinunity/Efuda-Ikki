@@ -193,3 +193,42 @@ Unity 2022.3.62f2 の PlayMode で以下を確認した。
 2026-12-13　改訂4を取り下げ、改訂5を承認・実装。UIImages に後から画像を登録できる動作を検証した。
 
 2026-12-13　改訂6を承認・実装し、描画単位の確認と両 Scene の回帰検証を完了。
+
+## 1201修正ポイント・改訂7（In Review）
+
+### 1. 基本情報と承認
+
+Codex、2026-12-20 JST、未承認。Unity 2022.3.62f2、Localization 1.5.13、Windows。12月17日版原本の赤字8件中、BG設計改訂5を除く5件。改訂6までの記録は維持する。
+
+### 2. 目的と受け入れ条件
+
+クリア済みの相手9人の通常・ホバー画像、勝敗背景、「特殊札なし」を選択言語で表示する。提供済みの仮タイトルとCPU敗北絵を使用する。特殊札選択の異常は再現条件を調査する。翻訳素材の制作や他の画像の差し替えは含めない。
+
+### 3. 現状調査
+
+9e56c21 の Assets/Localization/UIImages は ja、en、ko、zh-Hans に CPU1～9_win と各 _hover、result_win、result_lose、no_special の21キー×4言語分のGUID文字列がある。表示の正しさは未検証。StageSelect は stage_*_cleared 系を参照し、MatchResultPanel は既に result_win/lose を使う。仮画像10枚のGUIDは既存資産に参照なし。過去ログのコンパイルエラーは現行版で未確認。
+
+### 4. 技術設計
+
+- キャラの Level でキーを対応付ける。日本語画像名は順に1、6、2、8、3、7、4、9、5なのでファイル名順で割り当てない。既存 LocalizeSprite の読込待ち・解除・元画像への復帰を使う。勝敗背景は表示検証のみ。
+- Assets/Scripts/UI/Overlays/MatchResultPanel.cs でプレイヤー勝利時に level 1～9 のCPU敗北絵を表示。範囲外・未設定・プレイヤー敗北時は従来のCPU立ち絵を使う。通常対戦・BG共通。開始時や対戦中の立ち絵は維持。
+- 特殊札選択の上限4枚、解除、戻る、再入場、連打、説明表示を確認。再現時は原因と修正案を追記して再承認を受ける。
+
+### 5〜6. Prefab構成とInspector変更
+
+Assets/ 以下。Unity Editorで次の項目だけを変更する。階層、RectTransform、既存イベント、Scene Override、共有カードデータ、テーブルは維持。新しい動的生成なし。
+
+| 対象 | 現在値 → 提案値 |
+| --- | --- |
+| Prefabs/UI/Menu/StageSelect.prefab の各キャラボタン（Image、Button、LocalizeSprite） | sourceMappings の stage_{id}_cleared と同 _hover → CPU{Level}_win と同 _hover。bartender、host、cotton_candy、boy、gold_bob、intellectual、black_long、bandman、game_master 順に1～9。対象18件のキーのみ |
+| Prefabs/Cards/Card.prefab の Card（Image） | LocalizeSprite 未設定 → 同じImageに追加。sourceMappings に sp_no_use.Image（e9b28186bb99fdd40a374d27839af953）とBGの noSpecialCard（bd2650d91f2aed4458b6993308799d77）を各 no_special へ登録。通常・ホバー固定キーなし、setNativeSize=false。その他の札は元画像を使う |
+| Prefabs/UI/Menu/Title.prefab の Title → TitleButton → Text (TMP) | ルートImageのみ Spriteなし→Sprite/production/title&cpu_lose/タイトル.png、黒→白、Sliced→Simple、preserveAspect 0→1。子のクリック領域とlatestの空文字Overrideを維持 |
+| Data/UI/MatchResultVisualAssets.asset と Scripts/UI/Overlays/MatchResultVisualAssets.cs | 新規の非公開シリアライズ配列 cpuDefeatSprites を未定義→9要素。上記フォルダーのCPU①～⑧、ゲームマスターの順。Prefabs/UI/Game/MatchResult.prefab の CpuCharacter（Image）は既存参照のまま実行時のみ表示を切替 |
+
+### 7〜8. 実装と検証
+
+承認後、画像対応のEditModeテストを Assets/Tests/Editor に追加し、Prefab配線、結果表示、選択画面の確認を順に行う。latest・battleground を1280×720と1920×1080で確認。4言語で初回描画・言語変更・ホバー解除・通常札への再利用・勝敗双方・全CPUの対応を確認。タイトルの比率とクリック遷移、選択画面の表示枚数と確定内容、再入場後の二重入力なしを確認する。Console、Inspector、Missing、資産差分を確認。復旧は該当差分のみ戻す。セーブ移行なし。
+
+### 9〜11. 未決事項・結果・履歴
+
+2026-12-20 改訂7初稿。原本で仮画像作成は完了行と赤字の両方にあり、提供素材を組み込む提案とした。CPU敗北絵の使用先はプレイヤー勝利リザルトと仮定。入力異常の原因は未確定。調査のみで実装・Unity検証は承認待ち。
