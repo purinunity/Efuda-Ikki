@@ -280,3 +280,15 @@ Logs/dec-reviewed.xml の全346件中340件成功。失敗は LatestScenePlayMod
 - 063d1d0 で Unity Editor を使い、既存の Card_14_sp_no_use に LocalizeSprite と2件の参照を移した。汎用 Card.prefab はマージ直後の 9e56c21 と一致。両Scene、他札の参照、設定値、翻訳テーブルは変更していない。
 - DecemberRevisionTests と BattleGroundSceneTests で通常対戦、BG初戦、BG勝利後の次戦の表示中の札を取得。各場面で en、ko、zh-Hans、ja の順に切り替え、Image.sprite と overrideSprite が no_special の該当画像と一致し、他の手持ち特殊札は元の絵を維持することを確認した。英語では非表示時に元の絵へ戻り、再表示時に訳画像へ復帰することも確認した。
 - Unity 2022.3.62f2 で関連9件成功（Logs/dec9-target.xml）。全346件中340件成功、6件失敗、スキップなし（Logs/dec9-full.xml）。失敗6件は修正前の Logs/dec-before.xml とテスト名・エラー内容が一致。今回の追加失敗なし。上記の既存6件は未解決。検証はEditor内で実施し、配布ビルド・実機確認は未実施。
+
+### 1201依頼のプレイ確認（2026-12-20 JST）
+
+- Unity Editor の Play Mode で[仮タイトル](evidence/1201-play/title.png)から一騎を選択。進行データはメモリ内で全解放し、英語・韓国語・簡体字中国語・日本語の順で、[クリア済み9人](evidence/1201-play/stagesen.png)の通常時とポインター進入時の画像を UIImages と照合した。言語の切替には SelectedLocale を使用。設定画面での保存は検証していない。
+- CPU①を選択し、先頭の副札5の選択・解除、4枚選択、5枚目の追加拒否、戻る、同じ相手を再選択して同じ操作を実施。各操作で選択状態・枚数データ・対戦用リストが一致。[再入場後の4枠](evidence/1201-play/selection2.png)にある副札10・副札15・呪札・倍札が初局に揃い、呪札を選んで公開できた。
+- 一騎・BG の公開前の「特殊札なし」と BG 敗北背景は4言語すべてでテーブルと一致。ただし[英語の BG 敗北画面](evidence/1201-play/bg-loss-en.png)では最高得点時の札を表示する別枠の「特殊札なし」が日本語のまま。対戦中の札とリザルト内の縮小表示は区別して記録した。
+
+### 勝敗画面の確認（2026-12-20 JST）
+
+- [一騎は10局目に0対5で敗北](evidence/1201-play/bg-win-ikki-loss.txt)。[再戦では3局目に90対0で勝利](evidence/1201-play/ikki-win.txt)。[一騎のCPU①](evidence/1201-play/ikki-win-en.png)と[BGのCPU②](evidence/1201-play/bg-win-en.png)で仮敗北画像が変わった。横長の白い仮素材の文字は小さい。他の7人への勝利は今回の実プレイでは未確認。
+- 検証中に演出送りがタイムアウトしたため、検証用のキー入力タイミングを変更して再実行した。両モードの勝敗背景を4言語で照合。切替直後は画像参照が合っていても背景がまだ描画されない場合があり、再試験で描画用メッシュの生成も確認した（Logs/play1201-7.xml の2件成功）。[日本語のBG敗北](evidence/1201-play/bg-loss-ja.png)・[一騎勝利](evidence/1201-play/ikki-win-ja.png)とも読み込み後は表示された。[一騎の対戦中の英語表示](evidence/1201-play/no_specialen.png)も記録した。
+- 操作条件は [BGのプレイ記録](battleground-spec-alignment.md)と同じ。検証用コードは撤去し、ゲーム本体・Prefab・Inspector への変更は残していない。

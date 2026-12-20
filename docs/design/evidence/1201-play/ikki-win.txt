@@ -1,0 +1,68 @@
+QA translated stages en
+QA translated stages ko
+QA translated stages zh-Hans
+QA translated stages ja
+QA visit 1 sp_bonus5,sp_bonus10,sp_aiko,sp_seal,sp_sunny,sp_rain,sp_bonus15,sp_festival,sp_swap,sp_curse,sp_bet,sp_double_score
+QA select sp_bonus5 sp_bonus5
+QA select sp_bonus5
+QA select sp_bonus10 sp_bonus10
+QA select sp_bonus15 sp_bonus10,sp_bonus15
+QA select sp_curse sp_bonus10,sp_bonus15,sp_curse
+QA select sp_double_score sp_bonus10,sp_bonus15,sp_curse,sp_double_score
+QA select sp_bonus5 sp_bonus10,sp_bonus15,sp_curse,sp_double_score
+QA visit 2 sp_bonus5,sp_bonus10,sp_aiko,sp_seal,sp_sunny,sp_rain,sp_bonus15,sp_festival,sp_swap,sp_curse,sp_bet,sp_double_score
+QA select sp_bonus5 sp_bonus5
+QA select sp_bonus5
+QA select sp_bonus10 sp_bonus10
+QA select sp_bonus15 sp_bonus10,sp_bonus15
+QA select sp_curse sp_bonus10,sp_bonus15,sp_curse
+QA select sp_double_score sp_bonus10,sp_bonus15,sp_curse,sp_double_score
+QA select sp_bonus5 sp_bonus10,sp_bonus15,sp_curse,sp_double_score
+QA bg=False match=1 round=1 life=100/40 stack=sp_bonus10,sp_bonus15,sp_curse,sp_double_score,sp_no_use
+QA exchange 1 cards 3
+QA exchange 2 cards 3
+QA translated no_special en
+QA translated no_special ko
+QA translated no_special zh-Hans
+QA translated no_special ja
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_curse
+Player 0 hand: Hikari -> 光 (30)
+Player 1 hand: Sanju -> 光 (15)
+Player 1: Sunny raised the hand by one rank.
+Player 0: Curse reduced the opponent by 15.
+Winner is Player 0. Damage: 15
+Player 0 life: 100
+Player 1 life: 25
+QA bg=False match=1 round=2 life=100/25 stack=sp_double_score,sp_bonus10,sp_bonus15,sp_curse,sp_no_use
+QA exchange 3 cards 2
+QA exchange 4 cards 2
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_double_score
+Player 0 hand: Miezu -> 不見 (0)
+Player 1 hand: Niso -> 二双 (10)
+Player 1: Seal disabled every later special card.
+Player 0: 倍札 was sealed.
+Winner is Player 1. Damage: 10
+Player 0 life: 90
+Player 1 life: 25
+QA bg=False match=1 round=3 life=90/25 stack=sp_bonus10,sp_bonus15,sp_curse,sp_double_score,sp_no_use
+QA exchange 5 cards 2
+QA exchange 6 cards 1
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_bonus15
+Player 0 hand: Sanju -> 三珠 (35)
+Player 1 hand: Niso -> 二双 (10)
+Player 0: Bonus+15 applied.
+Winner is Player 0. Damage: 25
+Player 0 life: 90
+Player 1 life: 0
+Match ended. Winner: Player 0.
+QA RESULT bg=False match=1 life=90/0 cpu=CPU① (UnityEngine.Sprite)
+QA translated result_win en
+QA translated result_win ko
+QA translated result_win zh-Hans
+QA translated result_win ja
