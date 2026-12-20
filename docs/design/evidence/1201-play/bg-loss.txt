@@ -1,0 +1,186 @@
+QA bg=True match=1 round=1 life=100/100 stack=sp_seal,sp_curse,sp_bonus5,sp_bet,sp_no_use
+QA exchange 1 cards 3
+QA exchange 2 cards 1
+QA translated no_special en
+QA translated no_special ko
+QA translated no_special zh-Hans
+QA translated no_special ja
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_curse
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Niso -> 二双 (15)
+Player 1: Festival changed the hand score by +20.
+Player 0: Curse reduced the opponent by 15.
+Winner is Player 0. Damage: 5
+Player 0 life: 100
+Player 1 life: 95
+QA bg=True match=1 round=2 life=100/95 stack=sp_bonus5,sp_bet,sp_seal,sp_curse,sp_no_use
+QA exchange 3 cards 4
+QA exchange 4 cards 1
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_bonus5
+Player 0 hand: Niso -> 二双 (0)
+Player 1 hand: Sanju -> 三珠 (20)
+Player 0: Bonus+5 applied.
+Player 1: Curse reduced the opponent by 15.
+Winner is Player 1. Damage: 20
+Player 0 life: 80
+Player 1 life: 95
+QA bg=True match=1 round=3 life=80/95 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 5 cards 3
+QA exchange 6 cards 3
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Niso -> 二双 (10)
+Winner is Player 0. Damage: 10
+Player 0 life: 80
+Player 1 life: 85
+QA bg=True match=1 round=4 life=80/85 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 7 cards 4
+QA exchange 8 cards 4
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Niso -> 二双 (10)
+Winner is Player 0. Damage: 10
+Player 0 life: 80
+Player 1 life: 75
+QA bg=True match=1 round=5 life=80/75 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 9 cards 4
+QA exchange 10 cards 3
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Sanju -> 三珠 (20)
+Round ended in a draw.
+QA bg=True match=1 round=6 life=80/75 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 11 cards 5
+QA exchange 12 cards 5
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Isso -> 一双 (5)
+Player 1 hand: Sanju -> 三珠 (20)
+Winner is Player 1. Damage: 15
+Player 0 life: 65
+Player 1 life: 75
+QA bg=True match=1 round=7 life=65/75 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 13 cards 0
+QA exchange 14 cards 0
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Yonju -> 天守 (45)
+Winner is Player 1. Damage: 25
+Player 0 life: 40
+Player 1 life: 75
+QA bg=True match=1 round=8 life=40/75 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 15 cards 3
+QA exchange 16 cards 3
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Isso -> 一双 (5)
+Player 1 hand: Sanju -> 三珠 (20)
+Winner is Player 1. Damage: 15
+Player 0 life: 25
+Player 1 life: 75
+QA bg=True match=1 round=9 life=25/75 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 17 cards 3
+QA exchange 18 cards 3
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Tenshu -> 四珠 (35)
+Player 1 hand: Sanju -> 三珠 (20)
+Winner is Player 0. Damage: 15
+Player 0 life: 25
+Player 1 life: 60
+QA bg=True match=1 round=10 life=25/60 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 19 cards 2
+QA exchange 20 cards 0
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Niso -> 筋 (30)
+Player 1 hand: Suzi -> 二双 (10)
+Player 1: Swap exchanged both roles.
+Winner is Player 0. Damage: 20
+Player 0 life: 25
+Player 1 life: 40
+QA bg=True match=1 round=11 life=25/40 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 21 cards 2
+QA exchange 22 cards 1
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Isso -> 二双 (10)
+Player 1: Sunny raised the hand by one rank.
+Winner is Player 0. Damage: 10
+Player 0 life: 25
+Player 1 life: 30
+QA bg=True match=1 round=12 life=25/30 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 23 cards 3
+QA exchange 24 cards 3
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Niso -> 二双 (10)
+Winner is Player 0. Damage: 10
+Player 0 life: 25
+Player 1 life: 20
+QA bg=True match=1 round=13 life=25/20 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 25 cards 2
+QA exchange 26 cards 2
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Niso -> 二双 (10)
+Player 1 hand: Hikari -> 光 (30)
+Winner is Player 1. Damage: 20
+Player 0 life: 5
+Player 1 life: 20
+QA bg=True match=1 round=14 life=5/20 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 27 cards 1
+QA exchange 28 cards 1
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Niso -> 二双 (10)
+Player 1 hand: Niso -> 二双 (10)
+Round ended in a draw.
+QA bg=True match=1 round=15 life=5/20 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 29 cards 3
+QA exchange 30 cards 0
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Niso -> 二双 (10)
+Player 1 hand: Niso -> 二双 (10)
+Round ended in a draw.
+QA bg=True match=1 round=16 life=5/20 stack=sp_bet,sp_seal,sp_curse,sp_bonus5,sp_no_use
+QA exchange 31 cards 4
+QA exchange 32 cards 4
+QA stack SpecialP1 count=5 pos=(0.00, 0.00)
+QA stack SpecialP2 count=4 pos=(0.00, 0.00)
+QA reveal sp_no_use
+Player 0 hand: Sanju -> 三珠 (20)
+Player 1 hand: Hikari -> 光 (30)
+Winner is Player 1. Damage: 10
+Player 0 life: 0
+Player 1 life: 20
+Match ended. Winner: Player 1.
+QA RESULT bg=True match=1 life=0/20 cpu=master_bg (UnityEngine.Sprite)
+QA translated result_lose en
+QA translated result_lose ko
+QA translated result_lose zh-Hans
+QA translated result_lose ja

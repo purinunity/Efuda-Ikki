@@ -623,3 +623,9 @@ Unity・Package・対象プラットフォームは第13節と同じ。環境・
 - Logs/dec-repro.xml でプレイヤー1枚時の最前面が(-4,4)となることを再現。SpecialCardArea の3経路でBGの配置先を末尾基準に統一した。DecemberRevisionTests の BattleGroundStackEndsAtOrigin で実シーンの5枚・4枚とプレイヤー1～5枚、CPU1～4枚、切替・使用・再配布を確認。全枠使用時は以前と同じ座標。BGのSceneカメラを1280×720、1920×1080で描画し、両者の札が枠内に収まることを確認。
 - 呪札は既存の15点減点を維持。SpecialCardEffectPolicyTests の Sanju→5、Niso→0 が成功。局間の残点を変更する処理は追加していない。
 - Unity 2022.3.62f2 でコンパイル成功。Logs/dec-reviewed.xml は346件中340件成功。失敗6件はマージ直後9e56c21の別コピーでも再現（Logs/dec-before.xml）。旧画像参照5件とGameplayScreenのRectTransform Override 1件で、今回のBG変更による追加失敗なし。Scene、配置用Prefab、セーブ形式には変更なし。Windows配布ビルドとOS入力による完走は未実施。
+
+### 1201依頼のプレイ確認（2026-12-20 JST）
+
+- Unity 2022.3.62f2 の Play Mode でタイトルから BG を選択し、手札交換、特殊札の切替、公開、勝負演出、リザルトまで進めた。解放済みの進行データはメモリ内に限定。検証用コードで時間を加速し、UI のポインター操作と演出送りのスペース入力を代行した。配札、CPU 行動、持ち点、勝敗の指定はしていない。画面はシーンのカメラで 1280×720 に描画した。OS 入力・配布版は未確認。
+- [16局の記録](evidence/1201-play/bg-loss.txt)（Player 0 が自分）。[初局](evidence/1201-play/revealTrue-1-1.png)は CPU の二双10点に祭札で20点加算、プレイヤーの呪札で15点減算して15点。三珠20点で差の5点を与えた。第2局では逆に自分の二双10点＋副札5点が呪札で0点になった。第3局の開始時は80対95で局間の残点を維持。各局の公開前に自分5枚・相手4枚の最前面の親スロットはともに (0, 0)。[第16局](evidence/1201-play/dealTrue-1-16.png)は5対20から0対20で敗北。
+- 英語表示では[役名 Three Jewels](evidence/1201-play/bg-en.png)が左の枠を超えて持ち点欄と重なった。[敗北画面](evidence/1201-play/bg-loss-en.png)の今回・最高記録とメニューへのボタン、対戦中の降参ボタンは日本語表示。これらは観察事項として記録し、今回の確認では変更していない。
