@@ -166,10 +166,6 @@ MonoBehaviour:
     m_Key: tooltip_festival
     m_Metadata:
       m_Items: []
-  - m_Id: 20452737225097223
-    m_Key: tooltip_swap
-    m_Metadata:
-      m_Items: []
   - m_Id: 20452737225097224
     m_Key: tooltip_curse
     m_Metadata:
@@ -188,6 +184,82 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 20452737229291521
     m_Key: result_lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906303332536320
+    m_Key: CPU1_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906374925111296
+    m_Key: CPU1_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906442478571520
+    m_Key: CPU2_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906444303093760
+    m_Key: CPU2_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906533608214528
+    m_Key: CPU3_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906536066076672
+    m_Key: CPU3_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906615652995072
+    m_Key: CPU4_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906686373154816
+    m_Key: CPU4_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906880783339520
+    m_Key: CPU5_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906910915219456
+    m_Key: CPU5_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906941349089280
+    m_Key: CPU6_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21906943899226112
+    m_Key: CPU6_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21907009565249536
+    m_Key: CPU7_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21907012593537024
+    m_Key: CPU7_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21907078318280704
+    m_Key: CPU8_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21907080977469440
+    m_Key: CPU8_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21907164750303232
+    m_Key: CPU9_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21907166520299520
+    m_Key: CPU9_win_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21915055519584256
+    m_Key: no_special
     m_Metadata:
       m_Items: []
   m_Metadata:
@@ -375,6 +447,120 @@ MonoBehaviour:
           - en
           - ja
           - ko
+        - m_KeyId: 21906303332536320
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906442478571520
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906533608214528
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906615652995072
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906880783339520
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906941349089280
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21907009565249536
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21907078318280704
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21907164750303232
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906374925111296
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906444303093760
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906536066076672
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906686373154816
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906910915219456
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21906943899226112
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21907012593537024
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21907080977469440
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21907166520299520
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 21915055519584256
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ko
+          - ja
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
     - rid: 7055902730108796931
@@ -430,12 +616,6 @@ MonoBehaviour:
           - ko
           - zh-Hans
         - m_KeyId: 20452737225097222
-          m_TableCodes:
-          - ja
-          - en
-          - ko
-          - zh-Hans
-        - m_KeyId: 20452737225097223
           m_TableCodes:
           - ja
           - en
