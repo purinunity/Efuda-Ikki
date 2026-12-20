@@ -307,6 +307,40 @@ public sealed class DecemberRevisionTests
         }
     }
 
+    [UnityTest]
+    public IEnumerator LocalizedHandNamesFitTheHudFrame()
+    {
+        OpenMainScene();
+        yield return new EnterPlayMode();
+        yield return LocalizationSettings.InitializationOperation;
+        var role = Find<PlayerRole>().GetComponent<TMPro.TMP_Text>();
+        var original = role.text;
+        try
+        {
+            foreach (string code in new[] { "ja", "en", "ko", "zh-Hans" })
+            {
+                var locale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == code);
+                var table = LocalizationSettings.StringDatabase.GetTableAsync("Roles", locale);
+                yield return table;
+                foreach (string key in HandRoleCatalog.GetDisplayNames())
+                {
+                    role.text = table.Result.GetEntry(key).GetLocalizedString();
+                    role.ForceMeshUpdate(true);
+                    string context = code + " " + role.text;
+                    Assert.That(role.textInfo.lineCount, Is.EqualTo(1), context);
+                    Assert.That(role.isTextOverflowing, Is.False, context);
+                    // The white panel is narrower than the roof of the role_frame sprite.
+                    float width = role.textBounds.size.x * role.rectTransform.localScale.x;
+                    Assert.That(width, Is.InRange(0.01f, 7f), context);
+                }
+            }
+        }
+        finally
+        {
+            role.text = original;
+        }
+    }
+
     internal static IEnumerator VerifyNoSpecialCard(bool battleGround)
     {
         yield return LocalizationSettings.InitializationOperation;
