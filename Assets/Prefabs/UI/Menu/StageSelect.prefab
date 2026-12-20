@@ -166,9 +166,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: aa0d6396d408301409f7e1e774162288, type: 3}
     key: stage_black_long_locked
   - source: {fileID: 21300000, guid: db7c2cd439cdb5c44995440b96d22440, type: 3}
-    key: stage_black_long_cleared
+    key: CPU7_win
   - source: {fileID: 21300000, guid: 04e86faea63993448a5a962416ddf1b9, type: 3}
-    key: stage_black_long_cleared_hover
+    key: CPU7_win_hover
 --- !u!1 &1961900978428122092
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,9 +335,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: 5a427b2794f796c46af28e356fe25e08, type: 3}
     key: stage_bartender_locked
   - source: {fileID: 21300000, guid: 6110346dfada80a408c67e38bf068890, type: 3}
-    key: stage_bartender_cleared
+    key: CPU1_win
   - source: {fileID: 21300000, guid: 7706ec7f9f88be14ca4d4972a5220b1d, type: 3}
-    key: stage_bartender_cleared_hover
+    key: CPU1_win_hover
 --- !u!1 &2119442200341731271
 GameObject:
   m_ObjectHideFlags: 0
@@ -504,9 +504,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: 3e4805daff0b20c4fa401d04d5d594d1, type: 3}
     key: stage_intellectual_locked
   - source: {fileID: 21300000, guid: d57353c3d18f56d4aae089ea6c90f551, type: 3}
-    key: stage_intellectual_cleared
+    key: CPU6_win
   - source: {fileID: 21300000, guid: b45064b792c944e478a881b7581e421b, type: 3}
-    key: stage_intellectual_cleared_hover
+    key: CPU6_win_hover
 --- !u!1 &2723562132617288284
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,9 +673,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: 799ad9887a01684498ee11098eb05cbc, type: 3}
     key: stage_game_master_locked
   - source: {fileID: 21300000, guid: f73743136a582fb499358bc935ab1674, type: 3}
-    key: stage_game_master_cleared
+    key: CPU9_win
   - source: {fileID: 21300000, guid: e3cc0e3cafc127245a2e57678b2fda07, type: 3}
-    key: stage_game_master_cleared_hover
+    key: CPU9_win_hover
 --- !u!1 &3001258469464609388
 GameObject:
   m_ObjectHideFlags: 0
@@ -1091,9 +1091,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: c7a03b3b94eb8584ab2ee47ffaef28b6, type: 3}
     key: stage_cotton_candy_locked
   - source: {fileID: 21300000, guid: d9ef1fc29b42dd446afdce06b3ef62ba, type: 3}
-    key: stage_cotton_candy_cleared
+    key: CPU3_win
   - source: {fileID: 21300000, guid: 43962b9a804d533459ca124bf023cadd, type: 3}
-    key: stage_cotton_candy_cleared_hover
+    key: CPU3_win_hover
 --- !u!1 &5661611476064658641
 GameObject:
   m_ObjectHideFlags: 0
@@ -1260,9 +1260,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: e91cc4c3045f1754e9c4dc4000fdcc27, type: 3}
     key: stage_boy_locked
   - source: {fileID: 21300000, guid: 063b4eeb1689b7d4abe32c7b86d8429d, type: 3}
-    key: stage_boy_cleared
+    key: CPU4_win
   - source: {fileID: 21300000, guid: 10fe0126489240b41841c44d822b5913, type: 3}
-    key: stage_boy_cleared_hover
+    key: CPU4_win_hover
 --- !u!1 &6174192381668830839
 GameObject:
   m_ObjectHideFlags: 0
@@ -1723,9 +1723,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: 0aa52346a149586418820b8efd76f320, type: 3}
     key: stage_bandman_locked
   - source: {fileID: 21300000, guid: 410d15160192df14aa5d5f4047d7a78e, type: 3}
-    key: stage_bandman_cleared
+    key: CPU8_win
   - source: {fileID: 21300000, guid: e3e7e2f239cfb294799aa11f244b4f41, type: 3}
-    key: stage_bandman_cleared_hover
+    key: CPU8_win_hover
 --- !u!1 &8597750290872679671
 GameObject:
   m_ObjectHideFlags: 0
@@ -1892,9 +1892,9 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: 8bfa66b63dcfc824daf82bcf157a2c63, type: 3}
     key: stage_gold_bob_locked
   - source: {fileID: 21300000, guid: f9b0cfb946ce085458045d6d40eb6cf8, type: 3}
-    key: stage_gold_bob_cleared
+    key: CPU5_win
   - source: {fileID: 21300000, guid: 0eee9d829481fe941a44ce628beaab88, type: 3}
-    key: stage_gold_bob_cleared_hover
+    key: CPU5_win_hover
 --- !u!1 &9129079758415388104
 GameObject:
   m_ObjectHideFlags: 0
@@ -2170,6 +2170,6 @@ MonoBehaviour:
   - source: {fileID: 21300000, guid: c3355f90c3be3c745807a18ce1843337, type: 3}
     key: stage_host_locked
   - source: {fileID: 21300000, guid: b5274cee22abb3945bfbca24d98454a2, type: 3}
-    key: stage_host_cleared
+    key: CPU2_win
   - source: {fileID: 21300000, guid: 8a1af50bfbc338844b006b7f2949fef6, type: 3}
-    key: stage_host_cleared_hover
+    key: CPU2_win_hover

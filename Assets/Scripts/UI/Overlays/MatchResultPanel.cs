@@ -134,7 +134,7 @@ public sealed class MatchResultPanel : MonoBehaviour
             yield break;
         }
 
-        Populate(results, playerWon, buttonLabel, summaryOverride);
+        Populate(cpuLevel, results, playerWon, buttonLabel, summaryOverride);
         gameObject.SetActive(true);
         isWaiting = true;
 
@@ -182,6 +182,7 @@ public sealed class MatchResultPanel : MonoBehaviour
     }
 
     private void Populate(
+        int cpuLevel,
         IReadOnlyList<MatchRoundResult> results,
         bool playerWon,
         string buttonLabel,
@@ -203,7 +204,9 @@ public sealed class MatchResultPanel : MonoBehaviour
         MatchRoundResult playerBest = FindBestResult(results, true);
         MatchRoundResult cpuBest = FindBestResult(results, false);
         SetArtworkSprite(playerCharacterImage, playerCharacterSprite);
-        SetArtworkSprite(cpuCharacterImage, cpuCharacterSprite);
+        SetArtworkSprite(cpuCharacterImage, playerWon
+            ? visualAssets.GetCpuDefeatSprite(cpuLevel, cpuCharacterSprite)
+            : cpuCharacterSprite);
         PopulateCardRow(playerBest, true, playerHandImages, playerCommonImages, playerSpecialImage);
         PopulateCardRow(cpuBest, false, cpuHandImages, cpuCommonImages, cpuSpecialImage);
     }

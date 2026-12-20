@@ -14,4 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   winBackground: {fileID: 21300000, guid: 8906fb7ac4a3dd647b69802313827fec, type: 3}
   loseBackground: {fileID: 21300000, guid: f9684c9f86d1f4b4098d0112f24c6265, type: 3}
-
+  cpuDefeatSprites:
+  - {fileID: 21300000, guid: 30b86b8521506be48975112519698209, type: 3}
+  - {fileID: 21300000, guid: 43b13416e5b80e846bc39f871900c439, type: 3}
+  - {fileID: 21300000, guid: a17282e0a1fe4b447b088d920b7da0bb, type: 3}
+  - {fileID: 21300000, guid: 8eecd2f6b7cec1d4c8ce1158827110d7, type: 3}
+  - {fileID: 21300000, guid: 4d32315124c9a5c4f8eb6a471a6bb5d3, type: 3}
+  - {fileID: 21300000, guid: 98df2431acf566c449df58c94712b7d4, type: 3}
+  - {fileID: 21300000, guid: c25b019d5c004e4449a8206d8d53a3c7, type: 3}
+  - {fileID: 21300000, guid: 4c98a30e54195fa4d9dde1a6020b42ff, type: 3}
+  - {fileID: 21300000, guid: 2f4911fdebb60d04b84b71d66b5e3c44, type: 3}
