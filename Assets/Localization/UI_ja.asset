@@ -44,6 +44,34 @@ MonoBehaviour:
     m_Localized: coin_result_cpu
     m_Metadata:
       m_Items: []
+  - m_Id: 23009675427217408
+    m_Localized: "\u964D\u53C2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160448
+    m_Localized: "\u30D0\u30C8\u30EB\u30B0\u30E9\u30A6\u30F3\u30C9\u3092\u964D\u53C2\u3057\u307E\u3059\u304B\uFF1F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160449
+    m_Localized: "\u964D\u53C2\u3059\u308B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160450
+    m_Localized: "\u623B\u308B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160451
+    m_Localized: "\u30E1\u30CB\u30E5\u30FC\u3078"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160452
+    m_Localized: "\u6B21\u306E\u5BFE\u6226\u3078"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160453
+    m_Localized: "\u4ECA\u56DE {0}\u4EBA\u629C\u304D\u3000\u6700\u9AD8 {1}\u4EBA\u629C\u304D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

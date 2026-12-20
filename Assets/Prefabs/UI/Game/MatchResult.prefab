@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1572508184932097402}
   - component: {fileID: 3706444105730182851}
   - component: {fileID: 5579837790385105522}
+  - component: {fileID: 8546816526182511820}
   m_Layer: 0
   m_Name: CpuSpecial
   m_TagString: Untagged
@@ -75,6 +76,48 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8546816526182511820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57774650894794045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  normal:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: e9b28186bb99fdd40a374d27839af953, type: 3}
+    key: no_special
+  - source: {fileID: 21300000, guid: bd2650d91f2aed4458b6993308799d77, type: 3}
+    key: no_special
 --- !u!1 &851471077457098073
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,6 +429,7 @@ GameObject:
   - component: {fileID: 843841454031286002}
   - component: {fileID: 8589778355940360887}
   - component: {fileID: 5859638362260473325}
+  - component: {fileID: 2693688140937106725}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -509,6 +553,27 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2693688140937106725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715949539497084066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004deb2bdb8667a45aea29be7286e467, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  font:
+    m_TableReference:
+      m_TableCollectionName: Fonts
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: MainFont
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  materials: []
 --- !u!1 &1738103251876308439
 GameObject:
   m_ObjectHideFlags: 0
@@ -1023,6 +1088,7 @@ GameObject:
   - component: {fileID: 9143726675322680624}
   - component: {fileID: 3592278902430101686}
   - component: {fileID: 6889928934610647466}
+  - component: {fileID: 9220038396161359657}
   m_Layer: 0
   m_Name: PlayerSpecial
   m_TagString: Untagged
@@ -1087,6 +1153,48 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9220038396161359657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4046366404923331463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  normal:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  highlighted:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  locked:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  setNativeSize: 0
+  sourceMappings:
+  - source: {fileID: 21300000, guid: e9b28186bb99fdd40a374d27839af953, type: 3}
+    key: no_special
+  - source: {fileID: 21300000, guid: bd2650d91f2aed4458b6993308799d77, type: 3}
+    key: no_special
 --- !u!1 &5633817311390625567
 GameObject:
   m_ObjectHideFlags: 0
@@ -1323,6 +1431,7 @@ GameObject:
   - component: {fileID: 3456368952438317802}
   - component: {fileID: 5654402407158256971}
   - component: {fileID: 8881823080620916664}
+  - component: {fileID: 6295305219709869123}
   m_Layer: 0
   m_Name: CpuCharacter
   m_TagString: Untagged
@@ -1387,6 +1496,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6295305219709869123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5881473669451402487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 950792000aba5f94c8ad6bed0e5afc6d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1 &6174462960359131265
 GameObject:
   m_ObjectHideFlags: 0
@@ -1663,6 +1784,7 @@ MonoBehaviour:
   - {fileID: 3994888013126887395}
   playerSpecialImage: {fileID: 6889928934610647466}
   cpuSpecialImage: {fileID: 5579837790385105522}
+  defeatArtZoom: {fileID: 6295305219709869123}
 --- !u!1 &8082582754909337794
 GameObject:
   m_ObjectHideFlags: 0
@@ -1727,6 +1849,7 @@ GameObject:
   - component: {fileID: 9020877777878958990}
   - component: {fileID: 5902278958517388003}
   - component: {fileID: 1638232050551895732}
+  - component: {fileID: 4423075783160234468}
   m_Layer: 0
   m_Name: Summary
   m_TagString: Untagged
@@ -1850,6 +1973,27 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4423075783160234468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8290946506027449803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004deb2bdb8667a45aea29be7286e467, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  font:
+    m_TableReference:
+      m_TableCollectionName: Fonts
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: MainFont
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  materials: []
 --- !u!1 &8389546319947983605
 GameObject:
   m_ObjectHideFlags: 0

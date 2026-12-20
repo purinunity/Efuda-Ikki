@@ -34,6 +34,33 @@ public sealed class DecemberRevisionTests
         Assert.That(assets.GetCpuDefeatSprite(10, title.sprite), Is.SameAs(title.sprite));
     }
 
+    [Test]
+    public void BattleGroundLabelsHaveLocalizedTextAndFonts()
+    {
+        var keys = new List<string>();
+        foreach (var name in new[] { "Gameplay", "SurrenderConfirmation" })
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/UI/Game/{name}.prefab");
+            foreach (var label in prefab.GetComponentsInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>(true))
+            {
+                var key = label.StringReference.TableEntryReference.Key;
+                if (key == null || !key.StartsWith("bg_")) continue;
+                keys.Add(key);
+                Assert.That(label.GetComponent<LocalizeTmpFont>(), Is.Not.Null);
+                Assert.That(label.OnUpdateString.GetPersistentTarget(0), Is.SameAs(label.GetComponent<TMPro.TMP_Text>()));
+                Assert.That(label.OnUpdateString.GetPersistentMethodName(0), Is.EqualTo("set_text"));
+            }
+        }
+        Assert.That(keys, Is.EquivalentTo(new[] { "bg_surrender", "bg_question", "bg_confirm", "bg_cancel" }));
+        foreach (string code in new[] { "ja", "en", "ko", "zh-Hans" })
+        {
+            var table = AssetDatabase.LoadAssetAtPath<UnityEngine.Localization.Tables.StringTable>(
+                $"Assets/Localization/UI_{code}.asset");
+            foreach (var key in keys)
+                Assert.That(table.GetEntry(key)?.LocalizedValue, Is.Not.Null.And.Not.Empty, code + key);
+        }
+    }
+
     private static T Find<T>() where T : Component => Object.FindObjectOfType<T>(true);
 
     private const string OriginalScene = "EfudaIkki.DecemberTests.Scene";
@@ -204,6 +231,12 @@ public sealed class DecemberRevisionTests
         float deadline = Time.realtimeSinceStartup + 10;
         while (LanguageManager.RestoringSavedLanguage && Time.realtimeSinceStartup < deadline) yield return null;
         Assert.That(LanguageManager.RestoringSavedLanguage, Is.False);
+        var playerSpecial = (Image)fields.FindProperty("playerSpecialImage").objectReferenceValue;
+        var cpuSpecial = (Image)fields.FindProperty("cpuSpecialImage").objectReferenceValue;
+        var summary = (TMPro.TMP_Text)fields.FindProperty("summaryText").objectReferenceValue;
+        var action = (TMPro.TMP_Text)fields.FindProperty("continueButtonText").objectReferenceValue;
+        var normalNone = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprite/production/cards/special/no_special_card.png");
+        var bgNone = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprite/production/battle_ground/cards/special/no_special_card.png");
         var originalAspect = cpu.preserveAspect;
         var originalLocale = LocalizationSettings.SelectedLocale;
         try
@@ -236,11 +269,31 @@ public sealed class DecemberRevisionTests
                 }
                 foreach (bool won in new[] {true, false})
                 {
-                    var show = result.Show(4, null, won, "OK");
+                    var round = new MatchRoundResult(1, 0, 10, 100, 100, 10, 0,
+                        playerSpecialCardSprite: won ? normalNone : bgNone,
+                        cpuSpecialCardSprite: won ? bgNone : normalNone);
+                    var show = result.Show(4, new[] { round }, won, null, streak: (2, 17));
                     Assert.That(show.MoveNext(), Is.True);
                     yield return WaitForSprite(background, Expected(won ? "result_win" : "result_lose"), code);
                     Assert.That(cpu.sprite, Is.SameAs(won ? assets.GetCpuDefeatSprite(4, null) : assets.loseBackground));
                     Assert.That(cpu.preserveAspect, Is.EqualTo(won || originalAspect));
+                    Canvas.ForceUpdateCanvases();
+                    var uv = cpu.canvasRenderer.GetMesh().uv;
+                    Assert.That(uv.Max(v => v.x) - uv.Min(v => v.x),
+                        Is.EqualTo(won ? 1f / 3.5f : 1f).Within(0.001f), code);
+                    yield return WaitForSprite(playerSpecial, Expected("no_special"), code);
+                    yield return WaitForSprite(cpuSpecial, Expected("no_special"), code);
+                    var ui = LocalizationSettings.StringDatabase.GetTableAsync("UI", locale);
+                    yield return ui;
+                    var label = ui.Result.GetEntry(won ? "bg_next" : "bg_menu").LocalizedValue;
+                    var record = ui.Result.GetEntry("bg_summary").GetLocalizedString(2, 17);
+                    float until = Time.realtimeSinceStartup + 5;
+                    while (Time.realtimeSinceStartup < until && (summary.text != record || action.text != label))
+                        yield return null;
+                    Assert.That(action.text, Is.EqualTo(label), code);
+                    Assert.That(summary.text, Is.EqualTo(record).And.Contains("17"), code);
+                    LocalizeSprite.SetSource(cpuSpecial, assets.loseBackground);
+                    Assert.That(cpuSpecial.overrideSprite, Is.SameAs(assets.loseBackground));
                     result.CancelDisplay();
                     Assert.That(cpu.preserveAspect, Is.EqualTo(originalAspect));
                     Assert.That(show.MoveNext(), Is.False);

@@ -145,8 +145,7 @@ public sealed class GameSessionFlow
                     if (battleGround != null) progress.RecordBattleGroundStreak(mode.CurrentWinStreak);
                     Debug.Log($"Mode ended. Winner: Player {winner}.");
                     yield return presentation.ShowResult(mode.CurrentLevel, match.Results, false,
-                        battleGround != null ? "メニューへ" : "キャラクター選択へ",
-                        battleGround != null ? BattleGroundSummary() : string.Empty);
+                        BattleGroundStreak());
                     if (!IsCurrent(version)) yield break;
                     break;
                 }
@@ -156,7 +155,7 @@ public sealed class GameSessionFlow
                     int unlocked = progress.RecordIkkiVictory(mode.CurrentLevel);
                     Debug.Log($"Ikki progress saved. Highest unlocked CPU level: {unlocked}.");
                     yield return presentation.ShowResult(mode.CurrentLevel, match.Results, true,
-                        "キャラクター選択へ", string.Empty);
+                        null);
                     if (!IsCurrent(version)) yield break;
                     break;
                 }
@@ -168,7 +167,7 @@ public sealed class GameSessionFlow
                 int best = progress.RecordBattleGroundStreak(mode.CurrentWinStreak);
                 Debug.Log($"Battle Ground streak: {mode.CurrentWinStreak}. Best: {best}.");
                 yield return presentation.ShowResult(mode.CurrentLevel, match.Results, true,
-                    "次の対戦へ", BattleGroundSummary());
+                    BattleGroundStreak());
                 if (!IsCurrent(version)) yield break;
                 battleGround.SelectNextOpponent(mode);
                 Debug.Log($"Battle Ground selected random CPU level {mode.CurrentLevel}.");
@@ -190,8 +189,8 @@ public sealed class GameSessionFlow
         }
     }
 
-    private string BattleGroundSummary() =>
-        $"今回 {battleGround.Run.WinStreak}人抜き　最高 {progress.BestBattleGroundStreak}人抜き";
+    private (int current, int best)? BattleGroundStreak() =>
+        battleGround == null ? null : (battleGround.Run.WinStreak, progress.BestBattleGroundStreak);
 
     private static BattleGroundVisualTheme CreateTheme(Cards normal, Cards playerSpecial,
         Cards cpuSpecial, UIManager ui, CharacterManager characters)

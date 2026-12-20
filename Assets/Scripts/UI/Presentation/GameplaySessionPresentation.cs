@@ -72,14 +72,14 @@ public sealed class GameplaySessionPresentation : ISessionPresentation
     }
 
     public IEnumerator ShowResult(int level, IReadOnlyList<MatchRoundResult> results,
-        bool playerWon, string buttonLabel, string summary)
+        bool playerWon, (int current, int best)? streak)
     {
         resultPanel = references != null ? references.MatchResultPanel : initialResult;
         resultChanged?.Invoke(resultPanel);
         if (resultPanel == null) yield break;
         resultPanel.SetCharacterSprites(characters != null ? characters.GetPlayerSprite() : null,
             characters != null ? characters.GetCpuSprite() : null);
-        yield return resultPanel.Show(level, results, playerWon, buttonLabel, summary);
+        yield return resultPanel.Show(level, results, playerWon, streak.HasValue ? null : "キャラクター選択へ", streak: streak);
     }
 
     public IEnumerator ChooseReward(BattleGroundRunState run, bool canChooseCard,

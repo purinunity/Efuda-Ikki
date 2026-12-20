@@ -437,7 +437,7 @@ public sealed class SessionBoundaryTests
         public IEnumerator Showdown(SpecialCardResolver.ShowdownResult result)
         { ShowdownCount++; LastShowdown = result; LastWait = "Showdown"; yield return null; }
         public IEnumerator ShowResult(int level, IReadOnlyList<MatchRoundResult> results,
-            bool playerWon, string buttonLabel, string summary) { yield return null; }
+            bool playerWon, (int current, int best)? streak) { yield return null; }
         public IEnumerator ChooseReward(BattleGroundRunState run, bool canChooseCard,
             Action<BattleGroundRewardPanel.Choice> selected)
         {

@@ -94,6 +94,9 @@ public sealed class MatchResultPanel : MonoBehaviour
     [SerializeField] private Image playerSpecialImage;
     [SerializeField] private Image cpuSpecialImage;
 
+    [SerializeField] private DefeatArtZoom defeatArtZoom;
+    private LocalizedString streakLabel;
+    private LocalizedString actionLabel;
     private Button subscribedContinueButton;
     private Sprite playerCharacterSprite;
     private Sprite cpuCharacterSprite;
@@ -114,6 +117,7 @@ public sealed class MatchResultPanel : MonoBehaviour
         if (originalCpuAspect.HasValue && cpuCharacterImage != null)
             cpuCharacterImage.preserveAspect = originalCpuAspect.Value;
         originalCpuAspect = null;
+        defeatArtZoom?.SetZoom(1f);
         isWaiting = false;
     }
 
@@ -130,7 +134,8 @@ public sealed class MatchResultPanel : MonoBehaviour
         IReadOnlyList<MatchRoundResult> results,
         bool playerWon,
         string buttonLabel,
-        string summaryOverride = null)
+        string summaryOverride = null,
+        (int current, int best)? streak = null)
     {
         Initialize();
         if (!initialized)
@@ -139,6 +144,8 @@ public sealed class MatchResultPanel : MonoBehaviour
         }
 
         Populate(cpuLevel, results, playerWon, buttonLabel, summaryOverride);
+        if (streak.HasValue)
+            ShowBattleGroundLabels(playerWon, streak.Value.current, streak.Value.best);
         gameObject.SetActive(true);
         isWaiting = true;
 
@@ -213,6 +220,7 @@ public sealed class MatchResultPanel : MonoBehaviour
         originalCpuAspect ??= cpuCharacterImage.preserveAspect;
         cpuCharacterImage.preserveAspect = defeat != null || originalCpuAspect.Value;
         SetArtworkSprite(cpuCharacterImage, defeat != null ? defeat : cpuCharacterSprite);
+        defeatArtZoom?.SetZoom(defeat == null ? 1f : cpuLevel == 9 ? 2f : 3.5f);
         PopulateCardRow(playerBest, true, playerHandImages, playerCommonImages, playerSpecialImage);
         PopulateCardRow(cpuBest, false, cpuHandImages, cpuCommonImages, cpuSpecialImage);
     }
@@ -244,8 +252,25 @@ public sealed class MatchResultPanel : MonoBehaviour
             buttonPresentation = LocalizeSprite.Present(image, selectCpu, selectCpuHover);
     }
 
+    private void ShowBattleGroundLabels(bool won, int current, int best)
+    {
+        summaryText.gameObject.SetActive(true);
+        SetSummary($"今回 {current}人抜き　最高 {best}人抜き");
+        SetAction(won ? "次の対戦へ" : "メニューへ");
+        streakLabel = new LocalizedString("UI", "bg_summary") { Arguments = new object[] { current, best } };
+        actionLabel = new LocalizedString("UI", won ? "bg_next" : "bg_menu");
+        streakLabel.StringChanged += SetSummary;
+        actionLabel.StringChanged += SetAction;
+    }
+
+    private void SetSummary(string value) => summaryText.text = value;
+    private void SetAction(string value) => continueButtonText.text = value;
+
     private void StopLocalization()
     {
+        if (streakLabel != null) streakLabel.StringChanged -= SetSummary;
+        if (actionLabel != null) actionLabel.StringChanged -= SetAction;
+        streakLabel = actionLabel = null;
         if (backgroundPresentation != null) backgroundPresentation.EndPresentation();
         if (buttonPresentation != null) buttonPresentation.EndPresentation();
         backgroundPresentation = buttonPresentation = null;

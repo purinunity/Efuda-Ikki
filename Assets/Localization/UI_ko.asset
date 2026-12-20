@@ -44,6 +44,34 @@ MonoBehaviour:
     m_Localized: "CPU\uAC00 \uC120"
     m_Metadata:
       m_Items: []
+  - m_Id: 23009675427217408
+    m_Localized: "\uD56D\uBCF5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160448
+    m_Localized: "\uBC30\uD2C0\uADF8\uB77C\uC6B4\uB4DC\uC5D0\uC11C \uD56D\uBCF5\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160449
+    m_Localized: "\uD56D\uBCF5\uD558\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160450
+    m_Localized: "\uB3CC\uC544\uAC00\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160451
+    m_Localized: "\uBA54\uB274\uB85C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160452
+    m_Localized: "\uB2E4\uC74C \uB300\uC804"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160453
+    m_Localized: "\uC774\uBC88 {0}\uC2B9   \uCD5C\uACE0 {1}\uC2B9"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

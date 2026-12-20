@@ -44,6 +44,34 @@ MonoBehaviour:
     m_Localized: coin_result_cpu
     m_Metadata:
       m_Items: []
+  - m_Id: 23009675427217408
+    m_Localized: "\u6295\u964D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160448
+    m_Localized: "\u786E\u5B9A\u8981\u5728\u6218\u573A\u6A21\u5F0F\u4E2D\u6295\u964D\u5417\uFF1F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160449
+    m_Localized: "\u786E\u8BA4\u6295\u964D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160450
+    m_Localized: "\u8FD4\u56DE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160451
+    m_Localized: "\u8FD4\u56DE\u83DC\u5355"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160452
+    m_Localized: "\u4E0B\u4E00\u573A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23009675469160453
+    m_Localized: "\u672C\u6B21 {0} \u80DC\u3000\u6700\u4F73 {1} \u80DC"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

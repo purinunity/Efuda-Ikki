@@ -80,8 +80,8 @@ public sealed class NovemberBattleGroundTests
         Assert.That(match.PlayerLife,Is.EqualTo(new[]{100,100,100}));
         Assert.That(progress.Saves,Is.EqualTo(new[]{1,2,2}));
         Assert.That(views.Rewards,Is.Zero);
-        Assert.That(views.Buttons,Is.EqualTo(new[]{"次の対戦へ","次の対戦へ","メニューへ"}));
-        Assert.That(views.Summaries.Last(),Does.Contain("2人抜き"));
+        Assert.That(views.Wins, Is.EqualTo(new[] {true, true, false}));
+        Assert.That(views.Streaks.Last(), Is.EqualTo((2, 2)));
         Assert.That(session.IsRunning,Is.False);
     }
 
@@ -165,15 +165,21 @@ public sealed class NovemberBattleGroundTests
     }
     private sealed class RecordingViews:ISessionPresentation
     {
-        public readonly List<string> Buttons=new List<string>(),Summaries=new List<string>();
+        public readonly List<bool> Wins = new List<bool>();
+        public readonly List<(int current, int best)> Streaks = new List<(int, int)>();
         public int Rewards;
         public bool HandRevealConfirmed=>true;
         public bool HasRewardPanel=>true;
         public IEnumerator CoinToss(int parent){yield break;}
         public IEnumerator HandReveal(){yield break;}
         public IEnumerator Showdown(SpecialCardResolver.ShowdownResult result){yield break;}
-        public IEnumerator ShowResult(int level,IReadOnlyList<MatchRoundResult> results,bool won,string button,string summary)
-        {Buttons.Add(button);Summaries.Add(summary);yield return null;}
+        public IEnumerator ShowResult(int level, IReadOnlyList<MatchRoundResult> results, bool won,
+            (int current, int best)? streak)
+        {
+            Wins.Add(won);
+            Streaks.Add(streak.Value);
+            yield return null;
+        }
         public IEnumerator ChooseReward(BattleGroundRunState run,bool canChoose,Action<BattleGroundRewardPanel.Choice> selected)
         {Rewards++;yield break;}
         public IEnumerator RevealReward(CardData card){yield break;}

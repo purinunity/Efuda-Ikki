@@ -11,7 +11,7 @@ public interface ISessionPresentation
     IEnumerator HandReveal();
     IEnumerator Showdown(SpecialCardResolver.ShowdownResult result);
     IEnumerator ShowResult(int level, IReadOnlyList<MatchRoundResult> results,
-        bool playerWon, string buttonLabel, string summary);
+        bool playerWon, (int current, int best)? streak);
     IEnumerator ChooseReward(BattleGroundRunState run, bool canChooseCard,
         Action<BattleGroundRewardPanel.Choice> selected);
     IEnumerator RevealReward(CardData card);
