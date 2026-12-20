@@ -271,15 +271,16 @@ public class SpecialCardArea : CardArea
         if (areaRect == null || cardsInArea == null || cardsInArea.Count == 0) return;
 
         int visibleCount = cardsInArea.Count;
+        int firstSlot = FirstStackSlot(visibleCount);
         for (int idx = 0; idx < visibleCount; idx++)
         {
             var card = cardsInArea[idx];
             if (card == null) continue;
             card.UseSelectedYOffset = false;
 
-            if (HasEnoughAuthoredSlots(visibleCount))
+            if (firstSlot >= 0)
             {
-                BindCardToAuthoredSlot(card, idx);
+                BindCardToAuthoredSlot(card, firstSlot + idx);
             }
             else
             {
@@ -300,15 +301,16 @@ public class SpecialCardArea : CardArea
         if (areaRect == null || cardsInArea == null || cardsInArea.Count == 0) return;
 
         int visibleCount = cardsInArea.Count;
+        int firstSlot = FirstStackSlot(visibleCount);
         for (int idx = 0; idx < visibleCount; idx++)
         {
             var card = cardsInArea[idx];
             if (card == null) continue;
             card.UseSelectedYOffset = false;
 
-            if (HasEnoughAuthoredSlots(visibleCount))
+            if (firstSlot >= 0)
             {
-                BindCardToAuthoredSlot(card, idx);
+                BindCardToAuthoredSlot(card, firstSlot + idx);
             }
             else
             {
@@ -368,6 +370,15 @@ public class SpecialCardArea : CardArea
         }
     }
 
+    private int FirstStackSlot(int count)
+    {
+        if (!HasEnoughAuthoredSlots(count)) return -1;
+        // The last authored slot is centered. Keep the top card there as the stack shrinks.
+        if (GameSceneNavigation.IsBattleGroundScene && HasEnoughAuthoredSlots(LayoutSlots.Count))
+            return LayoutSlots.Count - count;
+        return 0;
+    }
+
     private void ApplyStackTargetsAndSiblingOrder()
     {
         if (areaRect == null || cardsInArea == null)
@@ -375,6 +386,7 @@ public class SpecialCardArea : CardArea
             return;
         }
 
+        int firstSlot = FirstStackSlot(cardsInArea.Count);
         for (int idx = 0; idx < cardsInArea.Count; idx++)
         {
             Card card = cardsInArea[idx];
@@ -384,9 +396,9 @@ public class SpecialCardArea : CardArea
             }
 
             card.UseSelectedYOffset = false;
-            if (HasEnoughAuthoredSlots(cardsInArea.Count))
+            if (firstSlot >= 0)
             {
-                BindCardToAuthoredSlot(card, idx);
+                BindCardToAuthoredSlot(card, firstSlot + idx);
             }
             else
             {

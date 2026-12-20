@@ -208,7 +208,7 @@ public sealed class BattleGroundSceneTests
         yield return WaitFor(() => Object.FindObjectOfType<MatchResultPanel>(true).gameObject.activeInHierarchy);
         ButtonProperty(new SerializedObject(Object.FindObjectOfType<MatchResultPanel>(true)), "continueButton").onClick.Invoke();
         yield return WaitFor(() => manager.gameState.PlayerStates.Count == 2 && manager.gameState.PlayerStates[1].LifePoints == 115);
-        AssertSceneRun(63, 115);
+        AssertSceneRun(100, 115);
         Assert.That(GameProgressStore.BestBattleGroundStreak, Is.EqualTo(1));
         Assert.That(Object.FindObjectOfType<BattleGroundRewardPanel>(true).gameObject.activeInHierarchy, Is.False);
         yield return null;
