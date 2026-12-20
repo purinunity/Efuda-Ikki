@@ -215,6 +215,7 @@ public sealed class BattleGroundSceneTests
         presentationMonitor.AssertHealthy();
         Assert.That(presentationMonitor.VisibleSamples, Is.GreaterThan(visibleBeforeVictory),
             "The next opponent must also reach a rendered Battle Ground frame.");
+        yield return DecemberRevisionTests.VerifyNoSpecialCard(true);
     }
 
     [UnityTearDown]

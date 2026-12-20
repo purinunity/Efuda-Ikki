@@ -111,6 +111,7 @@ public sealed class DecemberRevisionTests
                 yield return null;
                 Assert.That(Find<GameManager>().gameState.PlayerStates[0].SpecialCards.Select(c => c.CardData),
                     Is.EquivalentTo(expected));
+                yield return VerifyNoSpecialCard(false);
             }
         }
     }
@@ -139,6 +140,7 @@ public sealed class DecemberRevisionTests
         Assert.That(cpu.cardsInArea.Count, Is.EqualTo(4));
         AssertTop(player);
         AssertTop(cpu);
+        yield return VerifyNoSpecialCard(true);
         foreach (string who in new[] {"player", "cpu"})
         {
             var root = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -192,10 +194,6 @@ public sealed class DecemberRevisionTests
         title.ShowStageSelect();
         var buttons = Find<StageSelectPanel>().stageButtons;
         Assert.That(buttons.Length, Is.EqualTo(9));
-        var card = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CardPath)).GetComponent<Card>();
-        var image = card.GetComponent<Image>();
-        var noUse = AssetDatabase.LoadAssetAtPath<CardData>("Assets/Data/Cards/Special/sp_no_use.asset");
-        var theme = AssetDatabase.LoadAssetAtPath<BattleGroundVisualAssets>("Assets/Resources/BattleGroundVisualAssets.asset");
         var assets = AssetDatabase.LoadAssetAtPath<MatchResultVisualAssets>("Assets/Data/UI/MatchResultVisualAssets.asset");
         var result = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
             "Assets/Prefabs/UI/Game/MatchResult.prefab"), buttons[0].GetComponentInParent<Canvas>().rootCanvas.transform).GetComponent<MatchResultPanel>();
@@ -219,14 +217,6 @@ public sealed class DecemberRevisionTests
                 var table = op.Result;
                 Sprite Expected(string key) => AssetDatabase.LoadAssetAtPath<Sprite>(
                     AssetDatabase.GUIDToAssetPath(table.GetEntry(key).Guid));
-                foreach (var source in new[] { noUse.Image, theme.noSpecialCard })
-                {
-                    Assert.That(LocalizeSprite.Owns(image, source), Is.True, AssetDatabase.GetAssetPath(source));
-                    LocalizeSprite.SetSource(image, source);
-                    yield return WaitForSprite(image, Expected("no_special"), code);
-                }
-                LocalizeSprite.SetSource(image, assets.winBackground);
-                Assert.That(image.sprite, Is.SameAs(assets.winBackground));
                 for (int i = 0; i < buttons.Length; i++)
                 {
                     string key = "CPU" + (i + 1) + "_win";
@@ -261,7 +251,56 @@ public sealed class DecemberRevisionTests
         {
             LocalizationSettings.SelectedLocale = originalLocale;
             Object.Destroy(result.gameObject);
-            Object.Destroy(card.gameObject);
+        }
+    }
+
+    internal static IEnumerator VerifyNoSpecialCard(bool battleGround)
+    {
+        yield return LocalizationSettings.InitializationOperation;
+        Assert.That(GameSceneNavigation.IsBattleGroundScene, Is.EqualTo(battleGround));
+        var ui = Find<UIManager>();
+        var stack = ui.player1Special.cardsInArea;
+        var card = stack.Single(c => SpecialCardResolver.IsNoUseSpecialCard(c.CardData));
+        Assert.That(ui.specialCards1.cardList, Does.Contain(card));
+        Assert.That(card.gameObject.activeInHierarchy, Is.True);
+        Assert.That(AssetDatabase.LoadAssetAtPath<GameObject>(CardPath).GetComponent<LocalizeSprite>(), Is.Null);
+        var image = card.GetComponent<Image>();
+        var source = battleGround
+            ? AssetDatabase.LoadAssetAtPath<BattleGroundVisualAssets>("Assets/Resources/BattleGroundVisualAssets.asset").noSpecialCard
+            : card.CardData.Image;
+        Assert.That(LocalizeSprite.GetSource(image), Is.SameAs(source));
+        Assert.That(LocalizeSprite.Owns(image, source), Is.True);
+        var originalLocale = LocalizationSettings.SelectedLocale;
+        try
+        {
+            foreach (string code in new[] {"en", "ko", "zh-Hans", "ja"})
+            {
+                var locale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == code);
+                LocalizationSettings.SelectedLocale = locale;
+                var op = LocalizationSettings.AssetDatabase.GetTableAsync("UIImages", locale);
+                yield return op;
+                var expected = AssetDatabase.LoadAssetAtPath<Sprite>(
+                    AssetDatabase.GUIDToAssetPath(op.Result.GetEntry("no_special").Guid));
+                yield return WaitForSprite(image, expected, code);
+                Assert.That(image.overrideSprite, Is.SameAs(expected), code);
+                foreach (var other in stack.Where(c => c != card))
+                {
+                    Assert.That(other.GetComponent<LocalizeSprite>(), Is.Null);
+                    Assert.That(other.GetComponent<Image>().sprite, Is.SameAs(other.DisplayFaceSprite));
+                }
+                if (code == "en")
+                {
+                    card.gameObject.SetActive(false);
+                    Assert.That(image.sprite, Is.SameAs(source));
+                    card.gameObject.SetActive(true);
+                    yield return WaitForSprite(image, expected, code);
+                }
+            }
+        }
+        finally
+        {
+            card.gameObject.SetActive(true);
+            LocalizationSettings.SelectedLocale = originalLocale;
         }
     }
 

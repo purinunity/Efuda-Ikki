@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: -2881620905972814554}
   - component: {fileID: 5330333707586722881}
   - component: {fileID: 1620026436160108613}
-  - component: {fileID: 8226571059598435295}
   m_Layer: 0
   m_Name: Card
   m_TagString: Untagged
@@ -148,45 +147,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c6c5e6067c6477c8fe7056abd77a7a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8226571059598435295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6147642839866378973}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98c1c6119537ac4459f2f18b7aedf230, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  normal:
-    m_TableReference:
-      m_TableCollectionName:
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-  highlighted:
-    m_TableReference:
-      m_TableCollectionName:
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-  locked:
-    m_TableReference:
-      m_TableCollectionName:
-    m_TableEntryReference:
-      m_KeyId: 0
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-  setNativeSize: 0
-  sourceMappings:
-  - source: {fileID: 21300000, guid: e9b28186bb99fdd40a374d27839af953, type: 3}
-    key: no_special
-  - source: {fileID: 21300000, guid: bd2650d91f2aed4458b6993308799d77, type: 3}
-    key: no_special
