@@ -137,6 +137,7 @@ public class LocalizeSprite : MonoBehaviour, IMeshModifier
 
     public static void SetOverride(Image target, Sprite sprite)
     {
+        Debug.Log($"[SetOverride] {target.name} → {(sprite != null ? sprite.name : "null")}", target);
         if (!target.TryGetComponent<LocalizeSprite>(out var view))
         {
             target.overrideSprite = sprite;

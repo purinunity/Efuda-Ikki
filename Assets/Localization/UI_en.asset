@@ -17,7 +17,7 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 1c99eaa030d6d924d8c67b2d3a53a75c, type: 2}
   m_Metadata:
     m_Items:
-    - rid: 1992129717954936842
+    - rid: 7055903053048446978
   m_TableData:
   - m_Id: 1457776119808
     m_Localized: Click to Start
@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Localized: 'Best Streak: {0} Wins'
     m_Metadata:
       m_Items:
-      - rid: 1992129717954936842
+      - rid: 7055903053048446978
   - m_Id: 18338031882358784
     m_Localized: Round {0}
     m_Metadata:
@@ -75,7 +75,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1992129717954936842
+    - rid: 7055903053048446978
       type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_Entries: 

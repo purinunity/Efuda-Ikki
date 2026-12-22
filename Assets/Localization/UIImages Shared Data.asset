@@ -567,12 +567,6 @@ MonoBehaviour:
       type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_Entries:
-        - m_KeyId: 9599199192174592
-          m_TableCodes:
-          - ko
-          - ja
-          - en
-          - zh-Hans
         - m_KeyId: 20452737157988352
           m_TableCodes:
           - ja
@@ -650,6 +644,12 @@ MonoBehaviour:
           - ja
           - en
           - ko
+          - zh-Hans
+        - m_KeyId: 9599199192174592
+          m_TableCodes:
+          - ja
+          - ko
+          - en
           - zh-Hans
         m_TypeString: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null

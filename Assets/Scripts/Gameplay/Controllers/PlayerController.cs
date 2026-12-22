@@ -16,7 +16,7 @@ public class PlayerController : Controller
     public bool IsInputReceivable { get; set; } = false; // 入力受付可能フラグ
     private int maxTrashCountThisTurn = int.MaxValue;
     private bool isFinalTrashTurnThisAct = false;
-    private Sprite decisionButtonNormalSprite;
+    [SerializeField] private Sprite decisionButtonNormalSprite;
     private System.Action<ControllerResponse> pendingCallback;
     private int inputRequestVersion;
 
@@ -193,10 +193,15 @@ public class PlayerController : Controller
 
             decisionButtonImage.color = decisionButtonNormalColor;
         }
-
         if (decisionButton != null)
         {
             decisionButton.interactable = interactable;
+        }
+
+        if (interactable && decisionButtonImage != null)
+        {
+            LocalizeSprite.SetOverride(decisionButtonImage, null);
+            decisionButtonImage.canvasRenderer.SetColor(Color.white); // 残ったモヤ色を消す
         }
     }
 
