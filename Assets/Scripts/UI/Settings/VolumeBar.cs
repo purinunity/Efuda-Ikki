@@ -22,6 +22,15 @@ public class VolumeBar : MonoBehaviour
     {
         minusButton.onClick.AddListener(() => Change(-1));
         plusButton.onClick.AddListener(() => Change(+1));
+        DisableSelection(minusButton);
+        DisableSelection(plusButton);
+    }
+
+    // クリックしたボタンは「選択中」になり、マウスを離してもホバー画像が残る。
+    // Navigation を None にすると選択されなくなり、マウスを乗せている間だけホバー画像になる。
+    static void DisableSelection(Button button)
+    {
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
     }
 
     void OnEnable()

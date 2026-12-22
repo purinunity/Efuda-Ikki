@@ -221,6 +221,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 820b569c5d733894da23ab8d9fdd722b
+    m_Address: option_jp
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8299542f912bb6e4fb1b6f2915534ea3
     m_Address: "\u65E5\u672C\u8A9E_hover"
     m_ReadOnly: 1

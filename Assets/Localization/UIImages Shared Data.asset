@@ -262,6 +262,12 @@ MonoBehaviour:
     m_Key: no_special
     m_Metadata:
       m_Items: []
+  - m_Id: 23851100511293440
+    m_Key: 'option_panel
+
+'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 1992129651983777820
@@ -561,6 +567,12 @@ MonoBehaviour:
           - en
           - ko
           - ja
+        - m_KeyId: 23851100511293440
+          m_TableCodes:
+          - ja
+          - ko
+          - zh-Hans
+          - en
         m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
     - rid: 7055902730108796931

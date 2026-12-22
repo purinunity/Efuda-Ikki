@@ -30,6 +30,7 @@ public static class UiPrefabMigration
             { "GameCanvas/OverlayLayer/BattleGroundRewardPanel", PrefabRoot + "/Game/BattleGroundReward.prefab" },
             { "GameCanvas/OverlayLayer/SurrenderConfirmation", PrefabRoot + "/Game/SurrenderConfirmation.prefab" },
             { "GameCanvas/OverlayLayer/MatchResultPanel", PrefabRoot + "/Game/MatchResult.prefab" },
+            { "GameCanvas/OverlayLayer/EscOptionPanel", PrefabRoot + "/Game/EscOption.prefab" },
             { "TooltipCanvas/SpecialCardTooltip", PrefabRoot + "/Game/SpecialCardTooltip.prefab" }
         };
 
