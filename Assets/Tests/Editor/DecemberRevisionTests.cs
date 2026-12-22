@@ -101,6 +101,7 @@ public sealed class DecemberRevisionTests
         Unlock();
         yield return null;
         var title = Find<TitleUIManager>();
+        title.ShowTitleScreen(); // 言語が未選択の環境では言語選択画面から始まるため
         Assert.That(title.titleScreenPanel.GetComponent<Image>().sprite.name, Is.EqualTo("タイトル"));
         Find<TitleScreenPanel>().titleButton.onClick.Invoke();
         Assert.That(title.modeSelectPanel.gameObject.activeInHierarchy, Is.True);

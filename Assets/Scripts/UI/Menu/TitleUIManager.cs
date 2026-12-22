@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class TitleUIManager : MonoBehaviour
 {
+    public CanvasGroup languageSelectPanel;
     public CanvasGroup titleScreenPanel;
     public CanvasGroup modeSelectPanel;
     public CanvasGroup stageSelectPanel;
@@ -22,6 +23,8 @@ public class TitleUIManager : MonoBehaviour
     private void Start()
     {
         if (GameSceneNavigation.ConsumeMainMenuReturn()) ShowMainMenu();
+        // 初回起動時(言語をまだ選んでいないとき)だけ、タイトルの上に言語選択を重ねて出す
+        else if (languageSelectPanel != null && !LanguageManager.HasChosen) ShowLanguageSelect();
         else ShowTitleScreen();
     }
 
@@ -31,6 +34,7 @@ public class TitleUIManager : MonoBehaviour
     {
         UnbindViewEvents();
         if (menuUiReferences == null) return;
+        if (menuUiReferences.LanguageSelect != null) menuUiReferences.LanguageSelect.Completed += ShowTitleScreen;
         if (menuUiReferences.Title != null) menuUiReferences.Title.ContinueRequested += ShowMainMenu;
         if (menuUiReferences.ModeSelect != null)
         {
@@ -54,6 +58,7 @@ public class TitleUIManager : MonoBehaviour
     private void UnbindViewEvents()
     {
         if (menuUiReferences == null) return;
+        if (menuUiReferences.LanguageSelect != null) menuUiReferences.LanguageSelect.Completed -= ShowTitleScreen;
         if (menuUiReferences.Title != null) menuUiReferences.Title.ContinueRequested -= ShowMainMenu;
         if (menuUiReferences.ModeSelect != null)
         {
@@ -125,11 +130,22 @@ public class TitleUIManager : MonoBehaviour
 
     private void HideAllPanels()
     {
+        SetPanelActive(languageSelectPanel, false);
         SetPanelActive(titleScreenPanel, false);
         SetPanelActive(modeSelectPanel, false);
         SetPanelActive(stageSelectPanel, false);
         SetPanelActive(specialCardSelectPanel, false);
         SetPanelActive(settingsPanel, false);
+    }
+
+    public void ShowLanguageSelect()
+    {
+        rootCoordinator?.ShowMenu();
+        HideAllPanels();
+        SetPanelActive(titleScreenPanel, true);
+        // 言語を選ぶまで、後ろのタイトルは操作させない(ShowTitleScreen で元に戻る)
+        if (titleScreenPanel != null) titleScreenPanel.interactable = false;
+        SetPanelActive(languageSelectPanel, true);
     }
 
     public void ShowTitleScreen()

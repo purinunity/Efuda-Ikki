@@ -30,5 +30,12 @@ public static class ProgressDebugMenu
         GameProgressStore.ResetProgress();
         Debug.Log("[Debug] セーブデータを初期状態に戻しました");
     }
+
+    [MenuItem("EfudaIkki/Debug/言語を未選択に戻す（初回起動の確認用）")]
+    private static void ForgetLanguage()
+    {
+        LanguageManager.ForgetChoice();
+        Debug.Log("[Debug] 言語を未選択に戻しました。次に再生すると言語選択画面が出ます");
+    }
 }
 #endif

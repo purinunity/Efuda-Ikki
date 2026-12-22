@@ -20,7 +20,7 @@ MonoBehaviour:
     - rid: 7055903053048446978
   m_TableData:
   - m_Id: 1457776119808
-    m_Localized: Click to Start
+    m_Localized: <size=200%>Click to Start</size>
     m_Metadata:
       m_Items: []
   - m_Id: 1059651868839936

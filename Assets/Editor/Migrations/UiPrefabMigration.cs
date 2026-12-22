@@ -16,6 +16,7 @@ public static class UiPrefabMigration
     public static readonly IReadOnlyDictionary<string, string> ScreenPrefabs =
         new Dictionary<string, string>
         {
+            { "MenuCanvas/Screens/LanguageSelectScreen/LanguageSelectPanel", PrefabRoot + "/Menu/LanguageSelect.prefab" },
             { "MenuCanvas/Screens/TitleScreen/TitleScreenPanel", PrefabRoot + "/Menu/Title.prefab" },
             { "MenuCanvas/Screens/ModeSelectScreen/ModeSelectPanel", PrefabRoot + "/Menu/ModeSelect.prefab" },
             { "MenuCanvas/Screens/StageSelectScreen/StageSelectPanel", PrefabRoot + "/Menu/StageSelect.prefab" },

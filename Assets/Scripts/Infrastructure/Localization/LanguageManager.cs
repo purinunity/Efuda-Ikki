@@ -43,6 +43,13 @@ public static class LanguageManager
         PlayerPrefs.Save();
     }
 
+    /// <summary>言語を未選択の状態に戻す(次の起動時に言語選択画面が出る。動作確認用)</summary>
+    public static void ForgetChoice()
+    {
+        PlayerPrefs.DeleteKey(Key);
+        PlayerPrefs.Save();
+    }
+
     /// <summary>保存されている言語を適用する(起動時に呼ぶ)</summary>
     public static IEnumerator ApplySaved()
     {
