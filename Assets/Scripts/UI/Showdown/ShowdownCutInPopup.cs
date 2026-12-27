@@ -56,6 +56,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
     [SerializeField] private Button closeButton;
     private Button subscribedCloseButton;
     private bool closeRequested;
+    private bool cancelled;
     private bool initialized;
     private int currentPlayerScore;
     private int currentCpuScore;
@@ -131,6 +132,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
     /// </summary>
     public void CancelDisplay()
     {
+        cancelled = true;
         closeRequested = true;
         HideImmediately();
     }
@@ -217,6 +219,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
 
     private void OnCloseButtonClicked()
     {
+        if (EscOptionPanel.IsBlockingInput) return;
         closeRequested = true;
     }
 

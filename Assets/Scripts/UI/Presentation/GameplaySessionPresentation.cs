@@ -99,6 +99,15 @@ public sealed class GameplaySessionPresentation : ISessionPresentation
         if (handReveal != null) handReveal.CancelDisplay();
     }
 
+    public void InterruptForSurrender()
+    {
+        coinTossGeneration++;
+        if (coinToss != null && coinToss.gameObject.activeSelf) coinToss.CancelDisplay();
+        CancelHandReveal();
+        ShowdownCutInPopup popup = showdown.CurrentPopup;
+        if (popup != null && popup.gameObject.activeSelf) popup.CancelDisplay();
+    }
+
     public void Cancel()
     {
         coinTossGeneration++;

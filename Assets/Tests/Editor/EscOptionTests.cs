@@ -82,5 +82,41 @@ public sealed class EscOptionTests
         yield return new ExitPlayMode();
     }
 
+    [UnityTest]
+    public IEnumerator SurrenderReturnsToTheMenuAtOnceAndAnotherMatchCanStart()
+    {
+        EditorSceneManager.OpenScene(GameSceneNavigation.MainScenePath);
+        yield return new EnterPlayMode();
+        yield return null;
+
+        var panel = Object.FindObjectOfType<EscOptionPanel>(true);
+        var title = Object.FindObjectOfType<TitleUIManager>(true);
+        var roots = Object.FindObjectOfType<UiRootCoordinator>(true);
+        var result = Object.FindObjectOfType<MatchResultPanel>(true);
+        var surrender = (Button)new SerializedObject(panel).FindProperty("surrenderButton").objectReferenceValue;
+        Assert.That(surrender.gameObject.activeSelf, Is.False);
+
+        for (int visit = 0; visit < 2; visit++)
+        {
+            title.SelectStage(0);
+            title.StartGame();
+            yield return null;
+            Assert.That(roots.IsGameplayVisible, Is.True);
+
+            panel.Open();
+            Assert.That(EscOptionPanel.IsBlockingInput, Is.True);
+            Assert.That(surrender.gameObject.activeInHierarchy, Is.True);
+            surrender.onClick.Invoke();
+
+            Assert.That(panel.IsOpen, Is.False);
+            Assert.That(EscOptionPanel.IsBlockingInput, Is.False);
+            Assert.That(roots.IsGameplayVisible, Is.False);
+            Assert.That(title.modeSelectPanel.gameObject.activeInHierarchy, Is.True);
+            Assert.That(result.gameObject.activeInHierarchy, Is.False);
+            yield return null;
+        }
+        yield return new ExitPlayMode();
+    }
+
     private static GameObject Load(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path);
 }

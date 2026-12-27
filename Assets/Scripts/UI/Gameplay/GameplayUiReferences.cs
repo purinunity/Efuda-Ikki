@@ -26,6 +26,7 @@ public sealed class GameplayUiReferences : MonoBehaviour
     [SerializeField] private SpecialCardTooltip specialCardTooltip;
 
     private CanvasGroup battleGroundCanvasGroup;
+    private EscOptionPanel escOptionPanel;
 
     public GameObject GameplayScreen => gameplayScreen;
     public HandRevealPanel HandRevealPanel => handRevealPanel;
@@ -39,6 +40,16 @@ public sealed class GameplayUiReferences : MonoBehaviour
     public GameObject SurrenderConfirmationRoot => surrenderConfirmationRoot;
     public MatchResultPanel MatchResultPanel => matchResultPanel;
     public SpecialCardTooltip SpecialCardTooltip => specialCardTooltip;
+
+    // The panel is authored below this canvas in both scenes, so no scene reference is needed.
+    public EscOptionPanel EscOptionPanel
+    {
+        get
+        {
+            if (escOptionPanel == null) escOptionPanel = GetComponentInChildren<EscOptionPanel>(true);
+            return escOptionPanel;
+        }
+    }
 
     private void Awake()
     {

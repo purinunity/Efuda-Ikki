@@ -81,6 +81,14 @@ public sealed class GameSessionFlow
         return true;
     }
 
+    /// <summary>Drops the running match without a result screen or a progress write.</summary>
+    public void AbandonToMainMenu()
+    {
+        if (!IsRunning) return;
+        Cancel();
+        navigation.ReturnToMainMenuOrStopEditor();
+    }
+
     public void RequestBattleGroundSurrender()
     {
         if (IsRunning && battleGround != null) match.Surrender();

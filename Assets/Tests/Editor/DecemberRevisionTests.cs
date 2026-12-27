@@ -34,31 +34,20 @@ public sealed class DecemberRevisionTests
         Assert.That(assets.GetCpuDefeatSprite(10, title.sprite), Is.SameAs(title.sprite));
     }
 
+    // Battle Ground is still a concept, so its labels stay in Japanese and use no string-table entries.
     [Test]
-    public void BattleGroundLabelsHaveLocalizedTextAndFonts()
+    public void BattleGroundLabelsUseNoStringTableEntries()
     {
-        var keys = new List<string>();
         foreach (var name in new[] { "Gameplay", "SurrenderConfirmation" })
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/UI/Game/{name}.prefab");
-            foreach (var label in prefab.GetComponentsInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>(true))
-            {
-                var key = label.StringReference.TableEntryReference.Key;
-                if (key == null || !key.StartsWith("bg_")) continue;
-                keys.Add(key);
-                Assert.That(label.GetComponent<LocalizeTmpFont>(), Is.Not.Null);
-                Assert.That(label.OnUpdateString.GetPersistentTarget(0), Is.SameAs(label.GetComponent<TMPro.TMP_Text>()));
-                Assert.That(label.OnUpdateString.GetPersistentMethodName(0), Is.EqualTo("set_text"));
-            }
+            var keys = prefab.GetComponentsInChildren<UnityEngine.Localization.Components.LocalizeStringEvent>(true)
+                .Select(label => label.StringReference.TableEntryReference.Key);
+            Assert.That(keys.Where(key => key != null && key.StartsWith("bg_")), Is.Empty, name);
         }
-        Assert.That(keys, Is.EquivalentTo(new[] { "bg_surrender", "bg_question", "bg_confirm", "bg_cancel" }));
-        foreach (string code in new[] { "ja", "en", "ko", "zh-Hans" })
-        {
-            var table = AssetDatabase.LoadAssetAtPath<UnityEngine.Localization.Tables.StringTable>(
-                $"Assets/Localization/UI_{code}.asset");
-            foreach (var key in keys)
-                Assert.That(table.GetEntry(key)?.LocalizedValue, Is.Not.Null.And.Not.Empty, code + key);
-        }
+        var texts = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/UI/Game/SurrenderConfirmation.prefab")
+            .GetComponentsInChildren<TMPro.TMP_Text>(true).Select(text => text.text);
+        Assert.That(texts, Is.EquivalentTo(new[] { "バトルグラウンドを降参しますか？", "降参する", "戻る" }));
     }
 
     private static T Find<T>() where T : Component => Object.FindObjectOfType<T>(true);
@@ -284,15 +273,8 @@ public sealed class DecemberRevisionTests
                         Is.EqualTo(won ? 1f / 3.5f : 1f).Within(0.001f), code);
                     yield return WaitForSprite(playerSpecial, Expected("no_special"), code);
                     yield return WaitForSprite(cpuSpecial, Expected("no_special"), code);
-                    var ui = LocalizationSettings.StringDatabase.GetTableAsync("UI", locale);
-                    yield return ui;
-                    var label = ui.Result.GetEntry(won ? "bg_next" : "bg_menu").LocalizedValue;
-                    var record = ui.Result.GetEntry("bg_summary").GetLocalizedString(2, 17);
-                    float until = Time.realtimeSinceStartup + 5;
-                    while (Time.realtimeSinceStartup < until && (summary.text != record || action.text != label))
-                        yield return null;
-                    Assert.That(action.text, Is.EqualTo(label), code);
-                    Assert.That(summary.text, Is.EqualTo(record).And.Contains("17"), code);
+                    Assert.That(action.text, Is.EqualTo(won ? "次の対戦へ" : "メニューへ"), code);
+                    Assert.That(summary.text, Is.EqualTo("今回 2人抜き　最高 17人抜き"), code);
                     LocalizeSprite.SetSource(cpuSpecial, assets.loseBackground);
                     Assert.That(cpuSpecial.overrideSprite, Is.SameAs(assets.loseBackground));
                     result.CancelDisplay();

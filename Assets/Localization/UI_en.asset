@@ -41,35 +41,67 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19042056021889024
-    m_Localized: coin_result_cpu
+    m_Localized: CPU goes first
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675427217408
-    m_Localized: Surrender
+  - m_Id: 25706848690634752
+    m_Localized: Player's {0}
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160448
-    m_Localized: Surrender this run?
+  - m_Id: 25706848690634753
+    m_Localized: CPU's {0}
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160449
-    m_Localized: Surrender
+  - m_Id: 25706848690634754
+    m_Localized: Fortune 5
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160450
-    m_Localized: Back
+  - m_Id: 25706848690634755
+    m_Localized: Fortune 10
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160451
-    m_Localized: Menu
+  - m_Id: 25706848690634756
+    m_Localized: Fortune 15
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160452
-    m_Localized: Next Match
+  - m_Id: 25706848690634757
+    m_Localized: Tie
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160453
-    m_Localized: 'This run: {0}   Best: {1}'
+  - m_Id: 25706848690634758
+    m_Localized: Seal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634759
+    m_Localized: Sunshine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634760
+    m_Localized: Rain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634761
+    m_Localized: Festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634762
+    m_Localized: Swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634763
+    m_Localized: Curse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634764
+    m_Localized: Gamble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634765
+    m_Localized: Double
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634766
+    m_Localized: Oni
     m_Metadata:
       m_Items: []
   references:

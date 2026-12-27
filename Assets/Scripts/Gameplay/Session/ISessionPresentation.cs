@@ -16,5 +16,7 @@ public interface ISessionPresentation
         Action<BattleGroundRewardPanel.Choice> selected);
     IEnumerator RevealReward(CardData card);
     void CancelHandReveal();
+    /// <summary>Ends any coin toss, hand reveal or showdown wait so the result can follow at once.</summary>
+    void InterruptForSurrender();
     void Cancel();
 }

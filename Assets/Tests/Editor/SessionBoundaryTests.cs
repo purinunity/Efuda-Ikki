@@ -243,18 +243,23 @@ public sealed class SessionBoundaryTests
         Assert.That(state.CurrentPlayerIndex, Is.Zero);
     }
 
-    [TestCase("Coin")]
-    [TestCase("Reveal")]
-    [TestCase("Showdown")]
-    public void Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(string wait)
+    [TestCase("Coin", true)]
+    [TestCase("Reveal", true)]
+    [TestCase("Showdown", true)]
+    [TestCase("Coin", false)]
+    [TestCase("Reveal", false)]
+    [TestCase("Showdown", false)]
+    public void Match_SurrenderAtWaitCompletesAsLossWithoutCommitting(string wait, bool battleGround)
     {
         var state = new GameState();
         var views = new FakePresentation();
         MatchFlow flow = MakeMatch(state, views);
-        var driver = new RoutineDriver(flow.Run(new GameModeData(), new BattleGroundRunState(null)));
+        var driver = new RoutineDriver(flow.Run(new GameModeData(),
+            battleGround ? new BattleGroundRunState(null) : null));
         driver.Until(() => views.LastWait == wait);
         int life = state.PlayerStates[0].LifePoints;
         flow.Surrender();
+        Assert.That(views.InterruptCount, Is.EqualTo(1));
         driver.Drain();
         Assert.That(flow.WinnerIndex, Is.EqualTo(1));
         Assert.That(flow.WasCancelled, Is.False);
@@ -427,7 +432,7 @@ public sealed class SessionBoundaryTests
     private sealed class FakePresentation : ISessionPresentation
     {
         public string LastWait;
-        public int CoinTossCount, HandRevealCount, ShowdownCount, RewardCount;
+        public int CoinTossCount, HandRevealCount, ShowdownCount, RewardCount, InterruptCount;
         public SpecialCardResolver.ShowdownResult LastShowdown;
         public bool CardChoice;
         public bool HandRevealConfirmed => true;
@@ -447,6 +452,7 @@ public sealed class SessionBoundaryTests
         }
         public IEnumerator RevealReward(CardData card) { yield return null; }
         public void CancelHandReveal() { }
+        public void InterruptForSurrender() { InterruptCount++; }
         public void Cancel() { }
     }
 }

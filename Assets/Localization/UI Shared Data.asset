@@ -39,32 +39,64 @@ MonoBehaviour:
     m_Key: coin_result_cpu
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675427217408
-    m_Key: bg_surrender
+  - m_Id: 25706848690634752
+    m_Key: special_call_player
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160448
-    m_Key: bg_question
+  - m_Id: 25706848690634753
+    m_Key: special_call_cpu
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160449
-    m_Key: bg_confirm
+  - m_Id: 25706848690634754
+    m_Key: "\u526F\u672D5"
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160450
-    m_Key: bg_cancel
+  - m_Id: 25706848690634755
+    m_Key: "\u526F\u672D10"
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160451
-    m_Key: bg_menu
+  - m_Id: 25706848690634756
+    m_Key: "\u526F\u672D15"
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160452
-    m_Key: bg_next
+  - m_Id: 25706848690634757
+    m_Key: "\u76F8\u5B50\u672D"
     m_Metadata:
       m_Items: []
-  - m_Id: 23009675469160453
-    m_Key: bg_summary
+  - m_Id: 25706848690634758
+    m_Key: "\u5C01\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634759
+    m_Key: "\u6674\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634760
+    m_Key: "\u96E8\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634761
+    m_Key: "\u796D\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634762
+    m_Key: "\u63DB\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634763
+    m_Key: "\u546A\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634764
+    m_Key: "\u8CED\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634765
+    m_Key: "\u500D\u672D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25706848690634766
+    m_Key: "\u9B3C\u672D"
     m_Metadata:
       m_Items: []
   m_Metadata:

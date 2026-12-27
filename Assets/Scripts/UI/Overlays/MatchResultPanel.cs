@@ -95,8 +95,6 @@ public sealed class MatchResultPanel : MonoBehaviour
     [SerializeField] private Image cpuSpecialImage;
 
     [SerializeField] private DefeatArtZoom defeatArtZoom;
-    private LocalizedString streakLabel;
-    private LocalizedString actionLabel;
     private Button subscribedContinueButton;
     private Sprite playerCharacterSprite;
     private Sprite cpuCharacterSprite;
@@ -252,25 +250,16 @@ public sealed class MatchResultPanel : MonoBehaviour
             buttonPresentation = LocalizeSprite.Present(image, selectCpu, selectCpuHover);
     }
 
+    // バトルグラウンドは構想段階のため、翻訳テーブルを使わず日本語だけを表示する
     private void ShowBattleGroundLabels(bool won, int current, int best)
     {
         summaryText.gameObject.SetActive(true);
-        SetSummary($"今回 {current}人抜き　最高 {best}人抜き");
-        SetAction(won ? "次の対戦へ" : "メニューへ");
-        streakLabel = new LocalizedString("UI", "bg_summary") { Arguments = new object[] { current, best } };
-        actionLabel = new LocalizedString("UI", won ? "bg_next" : "bg_menu");
-        streakLabel.StringChanged += SetSummary;
-        actionLabel.StringChanged += SetAction;
+        summaryText.text = $"今回 {current}人抜き　最高 {best}人抜き";
+        continueButtonText.text = won ? "次の対戦へ" : "メニューへ";
     }
-
-    private void SetSummary(string value) => summaryText.text = value;
-    private void SetAction(string value) => continueButtonText.text = value;
 
     private void StopLocalization()
     {
-        if (streakLabel != null) streakLabel.StringChanged -= SetSummary;
-        if (actionLabel != null) actionLabel.StringChanged -= SetAction;
-        streakLabel = actionLabel = null;
         if (backgroundPresentation != null) backgroundPresentation.EndPresentation();
         if (buttonPresentation != null) buttonPresentation.EndPresentation();
         backgroundPresentation = buttonPresentation = null;

@@ -68,11 +68,13 @@ public sealed class MatchFlow : IMatchFlow
 
     public void Surrender()
     {
+        // A decided match keeps its result.
+        if (gameOver) return;
         gameOver = true;
         WinnerIndex = 1;
         if (player != null) player.CancelPendingInput();
         if (ui != null) ui.SetPlayerSpecialCardInputEnabled(false);
-        presentation.CancelHandReveal();
+        presentation.InterruptForSurrender();
     }
 
     private bool IsCurrent(int version) => generation == version && !WasCancelled;

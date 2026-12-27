@@ -1,10 +1,17 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UI;
 
 public partial class ShowdownCutInPopup
 {
+    // 「特殊札発動」の画像。UIImages テーブルの "special" から選択中の言語の絵を表示する
+    private readonly LocalizedSprite localizedSpecialActivation =
+        new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "special" };
+
     public IEnumerator Play(Data data)
     {
         Initialize();
@@ -13,6 +20,7 @@ public partial class ShowdownCutInPopup
         canvasGroup.blocksRaycasts = true;
         canvasGroup.interactable = true;
         closeRequested = false;
+        cancelled = false;
 
         ShowBaseResult(data);
         if (data != null)
@@ -21,20 +29,24 @@ public partial class ShowdownCutInPopup
         }
         yield return AnimateRoleFrameIn();
         yield return WaitForAdvanceInput();
+        if (cancelled) yield break;
 
         if (HasEffectSteps(data))
         {
             yield return ShowSpecialCall();
             yield return WaitForAdvanceInput();
+            if (cancelled) yield break;
 
             foreach (Data.EffectStepData step in data.EffectSteps)
             {
                 yield return ShowEffectStep(step);
                 yield return WaitForAdvanceInput();
+                if (cancelled) yield break;
             }
         }
 
         yield return ShowFinalResult(data);
+        if (cancelled) yield break;
         if (data != null && data.IsMatchDecided)
         {
             // Keep the decisive final cut-in on screen until the player gives
@@ -62,12 +74,12 @@ public partial class ShowdownCutInPopup
     {
         yield return null;
 
-        while (Input.GetMouseButton(0) || Input.touchCount > 0)
+        while (!cancelled && (Input.GetMouseButton(0) || Input.touchCount > 0))
         {
             yield return null;
         }
 
-        while (!IsAdvanceInputDown())
+        while (!cancelled && !IsAdvanceInputDown())
         {
             yield return null;
         }
@@ -75,6 +87,9 @@ public partial class ShowdownCutInPopup
 
     private static bool IsAdvanceInputDown()
     {
+        // 簡易オプション(Esc)を操作しているクリックで、演出が進まないようにする
+        if (EscOptionPanel.IsBlockingInput) return false;
+
         if (Input.GetMouseButtonDown(0) ||
             Input.GetKeyDown(KeyCode.Space) ||
             Input.GetKeyDown(KeyCode.Return) ||
@@ -139,6 +154,9 @@ public partial class ShowdownCutInPopup
             yield break;
         }
 
+        // 翻訳画像が見つからない場合は assetSet.specialActivation(元の絵)がそのまま表示される
+        LocalizeSprite.Present(specialActivationImage, localizedSpecialActivation);
+
         Color visibleColor = Color.white;
         specialActivationImage.color = new Color(
             visibleColor.r,
@@ -180,7 +198,7 @@ public partial class ShowdownCutInPopup
         HighlightSpecialCard(step.OwnerPlayerId);
 
         SetActive(specialActivationImage, false);
-        specialCallText.text = $"{GetOwnerName(step.OwnerPlayerId)}の{step.EffectName}";
+        specialCallText.text = GetSpecialCallText(step.OwnerPlayerId, step.EffectName);
         SetActive(specialCallBackdropImage, true);
         SetActive(resultBackdropImage, false);
         SetActive(resultStampImage, false);
@@ -203,8 +221,8 @@ public partial class ShowdownCutInPopup
         SetActive(specialActivationImage, false);
         SetActive(specialCallBackdropImage, false);
         SetActive(resultBackdropImage, false);
-        SetImage(resultStampImage, GetPlayerResultStampSprite(data));
-        SetImage(cpuResultStampImage, GetCpuResultStampSprite(data));
+        SetResultStamp(resultStampImage, GetPlayerResultStampSprite(data), data, 0);
+        SetResultStamp(cpuResultStampImage, GetCpuResultStampSprite(data), data, 1);
         specialCallText.gameObject.SetActive(false);
         resultText.gameObject.SetActive(false);
         damageText.gameObject.SetActive(false);
@@ -212,8 +230,9 @@ public partial class ShowdownCutInPopup
         SetLifeDeductionActive(cpuLifeDeductionText, false);
         closeButton.gameObject.SetActive(false);
         yield return AnimateScoresTo(data.PlayerFinalScore, data.CpuFinalScore);
+        if (cancelled) yield break;
         yield return ShowLifeDeduction(data);
-        if (data.IsMatchDecided)
+        if (cancelled || data.IsMatchDecided)
         {
             yield break;
         }
@@ -293,7 +312,7 @@ public partial class ShowdownCutInPopup
             ? new WaitForSecondsRealtime(scoreStepInterval)
             : null;
 
-        while (currentPlayerScore != targetPlayerScore || currentCpuScore != targetCpuScore)
+        while (!cancelled && (currentPlayerScore != targetPlayerScore || currentCpuScore != targetCpuScore))
         {
             currentPlayerScore = MoveScoreOneStep(currentPlayerScore, targetPlayerScore);
             currentCpuScore = MoveScoreOneStep(currentCpuScore, targetCpuScore);
@@ -380,9 +399,42 @@ public partial class ShowdownCutInPopup
         deductionText.color = visibleColor;
     }
 
-    private static string GetOwnerName(int ownerPlayerId)
+    // 「プレイヤーの封札」のような文章を、選択中の言語で作る。
+    // 札の名前は、日本語名(SpecialCardCatalog の DisplayName)を UI テーブルのキーとして翻訳する。
+    // 訳文が見つからない場合は日本語のまま表示する。
+    private static string GetSpecialCallText(int ownerPlayerId, string effectName)
     {
-        return ownerPlayerId == 0 ? "プレイヤー" : "CPU";
+        bool isPlayer = ownerPlayerId == 0;
+        string fallback = (isPlayer ? "プレイヤー" : "CPU") + "の" + effectName;
+        if (!LocalizationSettings.InitializationOperation.IsDone) return fallback;
+
+        StringTable table = LocalizationSettings.StringDatabase.GetTable("UI");
+        StringTableEntry sentence = table != null
+            ? table.GetEntry(isPlayer ? "special_call_player" : "special_call_cpu")
+            : null;
+        StringTableEntry cardName = table != null && !string.IsNullOrEmpty(effectName)
+            ? table.GetEntry(effectName)
+            : null;
+        if (sentence == null || string.IsNullOrEmpty(sentence.LocalizedValue) ||
+            cardName == null || string.IsNullOrEmpty(cardName.LocalizedValue))
+        {
+            return fallback;
+        }
+
+        return sentence.GetLocalizedString(cardName.LocalizedValue);
+    }
+
+    // 勝敗のスタンプを、選択中の言語の画像(UIImages テーブルの "勝"・"負"・"分")で表示する。
+    // 翻訳画像が見つからない場合は sprite(元の絵)がそのまま表示される。
+    private void SetResultStamp(Image image, Sprite sprite, Data data, int playerIndex)
+    {
+        SetImage(image, sprite);
+        if (image == null || sprite == null) return;
+
+        string key = data.IsDraw ? "分" : data.WinnerIndex == playerIndex ? "勝" : "負";
+        LocalizeSprite.Present(
+            image,
+            new LocalizedSprite { TableReference = "UIImages", TableEntryReference = key });
     }
 
     private Sprite GetPlayerResultStampSprite(Data data)

@@ -184,6 +184,7 @@ public sealed class NovemberBattleGroundTests
         {Rewards++;yield break;}
         public IEnumerator RevealReward(CardData card){yield break;}
         public void CancelHandReveal(){}
+        public void InterruptForSurrender() { }
         public void Cancel(){}
     }
 }
