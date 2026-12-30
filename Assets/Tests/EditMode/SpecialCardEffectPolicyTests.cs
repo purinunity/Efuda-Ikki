@@ -71,6 +71,26 @@ namespace EfudaIkki.Core.Tests
             Assert.That(result.Hands[1].Score, Is.EqualTo(20));
         }
 
+        [TestCase(HandRole.Miezu, HandRole.Isso)]
+        [TestCase(HandRole.Isso, HandRole.Niso)]
+        [TestCase(HandRole.Niso, HandRole.Sanju)]
+        [TestCase(HandRole.Sanju, HandRole.Hikari)]
+        [TestCase(HandRole.Hikari, HandRole.Tenshu)]
+        [TestCase(HandRole.Suzi, HandRole.Tenshu)]
+        [TestCase(HandRole.Tenshu, HandRole.Yonju)]
+        [TestCase(HandRole.Yonju, HandRole.Nanahikari)]
+        [TestCase(HandRole.Nanahikari, HandRole.Nanahikari)]
+        [TestCase(HandRole.Nanasuzi, HandRole.Nanasuzi)]
+        [TestCase(HandRole.Tenshukaku, HandRole.Tenshukaku)]
+        public void Sunny_UsesDecemberTableAndPreservesBonus(HandRole before, HandRole after)
+        {
+            var result = Resolve(new[] { before, HandRole.Miezu },
+                E(0, 0, SpecialEffectKind.Bonus5, 200),
+                E(0, 1, SpecialEffectKind.Sunny, 300));
+            Assert.That(result.Hands[0].CurrentRole, Is.EqualTo(after));
+            Assert.That(result.Hands[0].Score, Is.EqualTo(HandRoleRules.GetScore(after) + 5));
+        }
+
         [Test]
         public void RainAndSunny_RespectRoleBounds()
         {

@@ -258,6 +258,14 @@ MonoBehaviour:
     m_Key: CPU9_win_hover
     m_Metadata:
       m_Items: []
+  - m_Id: 25713733430562816
+    m_Key: "\u6B21\u3078"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25713735313805312
+    m_Key: "\u6B21_hover"
+    m_Metadata:
+      m_Items: []
   - m_Id: 21915055519584256
     m_Key: no_special
     m_Metadata:
@@ -645,6 +653,18 @@ MonoBehaviour:
           - en
           - ko
           - zh-Hans
+        - m_KeyId: 25713733430562816
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25713735313805312
+          m_TableCodes:
+          - ko
+          - ja
+          - zh-Hans
+          - en
         - m_KeyId: 20452737229291521
           m_TableCodes:
           - ja

@@ -161,7 +161,7 @@ namespace EfudaIkki.Core
                         $"Player {effect.OwnerPlayerId}: Festival changed the hand score by {swing:+0;-0;0}.");
                     break;
                 case SpecialEffectKind.Sunny:
-                    bool steppedUp = StepRank(owner, 1);
+                    bool steppedUp = ApplySunny(owner);
                     context.Logs.Add(steppedUp
                         ? $"Player {effect.OwnerPlayerId}: Sunny raised the hand by one rank."
                         : $"Player {effect.OwnerPlayerId}: Sunny had no higher rank to raise.");
@@ -190,6 +190,23 @@ namespace EfudaIkki.Core
         private static void AddScore(SpecialResolvedHand hand, int delta)
         {
             hand.Score = Math.Max(0, hand.Score + delta);
+        }
+
+        private static bool ApplySunny(SpecialResolvedHand hand)
+        {
+            // Sunny skips equal-score roles. Rain still uses the full role order.
+            switch (hand.CurrentRole)
+            {
+                case HandRole.Hikari:
+                    ChangeRole(hand, HandRole.Tenshu);
+                    return true;
+                case HandRole.Nanahikari:
+                case HandRole.Nanasuzi:
+                case HandRole.Tenshukaku:
+                    return false;
+                default:
+                    return StepRank(hand, 1);
+            }
         }
 
         private static bool StepRank(SpecialResolvedHand hand, int delta)

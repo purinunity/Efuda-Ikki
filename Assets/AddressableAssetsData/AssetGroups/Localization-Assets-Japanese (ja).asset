@@ -383,6 +383,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08945d55146662c40bdc2cf8ad9f1850
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91fdb70f5b4eb75429311f9faeb67b7f
+    m_Address: 5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f9684c9f86d1f4b4098d0112f24c6265
     m_Address: lose_background
     m_ReadOnly: 1
