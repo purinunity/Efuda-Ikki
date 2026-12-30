@@ -395,6 +395,180 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-Hans
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e03d35f928489a84d95b6a989b2aafe3
+    m_Address: option_zh-Han
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: abd3b0f1801b38c4780792a903fa680d
+    m_Address: "\u964D\u53C2zh-Han"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe8f3a9bd0730224aa28277a1d9a3d35
+    m_Address: "\u964D\u53C2_hover_zh-Han"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a232d323b5adb2e4c91b66da8716afa6
+    m_Address: special_zh-Han
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0039fe84617e7ea49bb06fe12d8b165f
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9d748f903dfa514aa0028df190852bd
+    m_Address: 2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68ba9c7a49343e14db679518e6311a14
+    m_Address: 3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35a2f4cf3b4b99846a419bb9cf428f3c
+    m_Address: 4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b4326495d899fd43a45b68c7eaedda8
+    m_Address: 5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da8e32d0915f6dc4090d332c188302cb
+    m_Address: 6
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fda94e05980441b44aba70b057ee6bae
+    m_Address: 7
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 504989f8c66e2ed419fd52c67cc4de51
+    m_Address: 8
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c5e2685faea47d42932a0121c00b1dc
+    m_Address: 9
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 111ce49d310498841a2df4c8660db04e
+    m_Address: 10
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d2a547bec9da2148931a7d96bf5ea61
+    m_Address: 11
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1724275f4349ec54a8119f1379c69910
+    m_Address: 1
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52d2cc206981c0e4dbc872b32c86acdf
+    m_Address: 2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e88e4adc4cb4874799bd51117a2af93
+    m_Address: 3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fba9af74bb5a82f46a9394fa5fc8591b
+    m_Address: 4
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2fd48dd4d67f65249ae2e9c19cd4e01d
+    m_Address: 5
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77d5a0036193f2043b9aaf633f7a784c
+    m_Address: 6
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 334a5aaec6d4c8a419fe7474f666d41f
+    m_Address: 7
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46d01faa48aa3214598aad0f49d3c31c
+    m_Address: 8
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf620b56d6545664d8373185b1edd5fd
+    m_Address: 9
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 788385a3480b21045aae0625734e5e4a
+    m_Address: 10
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae9846ae762c1674d81c42c4150583a1
+    m_Address: 11
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5327742dce7f1e4a914fdd35ad435e3
+    m_Address: 3
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f59d2f050fd3d7a4a83a780e08bd34a9
+    m_Address: 7
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6caa91c7d72e65243998c3ef876c706a
+    m_Address: 11
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f7d0d9e286875ff4a8eddfacc10c19db
     m_Address: 4
     m_ReadOnly: 1

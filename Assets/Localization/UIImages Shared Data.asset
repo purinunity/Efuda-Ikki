@@ -266,6 +266,122 @@ MonoBehaviour:
     m_Key: "\u6B21_hover"
     m_Metadata:
       m_Items: []
+  - m_Id: 23851100511293440
+    m_Key: option_panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24494220228165632
+    m_Key: surrender_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24494220228165633
+    m_Key: surrender_button_hover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24499675339575296
+    m_Key: special
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703818414673920
+    m_Key: 1p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703822512508928
+    m_Key: 2p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703824425111552
+    m_Key: 3p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703826501292032
+    m_Key: 4p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703828099321856
+    m_Key: 5p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703830313914368
+    m_Key: 6p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703831962275840
+    m_Key: 7p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703838383755264
+    m_Key: 8p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703840271192064
+    m_Key: 9p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703841831473152
+    m_Key: 10p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25703843391754240
+    m_Key: 11p
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705350438735872
+    m_Key: 1c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705352061931520
+    m_Key: 2c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705352972095488
+    m_Key: 3c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705353714487296
+    m_Key: 4c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705354498822144
+    m_Key: 5c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705355228631040
+    m_Key: 6c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705355912302592
+    m_Key: 7c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705357736824832
+    m_Key: 8c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705359024476160
+    m_Key: 9c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705360588951552
+    m_Key: 10c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25705361666887680
+    m_Key: 11c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25717292041654272
+    m_Key: "\u52DD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25717294424018944
+    m_Key: "\u8CA0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25717296156266496
+    m_Key: "\u5206"
+    m_Metadata:
+      m_Items: []
   - m_Id: 21915055519584256
     m_Key: no_special
     m_Metadata:
@@ -665,6 +781,180 @@ MonoBehaviour:
           - ja
           - zh-Hans
           - en
+        - m_KeyId: 23851100511293440
+          m_TableCodes:
+          - ja
+          - ko
+          - zh-Hans
+          - en
+        - m_KeyId: 24494220228165632
+          m_TableCodes:
+          - ja
+          - ko
+          - zh-Hans
+          - en
+        - m_KeyId: 24494220228165633
+          m_TableCodes:
+          - ja
+          - ko
+          - zh-Hans
+          - en
+        - m_KeyId: 24499675339575296
+          m_TableCodes:
+          - ja
+          - zh-Hans
+          - en
+          - ko
+        - m_KeyId: 25703818414673920
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703822512508928
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703824425111552
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703826501292032
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703828099321856
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703830313914368
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703831962275840
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703838383755264
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703840271192064
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703841831473152
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25703843391754240
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705350438735872
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705352061931520
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705352972095488
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705353714487296
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705354498822144
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705355228631040
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705355912302592
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705357736824832
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705359024476160
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705360588951552
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25705361666887680
+          m_TableCodes:
+          - zh-Hans
+          - en
+          - ja
+          - ko
+        - m_KeyId: 25717292041654272
+          m_TableCodes:
+          - ja
+          - en
+          - zh-Hans
+          - ko
+        - m_KeyId: 25717294424018944
+          m_TableCodes:
+          - ja
+          - en
+          - zh-Hans
+          - ko
+        - m_KeyId: 25717296156266496
+          m_TableCodes:
+          - ja
+          - en
+          - zh-Hans
+          - ko
         - m_KeyId: 20452737229291521
           m_TableCodes:
           - ja
