@@ -8,6 +8,7 @@ public partial class ShowdownCutInPopup
     public IEnumerator Play(Data data)
     {
         Initialize();
+        nextButton.gameObject.SetActive(false);
         gameObject.SetActive(true);
         canvasGroup.alpha = 1f;
         canvasGroup.blocksRaycasts = true;
@@ -37,18 +38,16 @@ public partial class ShowdownCutInPopup
         yield return ShowFinalResult(data);
         if (data != null && data.IsMatchDecided)
         {
-            // Keep the decisive final cut-in on screen until the player gives
-            // one new input. The match-result panel is shown only after this
-            // coroutine returns, so it cannot replace the cut-in automatically.
-            ConfigureCloseButtonVisual(true);
-            closeButton.gameObject.SetActive(true);
-            closeButton.Select();
-            yield return WaitForAdvanceInput();
-            HideImmediately();
-            yield break;
+            nextButton.gameObject.SetActive(true);
+            // A selected uGUI button suppresses its pointer highlight.
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+            yield return null;
+            while (!closeRequested && !Input.GetButtonDown("Submit")) yield return null;
         }
-
-        yield return new WaitUntil(() => closeRequested);
+        else
+        {
+            yield return new WaitUntil(() => closeRequested);
+        }
 
         HideImmediately();
     }

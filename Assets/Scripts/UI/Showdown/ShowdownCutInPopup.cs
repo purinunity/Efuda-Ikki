@@ -54,6 +54,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
     [SerializeField] private GameObject[] playerRoleEffects = new GameObject[11];
     [SerializeField] private GameObject[] cpuRoleEffects = new GameObject[11];
     [SerializeField] private Button closeButton;
+    [SerializeField] private Button nextButton;
     private Button subscribedCloseButton;
     private bool closeRequested;
     private bool initialized;
@@ -89,6 +90,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
 
     private void OnDisable()
     {
+        closeRequested = true;
         UnwireCloseButton();
         ClearRoleEffects();
     }
@@ -181,7 +183,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
                roleEffectRoot != null &&
                HasEffectSlots(playerRoleEffects) &&
                HasEffectSlots(cpuRoleEffects) &&
-               closeButton != null;
+               closeButton != null && nextButton != null;
     }
 
     private void OnValidate()
@@ -203,10 +205,12 @@ public partial class ShowdownCutInPopup : MonoBehaviour
 
         subscribedCloseButton = closeButton;
         closeButton.onClick.AddListener(OnCloseButtonClicked);
+        if (nextButton != null) nextButton.onClick.AddListener(OnCloseButtonClicked);
     }
 
     private void UnwireCloseButton()
     {
+        if (nextButton != null) nextButton.onClick.RemoveListener(OnCloseButtonClicked);
         if (subscribedCloseButton != null)
         {
             subscribedCloseButton.onClick.RemoveListener(OnCloseButtonClicked);
@@ -222,6 +226,7 @@ public partial class ShowdownCutInPopup : MonoBehaviour
 
     private void HideImmediately()
     {
+        if (nextButton != null) nextButton.gameObject.SetActive(false);
         ClearRoleEffects();
         if (canvasGroup != null)
         {

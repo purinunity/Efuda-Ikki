@@ -206,7 +206,17 @@ public sealed class BattleGroundSceneTests
         int visibleBeforeVictory = presentationMonitor.VisibleSamples;
         GameManager manager = CompleteMatchAsVictory();
         yield return WaitFor(() => Object.FindObjectOfType<MatchResultPanel>(true).gameObject.activeInHierarchy);
-        ButtonProperty(new SerializedObject(Object.FindObjectOfType<MatchResultPanel>(true)), "continueButton").onClick.Invoke();
+        var panel = new SerializedObject(Object.FindObjectOfType<MatchResultPanel>(true));
+        var next = ButtonProperty(panel, "nextButton");
+        var proceed = ButtonProperty(panel, "continueButton");
+        yield return WaitFor(() => next.isActiveAndEnabled && next.interactable);
+        Assert.That(proceed.isActiveAndEnabled, Is.False);
+        proceed.onClick.Invoke();
+        yield return null;
+        Assert.That(next.isActiveAndEnabled, Is.True);
+        next.onClick.Invoke();
+        Assert.That(proceed.isActiveAndEnabled, Is.True);
+        proceed.onClick.Invoke();
         yield return WaitFor(() => manager.gameState.PlayerStates.Count == 2 && manager.gameState.PlayerStates[1].LifePoints == 115);
         AssertSceneRun(100, 115);
         Assert.That(GameProgressStore.BestBattleGroundStreak, Is.EqualTo(1));

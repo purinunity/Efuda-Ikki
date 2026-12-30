@@ -86,7 +86,7 @@ namespace EfudaIkki.Core.Tests
         {
             var result = Resolve(new[] { before, HandRole.Miezu },
                 E(0, 0, SpecialEffectKind.Bonus5, 200),
-                E(0, 1, SpecialEffectKind.Sunny, 300));
+                E(1, 0, SpecialEffectKind.Sunny, 300));
             Assert.That(result.Hands[0].CurrentRole, Is.EqualTo(after));
             Assert.That(result.Hands[0].Score, Is.EqualTo(HandRoleRules.GetScore(after) + 5));
         }

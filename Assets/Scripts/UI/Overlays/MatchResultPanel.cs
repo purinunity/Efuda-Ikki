@@ -95,6 +95,9 @@ public sealed class MatchResultPanel : MonoBehaviour
     [SerializeField] private Image cpuSpecialImage;
 
     [SerializeField] private DefeatArtZoom defeatArtZoom;
+    [SerializeField] private GameObject cpuDefeatScreen;
+    [SerializeField] private Image defeatArtwork;
+    [SerializeField] private Button nextButton;
     private LocalizedString streakLabel;
     private LocalizedString actionLabel;
     private Button subscribedContinueButton;
@@ -108,10 +111,16 @@ public sealed class MatchResultPanel : MonoBehaviour
     private readonly LocalizedSprite selectCpuHover = new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "select_cpu_hover" };
     private LocalizeSprite backgroundPresentation, buttonPresentation;
 
-    private void OnEnable() => WireContinueButton();
+    private void OnEnable()
+    {
+        WireContinueButton();
+        if (nextButton != null) nextButton.onClick.AddListener(DismissDefeat);
+    }
 
     private void OnDisable()
     {
+        if (nextButton != null) nextButton.onClick.RemoveListener(DismissDefeat);
+        if (cpuDefeatScreen != null) cpuDefeatScreen.SetActive(false);
         StopLocalization();
         UnwireContinueButton();
         if (originalCpuAspect.HasValue && cpuCharacterImage != null)
@@ -146,11 +155,30 @@ public sealed class MatchResultPanel : MonoBehaviour
         Populate(cpuLevel, results, playerWon, buttonLabel, summaryOverride);
         if (streak.HasValue)
             ShowBattleGroundLabels(playerWon, streak.Value.current, streak.Value.best);
+        defeatArtwork.sprite = playerWon ? visualAssets.GetCpuDefeatSprite(cpuLevel, null) : null;
+        bool showDefeat = defeatArtwork.sprite != null;
+        cpuDefeatScreen.SetActive(showDefeat);
+        continueButton.gameObject.SetActive(!showDefeat);
+        nextButton.interactable = false;
         gameObject.SetActive(true);
         isWaiting = true;
+        if (showDefeat)
+        {
+            // Do not carry the cut-in's submit or pointer release into this screen.
+            do { yield return null; }
+            while (isWaiting && (Input.GetButton("Submit") || Input.GetMouseButton(0) || Input.touchCount > 0));
+            if (!isWaiting) yield break;
+            nextButton.interactable = true;
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+        }
+        else
+        {
+            continueButton.Select();
+        }
 
         while (isWaiting)
         {
+            if (cpuDefeatScreen.activeSelf && Input.GetButtonDown("Submit")) DismissDefeat();
             yield return null;
         }
 
@@ -182,6 +210,7 @@ public sealed class MatchResultPanel : MonoBehaviour
     private bool HasRequiredSceneReferences()
     {
         return panel != null && resultBackground != null && summaryText != null &&
+               cpuDefeatScreen != null && defeatArtwork != null && nextButton != null &&
                visualAssets != null && sharedUiAssets != null &&
                continueButton != null && continueButtonText != null &&
                playerCharacterImage != null && cpuCharacterImage != null &&
@@ -293,7 +322,18 @@ public sealed class MatchResultPanel : MonoBehaviour
         subscribedContinueButton = null;
     }
 
-    private void HandleContinueClicked() => isWaiting = false;
+    private void DismissDefeat()
+    {
+        if (!isWaiting || !nextButton.interactable || !cpuDefeatScreen.activeSelf) return;
+        cpuDefeatScreen.SetActive(false);
+        continueButton.gameObject.SetActive(true);
+        continueButton.Select();
+    }
+
+    private void HandleContinueClicked()
+    {
+        if (!cpuDefeatScreen.activeSelf) isWaiting = false;
+    }
 
     private static void PopulateCardRow(
         MatchRoundResult result,

@@ -63,6 +63,26 @@ public sealed class DecemberRevisionTests
 
     private static T Find<T>() where T : Component => Object.FindObjectOfType<T>(true);
 
+    [TestCase("Showdown", "Stage/NextButton", 0.5f, 0f)]
+    [TestCase("MatchResult", "CpuDefeatScreen/NextButton", 1f, -20f)]
+    public void NextButtonUsesSharedPrefabAndExpectedPosition(string panel, string path, float y, float offset)
+    {
+        var root = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/UI/Game/{panel}.prefab");
+        var button = root.transform.Find(path).GetComponent<Button>();
+        var rect = (RectTransform)button.transform;
+        Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(button.gameObject),
+            Is.EqualTo("Assets/Prefabs/UI/Components/NextButton.prefab"));
+        Assert.That(rect.anchorMin, Is.EqualTo(new Vector2(0, y)));
+        Assert.That(rect.anchorMax, Is.EqualTo(rect.anchorMin));
+        Assert.That(rect.pivot, Is.EqualTo(rect.anchorMin));
+        Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(20, offset)));
+        Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(200, 100)));
+        Assert.That(button.GetComponent<LocalizeSprite>(), Is.Not.Null);
+        Component owner = panel == "Showdown" ? (Component)root.GetComponent<ShowdownCutInPopup>()
+            : root.GetComponent<MatchResultPanel>();
+        Assert.That(new SerializedObject(owner).FindProperty("nextButton").objectReferenceValue, Is.SameAs(button));
+    }
+
     private const string OriginalScene = "EfudaIkki.DecemberTests.Scene";
 
     private static void OpenMainScene()
@@ -274,6 +294,19 @@ public sealed class DecemberRevisionTests
                         cpuSpecialCardSprite: won ? bgNone : normalNone);
                     var show = result.Show(4, new[] { round }, won, null, streak: (2, 17));
                     Assert.That(show.MoveNext(), Is.True);
+                    var next = (Button)fields.FindProperty("nextButton").objectReferenceValue;
+                    var artwork = (Image)fields.FindProperty("defeatArtwork").objectReferenceValue;
+                    Assert.That(next.isActiveAndEnabled, Is.EqualTo(won));
+                    Assert.That(artwork.sprite, Is.SameAs(won ? assets.GetCpuDefeatSprite(4, null) : null));
+                    if (won)
+                    {
+                        yield return null;
+                        Assert.That(show.MoveNext(), Is.True);
+                        yield return WaitForSprite(next.image, Expected("次へ"), code);
+                        Assert.That(next.spriteState.highlightedSprite, Is.SameAs(Expected("次_hover")), code);
+                        next.onClick.Invoke();
+                        Assert.That(artwork.isActiveAndEnabled, Is.False);
+                    }
                     yield return WaitForSprite(background, Expected(won ? "result_win" : "result_lose"), code);
                     Assert.That(cpu.sprite, Is.SameAs(won ? assets.GetCpuDefeatSprite(4, null) : assets.loseBackground));
                     Assert.That(cpu.preserveAspect, Is.EqualTo(won || originalAspect));
