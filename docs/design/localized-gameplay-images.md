@@ -421,3 +421,47 @@ SpecialCardEffectPolicyTests 等で11役の役名と点差、加点保持、雨�
 ### 11. 改訂履歴
 2026-12-30　改訂13をレビュー提示。
 2026-12-30　改訂13の承認、実装、検証を記録。
+
+## 改訂14　yugo の追加画像とカットイン翻訳（In Review）
+
+### 1. 基本情報と承認
+2026-12-30 JST、Codex。未承認。Unity 2022.3.62f2、Localization 1.5.13。改訂13までの承認記録を維持。
+
+### 2. 目的・要件・対象範囲
+「取り込んで更新かけて」を直前に確認した追加画像118枚の導入と、既存のタイトル・対戦演出への適用として扱う。取り込み元は origin/feature/yugo 64aa6d9、先は feature/kazutaka 369d7af。対象は両モード、ja/en/ko/zh-Hans。
+
+### 3. 現状調査と影響範囲
+共通祖先14c325c。yugoの4コミットには、BG用翻訳7キーとコンポーネントの削除、降参時の進行変更、初回言語選択、Escメニュー、音量素材10点の移動も含まれる。これらは素材導入の範囲外。次へ8枚は既に同一。CPU敗北画像に差分なし。改訂13の既知失敗6件を基準とする。
+
+### 4. 技術設計
+- Assets/Sprite/production 以下の差分追加PNGと必要なフォルダ・metaをGUID維持で導入。ui/cut_in/role 88、勝12、特殊札発動4、ui/option/popup 5、surrender 8、イラスト/タイトル絵1。追加のフォント用材質（Assets/Fonts の BlackOutline 4種と YujiSyuku NoOutline）もmetaごと導入。既存SDFは維持。
+- UIImagesに1p～11p、1c～11c（不見、一双、二双、三珠、四珠、光、筋、七光、七筋、天守、天守閣の順）、勝・負・分、special、option_panel、surrender_button と同_hover を追加。元の option_panel 末尾の改行は除去。UIに special_call_player、special_call_cpu、札名13件を追加。両Shared Dataと4言語テーブル、言語別Addressablesグループは対象の追加行だけを統合。既存ID・翻訳は維持し重複を検査。
+- ShowdownCutInPopup.View.cs と Sequence.cs の役、勝敗、特殊札発動画像と発動者・札名の翻訳処理を移植。既存LocalizeSprite.Presentで言語変更と再表示に対応。未登録時には従来の日本語を使う。役の点数順や勝敗判定は変更しない。
+
+### 5. 部品一覧と Prefab 設計
+Assets/Prefabs/UI/Game/Showdown.prefab → Stage → PlayerRole・CpuRole・両ResultStamp・SpecialActivation（既存Image、実行時に翻訳を適用）、Stage → SpecialCallBackdrop → SpecialCall（TMPにLocalizeTmpFontを追加）。Assets/Prefabs/UI/Menu/Title.prefab → Title（Image）と既存 TitleButton → Text (TMP) の LocalizeTmpFont を使用。新規画面・入力・イベント配線なし。
+
+### 6. Inspector 設定と既存値の保護
+Unity Editor で次の差分のみ適用。Scene、既存Override、ボタンイベント、次へ、BG確認・結果、CPU敗北画面は維持。
+
+| 対象 | 現在 → 更新後 | 理由 |
+| --- | --- | --- |
+| Title の Image 4594224510317893646 | title&cpu_lose/タイトル.png → イラスト/タイトル絵.png | yugo の latest のSprite指定を共通Prefabで反映。現latestに同項目のOverrideなし |
+| Title内 LocalizeTmpFont.materials | 未設定 → Lora、LXGWWenKaiTC、SongMyung の順に BlackOutline | yugoと同じ字幕の縁取り |
+| SpecialCall TMP | 色(1,0.9,0.35,1)→黒不透明、サイズと基準36→64、最大64→96 | 発動名の可読性 |
+| SpecialCall LocalizeTmpFont | なし→フォントテーブル22ffdfcbc7297ad4a8cb9f0589d6e43a、キー415722262528、materials は YujiSyuku NoOutline 1件 | 発動名の多言語表示 |
+
+### 7. 実装計画
+承認後に素材・テーブル、表示処理・Prefab、DecemberRevisionTests等の順に更新。ブランチ全体はマージしない。設計・実装・検証の区切りで追跡先へpush。
+
+### 8. 検証計画・受け入れ条件
+118枚のGUID、テーブル別の参照と重複、Prefabの保存値・参照、Missing Script、Scene差分を確認。Unityで4言語×両陣営×11役の画像、勝敗・引分・特殊札、タイトルの表示と文字欠けを1280×720と1920×1080で確認。両モードの再表示、次へ、BG翻訳の回帰、全体試験、Consoleを確認。
+
+### 9. リスク・未決事項とレビュー
+新規Esc・初回言語選択画面に使う14枚は素材のみ。現行のBG用降参動作は継続。既存保存値の追加調整が必要なら改訂する。復元は今回の差分だけを戻す。データ移行なし。
+
+### 10. 実装結果
+承認待ち。実装・試験未実施。
+
+### 11. 改訂履歴
+2026-12-30　改訂14をレビュー提示。
