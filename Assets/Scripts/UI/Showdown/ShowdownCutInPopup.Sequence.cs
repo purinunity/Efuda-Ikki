@@ -2,9 +2,15 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 
 public partial class ShowdownCutInPopup
 {
+    private readonly LocalizedSprite localizedSpecialActivation =
+        new LocalizedSprite { TableReference = "UIImages", TableEntryReference = "special" };
+
     public IEnumerator Play(Data data)
     {
         Initialize();
@@ -138,6 +144,7 @@ public partial class ShowdownCutInPopup
             yield break;
         }
 
+        LocalizeSprite.Present(specialActivationImage, localizedSpecialActivation);
         Color visibleColor = Color.white;
         specialActivationImage.color = new Color(
             visibleColor.r,
@@ -179,7 +186,7 @@ public partial class ShowdownCutInPopup
         HighlightSpecialCard(step.OwnerPlayerId);
 
         SetActive(specialActivationImage, false);
-        specialCallText.text = $"{GetOwnerName(step.OwnerPlayerId)}の{step.EffectName}";
+        specialCallText.text = GetSpecialCallText(step.OwnerPlayerId, step.EffectName);
         SetActive(specialCallBackdropImage, true);
         SetActive(resultBackdropImage, false);
         SetActive(resultStampImage, false);
@@ -202,8 +209,8 @@ public partial class ShowdownCutInPopup
         SetActive(specialActivationImage, false);
         SetActive(specialCallBackdropImage, false);
         SetActive(resultBackdropImage, false);
-        SetImage(resultStampImage, GetPlayerResultStampSprite(data));
-        SetImage(cpuResultStampImage, GetCpuResultStampSprite(data));
+        SetResultStamp(resultStampImage, GetPlayerResultStampSprite(data), data, 0);
+        SetResultStamp(cpuResultStampImage, GetCpuResultStampSprite(data), data, 1);
         specialCallText.gameObject.SetActive(false);
         resultText.gameObject.SetActive(false);
         damageText.gameObject.SetActive(false);
@@ -379,9 +386,42 @@ public partial class ShowdownCutInPopup
         deductionText.color = visibleColor;
     }
 
-    private static string GetOwnerName(int ownerPlayerId)
+    // 「プレイヤーの封札」のような文章を、選択中の言語で作る。
+    // 札の名前は、日本語名(SpecialCardCatalog の DisplayName)を UI テーブルのキーとして翻訳する。
+    // 訳文が見つからない場合は日本語のまま表示する。
+    private static string GetSpecialCallText(int ownerPlayerId, string effectName)
     {
-        return ownerPlayerId == 0 ? "プレイヤー" : "CPU";
+        bool isPlayer = ownerPlayerId == 0;
+        string fallback = (isPlayer ? "プレイヤー" : "CPU") + "の" + effectName;
+        if (!LocalizationSettings.InitializationOperation.IsDone) return fallback;
+
+        StringTable table = LocalizationSettings.StringDatabase.GetTable("UI");
+        StringTableEntry sentence = table != null
+            ? table.GetEntry(isPlayer ? "special_call_player" : "special_call_cpu")
+            : null;
+        StringTableEntry cardName = table != null && !string.IsNullOrEmpty(effectName)
+            ? table.GetEntry(effectName)
+            : null;
+        if (sentence == null || string.IsNullOrEmpty(sentence.LocalizedValue) ||
+            cardName == null || string.IsNullOrEmpty(cardName.LocalizedValue))
+        {
+            return fallback;
+        }
+
+        return sentence.GetLocalizedString(cardName.LocalizedValue);
+    }
+
+    // 勝敗のスタンプを、選択中の言語の画像(UIImages テーブルの "勝"・"負"・"分")で表示する。
+    // 翻訳画像が見つからない場合は sprite(元の絵)がそのまま表示される。
+    private void SetResultStamp(Image image, Sprite sprite, Data data, int playerIndex)
+    {
+        SetImage(image, sprite);
+        if (image == null || sprite == null) return;
+
+        string key = data.IsDraw ? "分" : data.WinnerIndex == playerIndex ? "勝" : "負";
+        LocalizeSprite.Present(
+            image,
+            new LocalizedSprite { TableReference = "UIImages", TableEntryReference = key });
     }
 
     private Sprite GetPlayerResultStampSprite(Data data)

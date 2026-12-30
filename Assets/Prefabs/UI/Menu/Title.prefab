@@ -277,6 +277,10 @@ MonoBehaviour:
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
+  materials:
+  - {fileID: 2100000, guid: 59a61d80b99b4abca2ba3afc60ff6991, type: 2}
+  - {fileID: 2100000, guid: 47685b5d209d494698dc6aa909d093e8, type: 2}
+  - {fileID: 2100000, guid: 77c03fd3ea7048a2bfd1fefc3ab37390, type: 2}
 --- !u!114 &7725420932513687732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -385,7 +389,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e8e4e0887e24889498a7a1ba2e497797, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1988b39e6bc7aa64c87496e3d8a06a3a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

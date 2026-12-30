@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 using static HandEvaluator;
 
@@ -69,11 +70,44 @@ public partial class ShowdownCutInPopup
     {
         Sprite roleSprite = assetSet != null ? assetSet.GetRoleSprite(isPlayer, roleRank) : null;
         SetImage(image, roleSprite);
+        if (image != null && roleSprite != null)
+        {
+            // 翻訳画像が見つからない場合は roleSprite(元の絵)がそのまま表示される
+            LocalizeSprite.Present(image, new LocalizedSprite
+            {
+                TableReference = "UIImages",
+                TableEntryReference = GetRoleImageKey(isPlayer, roleRank)
+            });
+        }
+
         if (fallbackText != null)
         {
             fallbackText.text = roleName;
             fallbackText.gameObject.SetActive(roleSprite == null);
         }
+    }
+
+    // UIImages テーブルに登録した剣の画像のキー(プレイヤーは 1p〜11p、CPU は 1c〜11c)。
+    // 番号は画像の並び順で、HandRank の順番とは違うため、ここで対応させる。
+    private static string GetRoleImageKey(bool isPlayer, HandRank roleRank)
+    {
+        int number;
+        switch (roleRank)
+        {
+            case HandRank.Isso: number = 2; break;        // 一双
+            case HandRank.Niso: number = 3; break;        // 二双
+            case HandRank.Sanju: number = 4; break;       // 三珠
+            case HandRank.Yonju: number = 5; break;       // 四珠
+            case HandRank.Hikari: number = 6; break;      // 光
+            case HandRank.Suzi: number = 7; break;        // 筋
+            case HandRank.Nanahikari: number = 8; break;  // 七光
+            case HandRank.Nanasuzi: number = 9; break;    // 七筋
+            case HandRank.Tenshu: number = 10; break;     // 天守
+            case HandRank.Tenshukaku: number = 11; break; // 天守閣
+            default: number = 1; break;                   // 不見
+        }
+
+        return number + (isPlayer ? "p" : "c");
     }
 
     private void SetCardImages(Image[] images, IReadOnlyList<Sprite> sprites, IReadOnlyList<bool> highlights)

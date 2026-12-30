@@ -21,7 +21,7 @@ public sealed class DecemberRevisionTests
     public void TitleAndDefeatedOpponentsUseProvidedIllustrations()
     {
         var title = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/UI/Menu/Title.prefab").GetComponent<Image>();
-        Assert.That(AssetDatabase.GetAssetPath(title.sprite), Is.EqualTo(Art + "タイトル.png"));
+        Assert.That(AssetDatabase.GetAssetPath(title.sprite), Is.EqualTo("Assets/Sprite/production/イラスト/タイトル絵.png"));
         Assert.That(title.preserveAspect, Is.True);
         Assert.That(title.color, Is.EqualTo(Color.white));
         var assets = AssetDatabase.LoadAssetAtPath<MatchResultVisualAssets>("Assets/Data/UI/MatchResultVisualAssets.asset");
@@ -62,6 +62,33 @@ public sealed class DecemberRevisionTests
     }
 
     private static T Find<T>() where T : Component => Object.FindObjectOfType<T>(true);
+
+    [TestCase("ja", "jp")]
+    [TestCase("en", "en")]
+    [TestCase("ko", "kr")]
+    [TestCase("zh-Hans", "zh-Han")]
+    public void ShowdownTablesCoverBothSidesAndAllSpecialCards(string code, string folder)
+    {
+        var images = AssetDatabase.LoadAssetAtPath<UnityEngine.Localization.Tables.AssetTable>(
+            $"Assets/Localization/UIImages_{code}.asset");
+        var strings = AssetDatabase.LoadAssetAtPath<UnityEngine.Localization.Tables.StringTable>(
+            $"Assets/Localization/UI_{code}.asset");
+        foreach (var side in new[] { "p", "c" })
+        {
+            var prefix = side == "p" ? "プレイヤー役" : "CPU役";
+            for (int i = 1; i <= 11; ++i)
+                Assert.That(AssetDatabase.GUIDToAssetPath(images.GetEntry(i + side).Guid),
+                    Is.EqualTo($"Assets/Sprite/production/ui/cut_in/role/{prefix}{folder}/{i}.png"));
+        }
+        foreach (var key in new[] { "special", "勝", "負", "分", "次へ", "次_hover", "option_panel",
+                     "surrender_button", "surrender_button_hover" })
+            Assert.That(AssetDatabase.LoadAssetAtPath<Sprite>(
+                AssetDatabase.GUIDToAssetPath(images.GetEntry(key).Guid)), Is.Not.Null, key);
+        foreach (var card in SpecialCardCatalog.Entries)
+            Assert.That(strings.GetEntry(card.DisplayName)?.LocalizedValue, Is.Not.Null.And.Not.Empty, card.DisplayName);
+        foreach (var key in new[] { "special_call_player", "special_call_cpu" })
+            Assert.That(strings.GetEntry(key)?.LocalizedValue, Does.Contain("{0}"), key);
+    }
 
     [TestCase("Showdown", "Stage/NextButton", 0.5f, 0f)]
     [TestCase("MatchResult", "CpuDefeatScreen/NextButton", 1f, -20f)]
@@ -121,7 +148,7 @@ public sealed class DecemberRevisionTests
         Unlock();
         yield return null;
         var title = Find<TitleUIManager>();
-        Assert.That(title.titleScreenPanel.GetComponent<Image>().sprite.name, Is.EqualTo("タイトル"));
+        Assert.That(title.titleScreenPanel.GetComponent<Image>().sprite.name, Is.EqualTo("タイトル絵"));
         Find<TitleScreenPanel>().titleButton.onClick.Invoke();
         Assert.That(title.modeSelectPanel.gameObject.activeInHierarchy, Is.True);
         title.SelectIkkiMode();
