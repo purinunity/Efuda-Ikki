@@ -366,3 +366,52 @@ Logs/dec-reviewed.xml の全346件中340件成功。失敗は LatestScenePlayMod
 ### 改訂10～12の最終判定（2026-12-20 JST）
 
 改訂10・11で残った上下左右のはみ出しは改訂12で解消。3改訂の受け入れ条件を満たした。改訂11と12の全体試験（Logs/rev11full.xml、Logs/rev12full.xml）は各348件中342件成功、既存6件失敗。失敗は Logs/dec-before.xml とテスト名・エラー内容が一致し、今回の追加失敗はない。DecemberRevisionTests は6件全て成功。既存の画像参照5件と RectTransform Override 1件は対象外で未解決。検証用の一時コードと動的フォントの生成差分を除去。改訂11・12のPrefab変更は役名幅と最大文字サイズの2項目のみ。
+
+## 改訂13　1227の対戦終了演出と晴札（In Review）
+
+### 1. 基本情報と承認
+2026-12-30 JST、Codex、未承認。Unity 2022.3.62f2、Localization 1.5.13。改訂3の札効果、改訂10の結果画面を継続する。
+
+### 2. 目的・要件・対象範囲
+[1227修正依頼まとめ](https://docs.google.com/document/d/1VhUKC8juEHMOZ06qSw_jYnv4ydVCKjhm42KGgh2py4Y/edit)のファイル名と12月27日付を採用（本文見出しは1221）。一騎とBGで決着後の操作を明示し、勝利時だけCPU敗北画面を挟む。晴札は依頼表に合わせる。通常ラウンド、降参の既存経路、進行保存、役比較、雨札は維持。
+
+### 3. 現状調査と影響範囲
+feature/kazutaka 14c325c。ShowdownCutInPopup.Play は最終決着でも閉じるを出し任意クリック等で終了。GameSessionFlow は勝敗記録後に ShowResult を呼ぶ。MatchResultPanel は勝利時にCPU枠で仮敗北画像を拡大する。latest、battleground に両PrefabのインスタンスとOverrideあり。既存ボタンの永続クリック配線は空。改訂12の既知失敗6件は比較対象。
+feature/yugo 64aa6d9 に次へ8画像あり。UIImages の実キーは「次へ」「次_hover」（依頼文は「次へ_hover」）。4言語に両IDが登録済み。降幡担当の本番敗北シーンはリスト上未完了。
+
+### 4. 技術設計
+- ShowdownCutInPopup 本体と Sequence で最終決着のみ専用ボタンのクリック・Submitを待つ。既存の任意入力は途中演出まで。連打で次の画面を飛ばさないよう入力解放を待ち、選択を移す。通常ラウンドのCloseButtonは維持。
+- MatchResultPanel.Show は playerWon かつ GetCpuDefeatSprite が取得できた場合だけ同じパネルの最前面に全画面表示。2回目の次へで覆いを外し、既存リザルトを操作可能にする。背後のContinue操作を遮断。敗北・画像欠落時は直接リザルト。リザルトのキャラ表示は改訂10のまま。中断・再表示で待機と選択を解除し、購読を重複させない。
+- SpecialCardEffectPolicy の Sunny 専用分岐で、光→筋を光→天守（30→35点）、七光→七筋と七筋→天守閣を各据え置きに変更。他は不見→一双→二双→三珠→光、筋→天守→四珠→七光、天守閣維持。ChangeRole の基礎点差加算と効果順を保ち、共通 TryStep は変更しない。
+
+### 5. 部品一覧と Prefab 設計
+Unity Editor で Assets/Prefabs/UI 以下に構成する。各新規UIにRectTransformを付ける。
+
+- Components/NextButton.prefab（新規、Image・Button・LocalizeSprite、通常とホバーを翻訳、クリックは所有パネルが実行時登録）
+- Game/Showdown.prefab → Stage → NextButton（上記のNested Prefab）
+- Game/MatchResult.prefab → CpuDefeatScreen（最終子、全面の黒いImageで入力遮断）→ Artwork（Image）と NextButton（同上、最前面）
+
+### 6. Inspector 設定と既存値の保護
+以下は全て未設定から追加。既存の配置、参照、UnityEvent、Scene、Override、原画、パッケージは維持。
+
+| 対象 | 追加値・理由 |
+| --- | --- |
+| NextButton | 200×100、Imageは日本語通常、比率保持、ButtonはSpriteSwapで強調・選択・押下にホバー画像、永続イベントなし。UIImagesの通常・ホバーをLocalizeSpriteに接続 |
+| Showdown | 新規Button参照をStageの新規子へ。初期非表示。左中央アンカー、pivot左中央、位置(20,0)。CPUアイコンは右上なので明記の左中央を優先 |
+| MatchResult | 新規画面・画像・ボタン参照を上記の子へ。画面は初期非表示、画面とArtworkは全伸張・余白0、Artworkは比率保持・Spriteなし・入力透過。次へはStageSelectの戻ると同じ左上アンカー・pivot左上、位置(20,-20) |
+| 翻訳資産 | yugo の Assets/Sprite/production/ui/button/common/次へ フォルダと1～8.png、各metaをGUID維持で追加。UIImages Shared Dataとja/en/ko/zh-Hans、対応Addressables言語グループに該当2件ずつのみ追加。ID 25713733430562816 と 25713735313805312 を維持 |
+
+### 7. 実装計画
+承認後、素材の限定取り込み、部品確認、2画面への配線と待機処理、晴札修正、回帰試験を行う。yugo全体のマージ、他のカットイン翻訳やポーズ関連変更は含めない。
+
+### 8. 検証計画・受け入れ条件
+SpecialCardEffectPolicyTests 等で11役の役名と点差、加点保持、雨札・封札を確認。Editor試験で翻訳8参照、Missing Script、両Sceneの実効値と差分を確認。両モードで勝利は次へ2回、敗北は1回、通常局は従来通り。実プレイで画面外クリック、連打、再戦、BG継続と記録を確認。1920×1080・1280×720で4言語の通常・ホバー、画像比率と重なりを確認。コンパイル・Console・全体試験を既知失敗と比較。
+
+### 9. リスク・未決事項とレビュー
+本番素材への差替えは別途。画像がない場合の進行停止を防ぐ。将来のブランチ統合に備え翻訳IDとGUIDを保持する。復元は対象差分のみを戻す。セーブ移行なし。
+
+### 10. 実装結果
+承認待ち。実装・試験未実施。
+
+### 11. 改訂履歴
+2026-12-30　改訂13をレビュー提示。
