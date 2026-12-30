@@ -422,7 +422,7 @@ SpecialCardEffectPolicyTests 等で11役の役名と点差、加点保持、雨�
 2026-12-30　改訂13をレビュー提示。
 2026-12-30　改訂13の承認、実装、検証を記録。
 
-## 改訂14　yugo の追加画像とカットイン翻訳（Approved）
+## 改訂14　yugo の追加画像とカットイン翻訳（Implemented）
 
 ### 1. 基本情報と承認
 2026-12-30 JST、Codex。ユーザーが改訂14提示に対して本チャットで「承認」。記録時刻 2026-12-30 23:54 JST。Unity 2022.3.62f2、Localization 1.5.13。改訂13までの承認記録を維持。
@@ -461,7 +461,12 @@ Unity Editor で次の差分のみ適用。Scene、既存Override、ボタンイ
 新規Esc・初回言語選択画面に使う14枚は素材のみ。現行のBG用降参動作は継続。既存保存値の追加調整が必要なら改訂する。復元は今回の差分だけを戻す。データ移行なし。
 
 ### 10. 実装結果
-承認済み。実装・試験中。
+2026-12-31 JST。0d68288 でPNG 118枚、材質5点とmeta、UIImages 29キー、UI 15キー、4言語テーブル・Addressablesを統合。yugoで配信用の登録が欠けていた special_kr と special_zh-Han は各言語グループに補った。画像116参照はそれぞれ1回だけ登録され、既存翻訳値は不変。残る2枚はTitle直接参照と未使用のLanguage。fef6d43 でUnity EditorによるTitle・Showdownの更新、ShowdownCutInPopup.View / Sequence の翻訳処理とDecemberRevisionTestsを反映。Scene・既存SDF・ProjectSettings・Packagesに変更なし。
+
+- Logs/r14qa.xml の6件成功。両SceneのPlayModeでテスト用の役・勝敗・効果データを与え、入力待ちを進めて言語別の画像参照・描画・発動文・次へを確認した。1280×720と1920×1080で計280画面（タイトル8、両モードの特殊札発動16、効果208、勝敗・引分48）。効果表示で両陣営の全11役と13札を確認。TMPのタイトルと発動文計216件でオーバーフローなし。既存の手裏剣演出が発動文の手前を一時的に通る。言語別の降参・オプション素材も読み込み成功。
+- Logs/r14full.xml は365件中359件成功。失敗は改訂13の Logs/r13final.xml と名前・メッセージが一致する画像参照5件、RectTransform Override 1件。DecemberRevisionTests 12件、BattleGroundSceneTests 5件、SpecialCardEffectPolicyTests 35件は全件成功。新規コンパイルエラーなし。検証用の一時コードと動的フォントの生成差分は除去した。
+- 実機ビルド・自然決着までの手動通しプレイは未実施。Esc・初回言語選択画面の導入は対象外。CPU敗北画面は引き続き既存の仮画像。
 
 ### 11. 改訂履歴
 2026-12-30　改訂14をレビュー提示。
+2026-12-30　ユーザー承認。2026-12-31　改訂14の実装と検証を完了。
