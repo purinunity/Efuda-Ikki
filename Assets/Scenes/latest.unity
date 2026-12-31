@@ -3559,7 +3559,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3277085778079532461, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 12.000061
+      value: 12.000122
       objectReference: {fileID: 0}
     - target: {fileID: 3385725996404787574, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_LocalScale.x
@@ -3576,6 +3576,10 @@ PrefabInstance:
     - target: {fileID: 3385725996404787574, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_LocalPosition.y
       value: 133
+      objectReference: {fileID: 0}
+    - target: {fileID: 3619817651900075863, guid: 079fed3f421c19a429a71d6198565912, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 3619817651900075863, guid: 079fed3f421c19a429a71d6198565912, type: 3}
       propertyPath: m_fontMaterial

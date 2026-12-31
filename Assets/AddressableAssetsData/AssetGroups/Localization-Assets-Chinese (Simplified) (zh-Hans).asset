@@ -269,6 +269,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-Hans
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7702bcadd4f75df4d8e422ea52b9e7ad
+    m_Address: 9
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 77d5a0036193f2043b9aaf633f7a784c
     m_Address: 6
     m_ReadOnly: 1
@@ -325,6 +331,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 990afecdab85293498ec052c934d955f
     m_Address: menu2
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a232d323b5adb2e4c91b66da8716afa6
+    m_Address: special_zh-Han
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-Hans
